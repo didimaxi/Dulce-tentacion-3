@@ -1,0 +1,31 @@
+01. Catálogo anónimo: HTTP 200 (esperado 200) OK
+02. Consultar pedidos sin sesión: HTTP 401 (esperado 401) OK
+03. Cabeceras de identidad falsas desde el navegador: HTTP 401 (esperado 401) OK
+04. Acceso directo a orders sin secreto interno: HTTP 403 (esperado 403) OK
+05. Login de cliente1@ejemplo.cl: HTTP 200 (esperado 200) OK
+06. Login de cliente2@ejemplo.cl: HTTP 200 (esperado 200) OK
+07. Login de admin@dulce.cl: HTTP 200 (esperado 200) OK
+08. Login de despacho@dulce.cl: HTTP 200 (esperado 200) OK
+09. Cliente intenta crear un producto (administración): HTTP 403 (esperado 403) OK
+10. Crear pedido enviando precio y total falsos: HTTP 201 (esperado 201) OK
+    total calculado por el servidor: 18900
+11. Otro cliente consulta el pedido ajeno: HTTP 404 (esperado 404) OK
+12. Iniciar pago: HTTP 201 (esperado 201) OK
+13. Aviso de pago con firma inválida: HTTP 401 (esperado 401) OK
+14. Aprobación desde el proveedor de prueba: HTTP 200 (esperado 200) OK
+15. Mismo aviso repetido (idempotente): HTTP 200 (esperado 200) OK
+    duplicado: True
+16. Estado del pedido: HTTP 200 (esperado 200) OK
+    estado: PAGADO
+17. Boleta digital: HTTP 200 (esperado 200) OK
+18. Despacho intenta saltar de PAGADO a LISTO: HTTP 409 (esperado 409) OK
+19. Despacho avanza a EN_PREPARACION: HTTP 200 (esperado 200) OK
+20. GraphQL como cliente (cliente oculto): HTTP 200 (esperado 200) OK
+    {'estado': 'EN_PREPARACION', 'total': 18900, 'items': [{'nombre': 'Torta tres leches', 'descripcion': 'Bizcocho húmedo bañado en tres leches y crema chantilly.'}], 'pago': {'estado': 'APROBADO'}, 'cliente': None}
+21. GraphQL como administrador (cliente visible): HTTP 200 (esperado 200) OK
+    {'nombreCompleto': 'María Pérez Soto'}
+22. Anular un pedido ya en preparación: HTTP 409 (esperado 409) OK
+23. Cerrar sesión: HTTP 204 (esperado 204) OK
+24. Usar el token revocado: HTTP 401 (esperado 401) OK
+
+24/24 pasos correctos

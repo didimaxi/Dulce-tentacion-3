@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /tmp/w
+plugins: anyio-4.15.1
+collecting ... collected 13 items
+
+tests/test_stack.py::test_catalogo_anonimo PASSED                        [  7%]
+tests/test_stack.py::test_operacion_protegida_sin_sesion PASSED          [ 15%]
+tests/test_stack.py::test_admin_desde_cliente_denegado PASSED            [ 23%]
+tests/test_stack.py::test_pedido_ajeno_no_visible PASSED                 [ 30%]
+tests/test_stack.py::test_acceso_directo_al_backend_bloqueado PASSED     [ 38%]
+tests/test_stack.py::test_headers_de_identidad_falsos_se_ignoran PASSED  [ 46%]
+tests/test_stack.py::test_precio_del_navegador_se_ignora PASSED          [ 53%]
+tests/test_stack.py::test_pago_con_datos_alterados_no_confirma PASSED    [ 61%]
+tests/test_stack.py::test_flujo_pago_idempotente_boleta_y_anulacion PASSED [ 69%]
+tests/test_stack.py::test_anulacion_libera_stock PASSED                  [ 76%]
+tests/test_stack.py::test_registro_con_verificacion_de_correo PASSED     [ 84%]
+tests/test_stack.py::test_graphql_agregacion_y_campos_por_rol PASSED     [ 92%]
+tests/test_stack.py::test_logout_revoca_la_sesion PASSED                 [100%]
+
+============================== 13 passed in 2.13s ==============================

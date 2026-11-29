@@ -1,0 +1,54 @@
+# Despliegue con Docker (opcional). Solo el gateway publica un puerto; el resto vive en la red privada.
+# Uso: python scripts/gen_env.py && docker compose up --build  ->  docker compose run --rm seed
+x-app: &app
+  build: .
+  networks: [privada]
+  volumes: [datos:/data]
+  depends_on:
+    vault-init: {condition: service_completed_successfully}
+  environment: &env
+    VAULT_ADDR: http://vault:8200
+    VAULT_TOKEN: ${VAULT_TOKEN:-dev-only-token}
+    DATA_DIR: /data
+    AUTH_URL: http://auth:9100
+    CLIENTS_URL: http://clients:9101
+    INVENTORY_URL: http://inventory:9102
+    ORDERS_URL: http://orders:9103
+    PAYMENTS_URL: http://payments:9104
+    GRAPHQL_URL: http://graphql:9105
+    PAYMENTS_SANDBOX: "1"
+
+services:
+  vault:
+    image: hashicorp/vault:1.17
+    environment: {VAULT_DEV_ROOT_TOKEN_ID: "${VAULT_TOKEN:-dev-only-token}"}
+    networks: [privada]
+  vault-init:
+    image: hashicorp/vault:1.17
+    depends_on: [vault]
+    env_file: .env
+    environment: {VAULT_ADDR: "http://vault:8200", VAULT_TOKEN: "${VAULT_TOKEN:-dev-only-token}"}
+    networks: [privada]
+    entrypoint: ["sh", "-c", "sleep 4 && vault kv put secret/dulce-tentacion auth_in=$$SECRET_AUTH_IN clients_in=$$SECRET_CLIENTS_IN inventory_in=$$SECRET_INVENTORY_IN orders_in=$$SECRET_ORDERS_IN payments_in=$$SECRET_PAYMENTS_IN graphql_in=$$SECRET_GRAPHQL_IN webhook_hmac=$$SECRET_WEBHOOK_HMAC"]
+  auth:      {<<: *app, command: uvicorn services.auth.main:app --host 0.0.0.0 --port 9100}
+  clients:   {<<: *app, command: uvicorn services.clients.main:app --host 0.0.0.0 --port 9101}
+  inventory: {<<: *app, command: uvicorn services.inventory.main:app --host 0.0.0.0 --port 9102}
+  orders:    {<<: *app, command: uvicorn services.orders.main:app --host 0.0.0.0 --port 9103}
+  payments:  {<<: *app, command: uvicorn services.payments.main:app --host 0.0.0.0 --port 9104}
+  graphql:   {<<: *app, command: uvicorn services.graphql.main:app --host 0.0.0.0 --port 9105}
+  gateway:
+    <<: *app
+    command: uvicorn services.gateway.main:app --host 0.0.0.0 --port 8000
+    networks: [publica, privada]
+    ports: ["8000:8000"]
+  seed:
+    <<: *app
+    profiles: [tools]
+    command: python scripts/seed.py
+    environment: {<<: *env, DEMO_PASSWORD: "${DEMO_PASSWORD}"}
+
+networks:
+  publica: {}
+  privada: {internal: true}
+volumes:
+  datos: {}
