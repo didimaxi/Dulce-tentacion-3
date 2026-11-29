@@ -34,13 +34,12 @@ python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python scripts/gen_env.py          # crea .env con secretos aleatorios (no se sube a git)
-python scripts/run_all.py          # levanta los 7 procesos; deja esta ventana abierta
+python scripts/run_all.py --reset --seed   # estado inicial limpio + cuentas de prueba; deja esta ventana abierta
 ```
 
 En otra ventana PowerShell (con el entorno activado):
 
 ```powershell
-python scripts/seed.py             # crea usuarios de prueba
 python -m pytest tests -q          # pruebas de integración
 ```
 
@@ -56,7 +55,11 @@ curl -b cookies.txt http://localhost:8000/api/v1/orders
 curl http://localhost:8000/api/v1/products?limit=3
 ```
 
-Para detener todo: Ctrl+C en la ventana de `run_all.py`. Para reiniciar los datos, borrar la carpeta `data/`.
+Para detener todo: `salir` o Ctrl+C en la ventana de `run_all.py`. Para volver al estado inicial: `python scripts/run_all.py --reset --seed` (borra `data/` y vuelve a sembrar).
+
+Opciones para pruebas de falla controlada (Evaluación 3): `--excluir payments` no inicia ese servicio; `--demorar inventory=6000` lo hace responder con 6 s de demora. Con el sistema en marcha, escribir `detener <servicio>` o `iniciar <servicio>` en la ventana de `run_all.py`.
+
+Registros: cada sesión crea `logs/AAAAMMDD-HHMMSS/` con un `.log` por servicio (hora con zona, `rid`, verbo, ruta, código y duración; nunca cuerpos, cookies ni secretos), `seed.log` y `entorno.txt` (commit, versión de Python y paquetes). El gateway devuelve el `rid` al navegador en la cabecera `X-Request-Id`.
 
 **Correos en modo prueba:** el código de verificación y la boleta se guardan como archivos en `data/outbox/`. Si defines `SMTP_HOST` se envían por SMTP real.
 **Pagos en modo prueba:** `pago.html` simula al proveedor; el aviso pasa por la misma verificación de firma e idempotencia que el webhook real.
@@ -92,4 +95,4 @@ La lista completa (ID, verbo, ruta, roles, destino) está en la tabla `RUTAS` de
 
 ## Estructura
 
-`common/` utilidades · `services/*/main.py` microservicios y gateway · `seed/` catálogo inicial · `scripts/` ejecución, datos de prueba y demostración · `tests/` pruebas · `docs/` arquitectura y evidencias. Si se copia la carpeta `Frontend/` junto a `services/`, el gateway la sirve en http://localhost:8000.
+`common/` utilidades · `services/*/main.py` microservicios y gateway · `seed/` catálogo inicial · `scripts/` ejecución, datos de prueba y demostración · `tests/` pruebas · `docs/` arquitectura y evidencias. El gateway sirve el frontend en http://localhost:8000 desde `FRONTEND_DIR`, `backend/Frontend/` o `../frontend/dulceTentacion/` (el primero que exista).

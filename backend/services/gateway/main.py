@@ -5,7 +5,9 @@ import httpx
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from common.lib import SECRETS, url, ROOT
+from common.lib import SECRETS, url, ROOT, SERVICIO, log
+
+SERVICIO["nombre"] = "gateway"
 
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 client = httpx.AsyncClient(timeout=5)
@@ -55,6 +57,7 @@ RUTAS = [
 COMPILADAS = [(r, re.compile("^" + re.sub(r"\{(\w+)\}", r"(?P<\1>[^/]+)", r[2]) + "$")) for r in RUTAS]
 VENTANAS = defaultdict(deque)
 REENVIAR = ("content-type", "idempotency-key", "x-provider-signature")
+ESTRICTAS = ("S03", "S04", "S05")  # registro, verificación y login: 20 por minuto por IP; el resto 300
 
 
 def error(status, code, msg, **h):
@@ -78,7 +81,22 @@ def health():
 
 @app.api_route("/api/v1/{resto:path}", methods=["GET", "POST", "PUT", "DELETE"])
 async def api(request: Request, resto: str):
-    rid, path, ip = uuid.uuid4().hex[:12], "/api/v1/" + resto, request.client.host
+    """Envuelve cada solicitud: genera el rid, lo devuelve al navegador en X-Request-Id y registra
+    toda respuesta, incluidas las denegaciones (401, 403, 404, 429) que antes no dejaban registro."""
+    rid, info, t0 = uuid.uuid4().hex[:12], {"sid": "-", "svc": "-"}, time.perf_counter()
+    try:
+        resp = await _atender(request, resto, rid, info)
+    except Exception as e:  # p. ej. secreto no disponible: respuesta controlada en vez de un 500 sin cuerpo
+        log(f"rid={rid} error interno {type(e).__name__}")
+        resp = error(500, "ERROR_INTERNO", "Error interno del gateway")
+    resp.headers["X-Request-Id"] = rid
+    log(f"rid={rid} {info['sid']} {request.method} /api/v1/{resto} -> {info['svc']} {resp.status_code} "
+        f"{int((time.perf_counter() - t0) * 1000)}ms")
+    return resp
+
+
+async def _atender(request: Request, resto: str, rid: str, info: dict):
+    path, ip = "/api/v1/" + resto, request.client.host
     ruta = None
     for r, rx in COMPILADAS:
         m = rx.match(path) if r[1] == request.method else None
@@ -87,18 +105,21 @@ async def api(request: Request, resto: str):
             break
     if not ruta:
         return error(404, "RUTA_NO_ENCONTRADA", "Ruta no encontrada")
-    if limitado((ip, "auth" if "/auth/" in path else "all"), 20 if "/auth/" in path else 300):
+    info["sid"] = ruta[0]
+    estricta = ruta[0] in ESTRICTAS
+    if limitado((ip, "auth" if estricta else "all"), 20 if estricta else 300):
         return error(429, "DEMASIADAS_SOLICITUDES", "Demasiadas solicitudes. Intenta más tarde", **{"Retry-After": "60"})
     origen = request.headers.get("origin")
     if request.method != "GET" and origen and origen not in ORIGINS:
         return error(403, "ORIGEN_NO_PERMITIDO", "Origen no permitido")
     sid, _, _, roles, svc, destino = ruta
+    info["svc"] = svc or "gateway"
     quien, token = None, request.cookies.get("session_token")
     if roles != "anon":
         if token:
             try:
                 r = await client.post(url("auth") + "/introspect", json={"token": token},
-                                      headers={"X-Internal-Secret": SECRETS.get("auth_in")})
+                                      headers={"X-Internal-Secret": SECRETS.get("auth_in"), "X-Request-Id": rid})
                 quien = r.json() if r.status_code == 200 and r.json().get("active") else None
             except httpx.HTTPError:
                 return error(503, "AUTH_NO_DISPONIBLE", "El servicio de autenticación no responde")
@@ -109,9 +130,9 @@ async def api(request: Request, resto: str):
         if not set(quien["roles"]) & set(roles):
             return error(403, "SIN_PERMISO", "No tienes permiso para esta operación")
     if sid == "S06":
-        return {"id": quien["user_id"], "nombre": quien["username"], "roles": quien["roles"]}
+        return JSONResponse({"id": quien["user_id"], "nombre": quien["username"], "roles": quien["roles"]})
     if sid == "S07":
-        await client.post(url("auth") + "/logout", json={"token": token}, headers={"X-Internal-Secret": SECRETS.get("auth_in")})
+        await client.post(url("auth") + "/logout", json={"token": token}, headers={"X-Internal-Secret": SECRETS.get("auth_in"), "X-Request-Id": rid})
         resp = Response(status_code=204)
         resp.delete_cookie("session_token", path="/")
         return resp
@@ -128,7 +149,6 @@ async def api(request: Request, resto: str):
         return error(504, "TIEMPO_AGOTADO", "El servicio tardó demasiado en responder")
     except httpx.HTTPError:
         return error(502, "SERVICIO_NO_DISPONIBLE", "El servicio no responde")
-    print(f"gateway rid={rid} {sid} {request.method} {path} -> {svc} {r.status_code}", flush=True)
     if sid == "S05" and r.status_code == 200:
         d = r.json()
         resp = JSONResponse({"usuario": d["usuario"], "expiraEn": d["expires_in"]})
@@ -138,7 +158,13 @@ async def api(request: Request, resto: str):
     return Response(r.content, r.status_code, media_type=r.headers.get("content-type"))
 
 
-# El frontend es opcional: si existe la carpeta Frontend (Evaluación 3) el gateway la sirve en el mismo origen.
-FRONT = pathlib.Path(os.getenv("FRONTEND_DIR", ROOT / "Frontend"))
-if FRONT.is_dir():
+# El gateway sirve el frontend en el mismo origen (la cookie de sesión y la verificación de Origin lo exigen).
+# Orden de búsqueda: FRONTEND_DIR, backend/Frontend (estructura de la Evaluación 2) y ../frontend/dulceTentacion
+# (estructura del repositorio de la Evaluación 3).
+_CANDIDATAS = [os.getenv("FRONTEND_DIR"), ROOT / "Frontend", ROOT.parent / "frontend" / "dulceTentacion"]
+FRONT = next((pathlib.Path(c) for c in _CANDIDATAS if c and pathlib.Path(c).is_dir()), None)
+if FRONT:
+    log(f"frontend servido desde {FRONT}")
     app.mount("/", StaticFiles(directory=FRONT, html=True), name="web")
+else:
+    log("frontend no encontrado: solo se atiende /api/v1")

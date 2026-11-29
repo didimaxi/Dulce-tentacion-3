@@ -24,7 +24,9 @@ STAFF = ("admin", "despacho", "dueno")
 
 
 def ahora():
-    return datetime.now().isoformat(timespec="seconds")
+    # Con zona horaria (p. ej. 2026-11-29T20:40:00-03:00): las evidencias deben indicar la zona.
+    # Los primeros 10 caracteres siguen siendo la fecha, que es lo que usan los filtros desde/hasta.
+    return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
 def pedido(oid):

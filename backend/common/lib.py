@@ -1,5 +1,6 @@
 """Utilidades compartidas: secretos, base de datos, errores, identidad y llamadas entre servicios."""
-import os, re, json, time, hmac, uuid, sqlite3, hashlib, threading, pathlib, smtplib, unicodedata
+import os, re, json, time, hmac, uuid, sqlite3, asyncio, hashlib, threading, pathlib, smtplib, contextvars, unicodedata
+from datetime import datetime
 from contextlib import contextmanager
 from email.message import EmailMessage
 import httpx
@@ -24,6 +25,18 @@ _load_env()
 DATA = pathlib.Path(os.getenv("DATA_DIR", ROOT / "data"))
 DATA.mkdir(parents=True, exist_ok=True)
 PORTS = {"auth": 9100, "clients": 9101, "inventory": 9102, "orders": 9103, "payments": 9104, "graphql": 9105}
+SERVICIO = {"nombre": os.getenv("SERVICE_NAME", "-")}
+RID = contextvars.ContextVar("rid", default=None)  # identificador de correlación de la solicitud en curso
+
+
+def ahora_iso():
+    """Fecha y hora local con zona horaria, para registros y evidencias."""
+    return datetime.now().astimezone().isoformat(timespec="milliseconds")
+
+
+def log(mensaje):
+    """Una línea de registro: hora con zona, servicio y mensaje. Nunca incluir secretos, cookies ni cuerpos."""
+    print(f"{ahora_iso()} {SERVICIO['nombre']} {mensaje}", flush=True)
 
 
 class SecretProvider:
@@ -40,9 +53,12 @@ class SecretProvider:
                 valor = r.json()["data"]["data"].get(ref) if r.status_code == 200 else None
             except Exception:
                 valor = None
+        origen = "vault" if valor else "env"
         valor = valor or os.getenv("SECRET_" + ref.upper())
         if not valor:
+            log(f"secreto ref={ref} origen=ninguno (no disponible)")
             raise RuntimeError(f"Secreto '{ref}' no disponible")
+        log(f"secreto ref={ref} origen={origen}")  # se registra la referencia y la fuente, nunca el valor
         self._cache[ref] = valor
         return valor
 
@@ -118,7 +134,7 @@ def url(svc):
 
 
 def call(svc, method, path, *, who=None, json=None, params=None, content=None, headers=None, rid=None):
-    h = {"X-Internal-Secret": SECRETS.get(svc + "_in"), "X-Request-Id": rid or uuid.uuid4().hex[:12]}
+    h = {"X-Internal-Secret": SECRETS.get(svc + "_in"), "X-Request-Id": rid or RID.get() or uuid.uuid4().hex[:12]}
     if who:
         h.update({"X-User-Id": who.id, "X-User-Name": who.name, "X-User-Roles": ",".join(who.roles)})
     h.update(headers or {})
@@ -178,15 +194,27 @@ def send_mail(to, subject, body):
 
 
 def mkapp(name, ref):
+    SERVICIO["nombre"] = name
     app = FastAPI(title=name, docs_url=None, redoc_url=None, openapi_url=None,
                   dependencies=[Depends(_inbound(ref))])
+    demora = int(os.getenv("SIMULAR_DEMORA_MS", "0") or 0)
+    if demora:
+        log(f"FALLA CONTROLADA ACTIVA: cada solicitud se demora {demora} ms (SIMULAR_DEMORA_MS)")
 
     @app.middleware("http")
     async def mw(request: Request, call_next):
         if request.url.path == "/health":
             return JSONResponse({"status": "ok", "service": name})
-        resp = await call_next(request)
-        print(f"{name} rid={request.headers.get('x-request-id', '-')} {request.method} {request.url.path} {resp.status_code}", flush=True)
+        rid = request.headers.get("x-request-id", "-")
+        token = RID.set(rid if rid != "-" else None)  # call() reutiliza este rid al llamar a otros servicios
+        t0 = time.perf_counter()
+        try:
+            if demora:
+                await asyncio.sleep(demora / 1000)
+            resp = await call_next(request)
+        finally:
+            RID.reset(token)
+        log(f"rid={rid} {request.method} {request.url.path} {resp.status_code} {int((time.perf_counter() - t0) * 1000)}ms")
         return resp
 
     @app.exception_handler(StarletteHTTPException)
