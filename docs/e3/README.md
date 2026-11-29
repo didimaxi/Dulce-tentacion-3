@@ -1,0 +1,33 @@
+# Expediente de validación — Evaluación 3
+
+Integración frontend–backend de Dulce Tentación y su validación basada en evidencias.
+
+Regla que sigue todo el expediente: **requisito → criterio de aceptación → prueba → ejecución → evidencia → conclusión**. Ninguna afirmación de logro se escribe sin una ejecución (RUN) y una evidencia (E) que la respalden.
+
+## Índice y estado
+
+| Entregable | Etapa | Archivo | Estado |
+|---|---|---|---|
+| Ficha del entorno y versiones | 1 | [01-linea-base.md §1, §8](01-linea-base.md) | Redactada; falta comprobación por un segundo integrante (§8.5) |
+| Decisiones de alcance | 1 | [01-linea-base.md §2](01-linea-base.md) | D05 y D06 confirmadas; D01–D04 provisorias |
+| Inventario de flujos con riesgo y prioridad | 1 | [01-linea-base.md §6](01-linea-base.md), [inventario-flujos.csv](inventario-flujos.csv) | Redactado; falta asignar responsables |
+| Diagrama del recorrido de las solicitudes | 1 | [01-linea-base.md §7](01-linea-base.md) | Redactado |
+| Limitaciones iniciales y clasificación de dependencias | 1 | [01-linea-base.md §4.4, §5](01-linea-base.md) | Redactado |
+| Matriz de requisitos y criterios de aceptación | 2 | `02-criterios-y-protocolos.md` | No iniciado |
+| Fichas de prueba (protocolos) | 2 | `02-criterios-y-protocolos.md` | No iniciado |
+| Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | Iniciada |
+| Contratos actualizados | 3 | `contratos.md` | No iniciado |
+| Registro de ejecuciones | 4 | `04-ejecuciones.md` | No iniciado |
+| Paquete de evidencias | 4 | `evidencias/` | No iniciado |
+| Registro de incidencias | 5 | `05-incidencias.md` | No iniciado |
+| Indicadores y conclusiones | 6 | `06-resultados.md` | No iniciado |
+| Matriz de trazabilidad | 7 | `trazabilidad.xlsx` | No iniciado |
+| Informe final y guion de defensa | 7 | `informe-final` | No iniciado |
+
+## Convención de identificadores
+
+Ver [01-linea-base.md §3](01-linea-base.md). Se conservan `RF01–RF11` y `S01–S34` de la Evaluación 2; las pantallas pasan a `PAN01–PAN14`.
+
+## Reglas de protección
+
+Ningún archivo de este expediente puede contener contraseñas, tokens, cookies, valores de `SECRET_*` ni `DEMO_PASSWORD`. Antes de agregar capturas, exports HAR o logs, revisarlos y anotar cualquier enmascaramiento en la ficha de la ejecución.
