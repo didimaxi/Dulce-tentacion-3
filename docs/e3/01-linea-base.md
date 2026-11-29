@@ -274,11 +274,22 @@ python scripts/run_all.py          # ventana 1, queda abierta
 python scripts/seed.py             # ventana 2
 ```
 
-Restauración del estado inicial: detener `run_all.py` (Ctrl+C), borrar la carpeta `backend/data/` y repetir los dos últimos comandos. Es manual (A08); se automatiza en la preparación del entorno (incremento I00).
+Restauración del estado inicial: detener `run_all.py` (Ctrl+C), borrar la carpeta `backend/data/` y repetir los dos últimos comandos. Es manual (A08); se automatiza en el incremento I00 (§8.5).
 
 El frontend de la línea base se abre directamente como archivos HTML; no se sirve desde el gateway porque el gateway busca `backend/Frontend/`, que no existe en esta estructura.
 
-### 8.5 Criterio para avanzar
+### 8.5 Inicio y restauración desde el incremento I00
+
+Desde el commit `4fcef0a` el procedimiento es (desde `backend/`):
+
+```powershell
+python scripts/gen_env.py                  # solo la primera vez
+python scripts/run_all.py --reset --seed   # borra data/, inicia los 7 servicios y siembra las cuentas
+```
+
+Volver al estado inicial = `salir` en la ventana de `run_all.py` y repetir el segundo comando. Cada sesión deja sus registros en `backend/logs/AAAAMMDD-HHMMSS/` (un `.log` por servicio, `seed.log`, `entorno.txt` con commit y paquetes). El frontend queda disponible en http://localhost:8000. Verificación pendiente: [verificacion-I00.md](verificacion-I00.md).
+
+### 8.6 Criterio para avanzar
 
 Otro integrante debe poder, solo con este documento: clonar el repositorio, identificar la etiqueta, iniciar el backend, sembrar las cuentas y volver al estado inicial. Se registra quién lo comprobó y cuándo:
 

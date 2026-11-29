@@ -1,0 +1,27 @@
+# Verificación del incremento I00 — entorno reproducible y trazable
+
+I00 no integra pantallas: prepara el entorno para que las pruebas de la Etapa 4 sean repetibles y sus evidencias correlacionables. Estos chequeos son **diagnósticos** (validan la herramienta de medición), no pruebas de aceptación P; su resultado se anota en la bitácora.
+
+Estado: **no ejecutado**. El código se escribió y se compiló, pero el entorno donde se preparó no tenía FastAPI, httpx ni Strawberry. Lo único comprobado allí fue `run_all.py` con servicios falsos (arranque, `--reset`, `--seed`, `--excluir`, `--demorar`, órdenes `detener`/`iniciar`) y que el `rid` se propaga desde el middleware hasta los endpoints síncronos con starlette 1.7 y anyio 4.15.
+
+Ejecutar desde `backend/` en Windows PowerShell, con el entorno virtual activado y `pip install -r requirements.txt` hecho.
+
+| # | Paso | Resultado esperado | Resultado observado |
+|---|---|---|---|
+| V1 | `python scripts/gen_env.py` (solo la primera vez) y luego `python scripts/run_all.py --reset --seed` | Mensajes "datos borrados", "servicios activos", "seed terminado con código 0". Se crea `logs/<fecha-hora>/` | |
+| V2 | Abrir `logs/<fecha-hora>/entorno.txt` | Fecha con zona, Python, commit, `version` con la etiqueta o el hash, lista de paquetes; **ningún valor de secreto** | |
+| V3 | Abrir http://localhost:8000 en el navegador | Se ve la página de inicio de Dulce Tentación (servida por el gateway) y `gateway.log` dice "frontend servido desde …frontend\dulceTentacion" | |
+| V4 | En otra terminal: `python -m pytest tests -q` | 13 pruebas aprobadas | |
+| V5 | Repetir V4 inmediatamente | 13 aprobadas (antes de I00, repeticiones seguidas podían recibir 429) | |
+| V6 | DevTools → Red: abrir http://localhost:8000/api/v1/products?limit=3 | Respuesta 200 con cabecera `X-Request-Id`; el mismo valor aparece en `gateway.log` y en `inventory.log` | |
+| V7 | Abrir http://localhost:8000/api/v1/orders sin sesión | 401 con `X-Request-Id`; `gateway.log` tiene una línea con ese rid y `401` (antes de I00 los rechazos no se registraban) | |
+| V8 | Ejecutar `python scripts/demo.py` y buscar en los logs el rid de una creación de pedido (`S10 POST`) | El mismo rid aparece en `gateway.log`, `orders.log` **y** `inventory.log` (`POST /reservations`): correlación de punta a punta | |
+| V9 | Buscar "secreto ref=" en los logs | Líneas como `secreto ref=orders_in origen=env` en los servicios que lo usan, sin el valor | |
+| V10 | En la ventana de `run_all.py`: `detener payments`; luego `estado` | payments "detenido a propósito"; los demás siguen activos | |
+| V11 | Con payments detenido: en la otra terminal iniciar sesión como cliente1 con `demo.py` o curl e intentar iniciar un pago | 502 `SERVICIO_NO_DISPONIBLE` con `X-Request-Id`; el sistema no cae | |
+| V12 | `iniciar payments`, repetir V11 | El pago se inicia (201) | |
+| V13 | `salir`; luego `python scripts/run_all.py --demorar inventory=6000`; pedir `/api/v1/products` | 504 `TIEMPO_AGOTADO` tras unos 5 s; `inventory.log` muestra "FALLA CONTROLADA ACTIVA" | |
+| V14 | `salir`; `python scripts/run_all.py --reset --seed` dos veces seguidas, con `pytest` entre ellas | Ambas corridas de pytest con 13 aprobadas: el estado inicial se restaura | |
+| V15 | Revisar `git status` | `logs/`, `data/` y `.env` no aparecen (están ignorados) | |
+
+Registrar al final: fecha y hora con zona, integrante que ejecutó, equipo y sistema operativo, carpeta de logs usada. Si algún paso falla, no corregir en silencio: anotar el resultado observado y abrir una incidencia.
