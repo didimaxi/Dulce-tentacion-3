@@ -13,12 +13,12 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Inventario de flujos con riesgo y prioridad | 1 | [01-linea-base.md §6](01-linea-base.md), [inventario-flujos.csv](inventario-flujos.csv) | Redactado; falta asignar responsables |
 | Diagrama del recorrido de las solicitudes | 1 | [01-linea-base.md §7](01-linea-base.md) | Redactado |
 | Limitaciones iniciales y clasificación de dependencias | 1 | [01-linea-base.md §4.4, §5](01-linea-base.md) | Redactado |
-| Matriz de requisitos y criterios de aceptación | 2 | `02-criterios-y-protocolos.md` | No iniciado |
-| Fichas de prueba (protocolos) | 2 | `02-criterios-y-protocolos.md` | No iniciado |
+| Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Borrador v0.1: 17 requisitos, 35 criterios |
+| Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.1: 34 fichas; falta revisión cruzada y fijar ids de productos (D01) |
 | Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00 registrado; verificación pendiente ([verificacion-I00.md](verificacion-I00.md)) |
 | Contratos actualizados | 3 | `contratos.md` | No iniciado |
-| Registro de ejecuciones | 4 | `04-ejecuciones.md` | No iniciado |
-| Paquete de evidencias | 4 | `evidencias/` | No iniciado |
+| Registro de ejecuciones | 4 | [04-ejecuciones.md](04-ejecuciones.md) | Plantilla lista; sin ejecuciones |
+| Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención de nombres lista; sin evidencias |
 | Registro de incidencias | 5 | `05-incidencias.md` | No iniciado |
 | Indicadores y conclusiones | 6 | `06-resultados.md` | No iniciado |
 | Matriz de trazabilidad | 7 | `trazabilidad.xlsx` | No iniciado |
