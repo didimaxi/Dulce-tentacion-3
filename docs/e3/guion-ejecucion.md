@@ -256,10 +256,12 @@ Preparación: `e3 preparar-bloque E` → anotar **DT-3** (pagado primero), **DT-
 | Prueba | Cómo | Nota |
 |---|---|---|
 | P26 Vault | Solo si alguien tiene Docker (D04). Seguir la ficha | Sin Docker: **bloqueada**, con el motivo "D04 sin resolver"; RI05 no se declara demostrado |
-| P27 Responsivo | Recorrer las 14 páginas en 1366×768 y en 390×844: menú ☰, modal de acceso, carrito, checkout con un error de validación (confirmar sin dirección), Mis pedidos y panel. Una captura por página y viewport | Buscar barra de desplazamiento horizontal y textos que se tapan |
+| P27 Responsivo | Recorrer las 17 páginas en 1366×768 y en 390×844: menú ☰, modal de acceso, carrito, checkout con un error de validación (confirmar sin dirección), Mis pedidos y panel. Una captura por página y viewport | Buscar barra de desplazamiento horizontal y textos que se tapan |
 | P28 Registro | Seguir la ficha. El código llega a `backend\data\outbox`; **taparlo** en la captura | La clave nueva no se anota |
 | P29 Anulación | Preparación: `e3 crear-pedido cliente1@ejemplo.cl 1 1 --pagar` dos veces. Avanzar uno a "En preparación" desde el panel. En Mis pedidos, anular el otro con el motivo `Cliente cambió de opinión` | En el que está en preparación no aparece "Anular pedido" |
-| P30, P31, P32 | Requieren las pantallas de perfil, productos y reporte (prioridad 2 de D02), que **no están implementadas** | Si siguen sin existir: **bloqueada**, con el motivo "pantalla no implementada (D02)" |
+| P30 Mi perfil | Como cliente1: ícono de persona → **Mi perfil** → teléfono `+56933334444` → Guardar cambios → recargar. RUN y correo aparecen como texto, no como campos editables | S09 200 en Red |
+| P31 Productos | Como admin (incógnito): ícono de persona → **Productos y stock** → en Galletas chips de chocolate, desactivar "Disponible para la venta" → **Guardar disponibilidad**. En la ventana normal, sin sesión, recargar la Carta: "Agotado" | S22 200 en Red |
+| P32 Reporte | Preparación: `e3 crear-pedido cliente1@ejemplo.cl 1 1 --pagar`, `e3 crear-pedido cliente2@ejemplo.cl 9 2 --pagar` y `e3 crear-pedido cliente1@ejemplo.cl 17 3 --pagar`; anotar los totales. Como dueña: **Reporte de ventas** → Consultar (por día). Luego Desde `2026-12-31`, Hasta `2026-12-01` → Consultar | Total del día = suma de los tres totales; rango invertido → 400 `RANGO_INVALIDO` con el mensaje |
 | P33 | `.venv\Scripts\python -m pytest "tests/test_stack.py::test_admin_desde_cliente_denegado" -v` | Con run_all en marcha, al final de la RUN |
 
 ## 5. Al terminar las 21 RUN

@@ -98,4 +98,5 @@ const flag = (n) => fs.writeFileSync(FLAGS + n, "1"), hay = (n) => fs.existsSync
   ok("CA31/P29", t3.querySelector(".estado-pedido").textContent === "En preparación" && !t3.querySelector(".btn-outline-danger") && r409.status === 409 && (await r409.json()).error === "NO_ANULABLE",
     `${DT3} en preparación: sin botón Anular; por API → 409 NO_ANULABLE`);
   console.log(res.join("\n"));
+  const n = res.filter((x) => x.startsWith("OK")).length; console.log(`\n${n}/${res.length} verificaciones OK`);
 })().catch((e) => { console.log(res.join("\n")); console.log("ERROR PRUEBA", e); process.exit(1); });

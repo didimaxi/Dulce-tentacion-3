@@ -60,6 +60,32 @@ async function cerrarSesion() {
   await cargarSesion();
 }
 
+/* Enlaces del menú de sesión según el rol. Es comodidad: el permiso real lo decide el gateway en cada ruta. */
+const ENLACES_ROL = [
+  { id: "enlaceMiPerfil", href: "mi-perfil.html", texto: "Mi perfil", roles: ["cliente"] },
+  { id: "enlacePanelDespacho", href: "panel-despacho.html", texto: "Panel de despacho", roles: ["admin", "despacho", "dueno"] },
+  { id: "enlaceAdminProductos", href: "admin-productos.html", texto: "Productos y stock", roles: ["admin", "dueno"] },
+  { id: "enlaceReporteVentas", href: "reporte-ventas.html", texto: "Reporte de ventas", roles: ["admin", "dueno"] },
+];
+function actualizarEnlacesRol(roles, panelSesion) {
+  if (!panelSesion) return;
+  const misPedidos = panelSesion.querySelector('a[href="mis-pedidos.html"]');
+  if (misPedidos) misPedidos.style.display = roles.includes("cliente") ? "" : "none";
+  ENLACES_ROL.forEach((e) => {
+    let a = document.getElementById(e.id);
+    const corresponde = e.roles.some((r) => roles.includes(r));
+    if (corresponde && !a) {
+      a = document.createElement("a");
+      a.id = e.id;
+      a.href = e.href;
+      a.className = "btn btn-outline-secondary w-100 mb-2";
+      a.textContent = e.texto;
+      panelSesion.insertBefore(a, document.getElementById("btnCerrarSesion"));
+    }
+    if (a) a.style.display = corresponde ? "block" : "none";
+  });
+}
+
 function actualizarInterfazSesion() {
   const usuario = sesionActual;
   const iconoCuenta = document.getElementById("iconoCuenta");
@@ -75,18 +101,7 @@ function actualizarInterfazSesion() {
     if (panelSesion) panelSesion.style.display = "block";
     if (panelFormularios) panelFormularios.style.display = "none";
     if (nombreSesion) nombreSesion.textContent = usuario.nombre;
-    // Enlace al panel de despacho solo para personal interno. Es comodidad: el permiso lo decide el gateway (S31).
-    const esPersonal = (usuario.roles || []).some((r) => ["admin", "despacho", "dueno"].includes(r));
-    let enlacePanel = document.getElementById("enlacePanelDespacho");
-    if (esPersonal && panelSesion && !enlacePanel) {
-      enlacePanel = document.createElement("a");
-      enlacePanel.id = "enlacePanelDespacho";
-      enlacePanel.href = "panel-despacho.html";
-      enlacePanel.className = "btn btn-outline-secondary w-100 mb-2";
-      enlacePanel.textContent = "Panel de despacho";
-      panelSesion.insertBefore(enlacePanel, document.getElementById("btnCerrarSesion"));
-    }
-    if (enlacePanel) enlacePanel.style.display = esPersonal ? "block" : "none";
+    actualizarEnlacesRol(usuario.roles || [], panelSesion);
     mostrarMensaje("avisoSesion", "");
   } else {
     if (iconoCuenta) {

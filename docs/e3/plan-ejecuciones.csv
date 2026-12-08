@@ -19,4 +19,4 @@ RUN17;D;RC3 Mis pedidos (GraphQL);1366x768;2;P17,P18,P19,P20,P21;
 RUN18;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);2;P17,P18,P19,P21;
 RUN19;E;RC4 Despacho;1366x768;2;P23,P24,P25;
 RUN20;E;RC4 Despacho;390x844 (emulado);2;P23,P24;
-RUN21;F;Transversales y prioridad 2-3;1366x768 y 390x844;1;P26,P27,P28,P29,P30,P31,P32,P33;P26 depende de D04 (Docker); P30-P32 requieren pantallas aún no implementadas
+RUN21;F;Transversales y prioridad 2-3;1366x768 y 390x844;1;P26,P27,P28,P29,P30,P31,P32,P33;P26 depende de D04 (Docker); P30-P32 con las pantallas del I06

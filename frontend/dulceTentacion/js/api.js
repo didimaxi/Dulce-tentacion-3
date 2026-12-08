@@ -83,4 +83,5 @@ const api = {
   get: (ruta, params, opciones = {}) => apiFetch(ruta, { params, ...opciones }),
   post: (ruta, cuerpo, cabeceras, opciones = {}) => apiFetch(ruta, { metodo: "POST", cuerpo, cabeceras, ...opciones }),
   put: (ruta, cuerpo) => apiFetch(ruta, { metodo: "PUT", cuerpo }),
+  del: (ruta) => apiFetch(ruta, { metodo: "DELETE" }),
 };
