@@ -1,11 +1,4 @@
 @echo off
-rem ==========================================================
-rem  Publica este repositorio en GitHub (una sola vez).
-rem  Antes: crear en github.com un repositorio VACIO y PRIVADO
-rem  (sin README, sin .gitignore, sin licencia) y copiar su URL .git
-rem  El inicio de sesion lo pide Git Credential Manager en una
-rem  ventana propia de GitHub: nadie mas ve tu contrasena.
-rem ==========================================================
 chcp 65001 >nul
 cd /d "%~dp0"
 echo Tu nombre y correo quedaran como autor de tus proximos commits.
