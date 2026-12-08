@@ -75,6 +75,18 @@ function actualizarInterfazSesion() {
     if (panelSesion) panelSesion.style.display = "block";
     if (panelFormularios) panelFormularios.style.display = "none";
     if (nombreSesion) nombreSesion.textContent = usuario.nombre;
+    // Enlace al panel de despacho solo para personal interno. Es comodidad: el permiso lo decide el gateway (S31).
+    const esPersonal = (usuario.roles || []).some((r) => ["admin", "despacho", "dueno"].includes(r));
+    let enlacePanel = document.getElementById("enlacePanelDespacho");
+    if (esPersonal && panelSesion && !enlacePanel) {
+      enlacePanel = document.createElement("a");
+      enlacePanel.id = "enlacePanelDespacho";
+      enlacePanel.href = "panel-despacho.html";
+      enlacePanel.className = "btn btn-outline-secondary w-100 mb-2";
+      enlacePanel.textContent = "Panel de despacho";
+      panelSesion.insertBefore(enlacePanel, document.getElementById("btnCerrarSesion"));
+    }
+    if (enlacePanel) enlacePanel.style.display = esPersonal ? "block" : "none";
     mostrarMensaje("avisoSesion", "");
   } else {
     if (iconoCuenta) {

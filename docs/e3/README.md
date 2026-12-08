@@ -15,7 +15,7 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Limitaciones iniciales y clasificación de dependencias | 1 | [01-linea-base.md §4.4, §5](01-linea-base.md) | Redactado |
 | Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Borrador v0.1: 17 requisitos, 35 criterios |
 | Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.1: 34 fichas; falta revisión cruzada y fijar ids de productos (D01) |
-| Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00 registrado; verificación pendiente ([verificacion-I00.md](verificacion-I00.md)) |
+| Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00–I05 integrados y pre-verificados; verificación del equipo pendiente ([verificacion-I00.md](verificacion-I00.md)). Guías para la defensa en [explicaciones/](explicaciones/) |
 | Contratos actualizados | 3 | `contratos.md` | No iniciado |
 | Registro de ejecuciones | 4 | [04-ejecuciones.md](04-ejecuciones.md) | Plantilla lista; sin ejecuciones |
 | Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención de nombres lista; sin evidencias |

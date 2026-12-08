@@ -109,6 +109,7 @@ Se heredan del diagnóstico técnico del 2026-11-29. Los marcados con † ya est
 | A24 † | Baja | Sandbox de pagos activa por defecto |
 | A25 | Alta | Ambigüedad sobre el frontend de referencia (resuelta por D05) |
 | A26 | Media | Choque de identificadores entre E2 y la pauta (resuelto por §3) |
+| A27 | Media | S33 (orden de despacho) arma HTML con nombre, teléfono y dirección del cliente **sin escapar**: abierto directamente en una pestaña del sitio, un valor con HTML se ejecutaría con la sesión del personal. Detectado por revisión de código durante el I05, no explotado. Mitigado en la interfaz (iframe con `sandbox` vacío); la corrección en el backend queda para la Etapa 5 |
 
 Política para estos problemas: los que impiden medir (A06–A09) se corrigen antes de ejecutar, en la preparación del entorno. Los defectos funcionales del backend (A10, A11, A13–A15) se mantienen hasta que una prueba planificada los confirme; entonces se registran como incidencia citando este origen, se corrigen y se reejecuta.
 
