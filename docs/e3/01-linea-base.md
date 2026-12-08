@@ -28,7 +28,7 @@ Este documento registra el estado del sistema **antes** de cualquier cambio de l
 
 | ID | Decisión | Estado | Consecuencia |
 |---|---|---|---|
-| D01 | El catálogo oficial es la carta del frontend actual (28 productos). El seed del backend (18 productos de la Evaluación 1) se reemplazará | **Provisoria**: recomendación técnica, pendiente de confirmación del equipo | Cambio de contrato de datos registrado en la bitácora (incremento 1). Las pruebas que asumen "producto 1 = $18.900" deberán actualizarse y reejecutarse |
+| D01 | El catálogo oficial es el del informe de la Evaluación 2: 18 productos en 6 categorías (tortas, pasteles, calientes, frías, sándwich, galletas), que es exactamente `backend/seed/productos.json`. Los 28 productos escritos en el HTML del frontend se reemplazan por los que entrega S01 | **Confirmada** por el equipo el 2026-12-08 (sustituye la recomendación provisoria de usar la carta del frontend) | Sin cambios en el backend ni en sus pruebas. En el incremento I01 la Carta, Inicio y Tortas pasan a mostrar los productos de S01; los nombres y precios visibles cambian respecto de la línea base. El seed solo trae `emoji`, no imágenes: la presentación visual se resuelve en el frontend sin cambiar el contrato |
 | D02 | Pantallas internas: panel de despacho en prioridad 1; administración de productos y reporte de ventas en prioridad 2; mantenedores de clientes y usuarios internos en prioridad 3 (verificación solo por API, declarada) | **Provisoria** | RF09 y parte de RF08 podrían quedar "parcialmente demostrados" si no se integran en pantalla |
 | D03 | El botón "Enviar pedido por WhatsApp" se mantiene sin cambios como canal alternativo, fuera del alcance validado | **Provisoria** (no se eliminan funcionalidades sin autorización) | No se emiten conclusiones sobre ese canal |
 | D04 | Administrador de secretos real: Vault 1.17 en modo desarrollo mediante Docker Compose. El modo local (variables `SECRET_*`) se usa para desarrollo, no para acreditar el requisito | **Pendiente**: confirmar qué integrante dispone de Docker Desktop | Si no hay Docker, alternativa: binario de Vault en modo dev en Windows |
@@ -84,7 +84,7 @@ Se heredan del diagnóstico técnico del 2026-11-29. Los marcados con † ya est
 | ID | Prioridad | Resumen |
 |---|---|---|
 | A01 | Crítica | Frontend sin conexión al backend; login, registro y compra simulados |
-| A02 | Crítica | Catálogos distintos: 28 productos en el frontend, 18 en el seed |
+| A02 | Crítica | Catálogos distintos: 28 productos en el frontend, 18 en el seed (decisión tomada en D01; se resuelve en I01) |
 | A03 | Crítica | `payments` devuelve `urlPago=/pago.html`, página inexistente |
 | A04 | Crítica | Contrato de registro incompatible: 3 campos y clave ≥ 4 en el front; 11 campos, clave ≥ 10 y verificación en el back |
 | A05 † | Crítica | Vault solo en Docker Compose, nunca probado |

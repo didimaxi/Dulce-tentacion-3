@@ -1,8 +1,8 @@
 # Etapa 2 — Criterios de aceptación y protocolos de prueba
 
-**Versión del protocolo: 0.1 (borrador)** · Fecha: 2026-12-07 (America/Santiago)
+**Versión del protocolo: 0.2 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
 
-Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2), y (3) el resultado de la verificación del incremento I00. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
+Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2) — **cumplida el 2026-12-08**, y (3) el resultado de la verificación del incremento I00 en Windows. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
 
 Muchos criterios describen pantallas que todavía no existen (checkout, pago, Mis pedidos, panel de despacho). Es intencional: la pauta pide definir los criterios antes de integrar, y estos criterios son también la especificación de los incrementos I01–I05.
 
@@ -93,9 +93,9 @@ Datos ficticios. Las contraseñas no se escriben: todas las cuentas usan `DEMO_P
 | cliente1 | `cliente1@ejemplo.cl` (María Pérez Soto, Providencia) |
 | cliente2 | `cliente2@ejemplo.cl` (Juan Rojas Díaz) |
 | despacho, admin, dueño | `despacho@dulce.cl`, `admin@dulce.cl`, `dueno@dulce.cl` |
-| PROD-A | Producto disponible con stock 20. **Id por fijar al aplicar D01** (hoy: id 1 del seed vigente) |
-| PROD-B | Producto que la preparación deja con stock 2: `e3_verificar.py preparar-stock <id> 2`. **Id por fijar** |
-| PROD-C | Producto que la preparación deja no disponible: `e3_verificar.py preparar-stock <id> 20 --no-disponible`. **Id por fijar** |
+| PROD-A | id 1, Torta tres leches, $18.900, stock 20 |
+| PROD-B | id 9, Brownie con nueces, $2.500; la preparación lo deja con stock 2: `e3_verificar.py preparar-stock 9 2` |
+| PROD-C | id 17, Galletas chips de chocolate, $1.800; la preparación lo deja no disponible: `e3_verificar.py preparar-stock 17 20 --no-disponible` |
 | Dirección | `Av. Siempre Viva 742` |
 | Comuna dentro de cobertura | `Providencia` |
 | Comuna fuera de cobertura | `Puente Alto` |
@@ -151,11 +151,11 @@ En las precondiciones, "versión" es siempre la etiqueta o commit que declare la
 
 **P02 — Producto agotado no se puede agregar**
 - Identificación: F01 · RF06 · CA02 · RC1 límite
-- Precondiciones: EI; `e3_verificar.py preparar-stock <PROD-C> 20 --no-disponible`
+- Precondiciones: EI; `e3_verificar.py preparar-stock 17 20 --no-disponible`
 - Procedimiento: 1) Abrir la Carta. 2) Ubicar PROD-C. 3) Intentar agregarlo
 - Resultado esperado: PROD-C aparece "Agotado", con el botón deshabilitado; el carrito no cambia; S01 informa `disponible: false` para PROD-C
 - Verificación: V-UI, V-RED (el ítem de PROD-C en S01), V-LOG (rid de la preparación S22)
-- Restauración: `e3_verificar.py preparar-stock <PROD-C> 20`
+- Restauración: `e3_verificar.py preparar-stock 17 20`
 
 **P03 — Inventory demorado o caído y recuperación**
 - Identificación: F01 · RI03 · CA03 · RC1 fallo
@@ -209,11 +209,11 @@ En las precondiciones, "versión" es siempre la etiqueta o commit que declare la
 
 ### Bloque C — RC2 Compra y pago
 
-Orden: P09 → P10 → P08 → P14 → P11 → P13 → P12 → P15 → P16. Preparación al inicio del bloque: `preparar-stock <PROD-B> 2`.
+Orden: P09 → P10 → P08 → P14 → P11 → P13 → P12 → P15 → P16. Preparación al inicio del bloque: `preparar-stock 9 2`.
 
 **P09 — Comuna fuera de cobertura**
 - Identificación: F06 · RF01 · CA10 · RC2 rechazo
-- Precondiciones: EI + preparación; sesión de cliente1; carrito con PROD-A ×2; anotar `producto <PROD-A>`
+- Precondiciones: EI + preparación; sesión de cliente1; carrito con PROD-A ×2; anotar `producto 1`
 - Procedimiento: checkout → despacho → `Av. Siempre Viva 742`, `Puente Alto` → Confirmar
 - Resultado esperado: 422 `FUERA_COBERTURA`; mensaje junto a la comuna; el carrito sigue igual; `reservado` de PROD-A sin cambio; S11 sin pedidos nuevos
 - Verificación: V-UI, V-RED, V-LOG, V-API (producto antes y después)
@@ -232,7 +232,7 @@ Orden: P09 → P10 → P08 → P14 → P11 → P13 → P12 → P15 → P16. Prep
 - Precondiciones: sesión de cliente1; carrito con PROD-A ×2
 - Procedimiento: checkout → despacho → `Av. Siempre Viva 742`, `Providencia` → Confirmar; anotar el `DT-…` mostrado
 - Resultado esperado: S10 201 con `PENDIENTE_PAGO` y total = 2 × el precio de S01; la interfaz muestra id y total; `reservado` de PROD-A +2 y `stock` sin cambio
-- Verificación: V-UI, V-RED, V-LOG (el mismo rid en gateway, orders e inventory `POST /reservations`), V-API (`pedido DT-…` y `producto <PROD-A>`)
+- Verificación: V-UI, V-RED, V-LOG (el mismo rid en gateway, orders e inventory `POST /reservations`), V-API (`pedido DT-…` y `producto 1`)
 - Restauración: continúa en P11
 
 **P14 — Doble envío del pedido**
@@ -286,7 +286,7 @@ Orden: P09 → P10 → P08 → P14 → P11 → P13 → P12 → P15 → P16. Prep
 
 ### Bloque D — RC3 Mis pedidos (GraphQL)
 
-Preparación al inicio del bloque: `e3_verificar.py crear-pedido cliente1@ejemplo.cl <PROD-A> 2 --pagar` (anotar `DT-1`) y `crear-pedido cliente1@ejemplo.cl <PROD-A> 1` (anotar `DT-2`, pendiente).
+Preparación al inicio del bloque: `e3_verificar.py crear-pedido cliente1@ejemplo.cl 1 2 --pagar` (anotar `DT-1`) y `crear-pedido cliente1@ejemplo.cl 1 1` (anotar `DT-2`, pendiente).
 
 **P17 — Historial agregado**
 - Identificación: F08 · RI04, RF07 · CA18 · RC3 éxito
@@ -339,7 +339,7 @@ Preparación al inicio del bloque: `e3_verificar.py crear-pedido cliente1@ejempl
 
 ### Bloque E — RC4 Despacho
 
-Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl <PROD-A> 1 --pagar` (DT-3), luego `crear-pedido cliente2@ejemplo.cl <PROD-A> 1 --pagar` (DT-4), luego `crear-pedido cliente1@ejemplo.cl <PROD-A> 1` (DT-5, pendiente).
+Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar` (DT-3), luego `crear-pedido cliente2@ejemplo.cl 1 1 --pagar` (DT-4), luego `crear-pedido cliente1@ejemplo.cl 1 1` (DT-5, pendiente).
 
 **P23 — Panel por orden de llegada y avance de estado**
 - Identificación: F10 · RF11, RF02 · CA24, CA25 · RC4 éxito
@@ -485,6 +485,7 @@ Con este diseño, los 17 requisitos en alcance tienen criterios y pruebas defini
 | Versión | Fecha | Autor o revisor | Cambio y motivo | Pruebas a repetir |
 |---|---|---|---|---|
 | 0.1 | 2026-12-07 | Borrador preparado con asistencia de IA para revisión del equipo | Versión inicial | — |
+| 0.2 | 2026-12-08 | Asistente, por decisión del equipo | D01 confirmada (catálogo de 18 productos del informe E2): PROD-A = 1, PROD-B = 9, PROD-C = 17 | — (aún no hay ejecuciones) |
 | 1.0 | | Revisor: integrante distinto de quien implementa cada flujo | Congelar tras la revisión cruzada, la confirmación de D01 (ids de PROD-A/B/C) y el resultado de I00 | — |
 
 Criterio de la revisión cruzada (Etapa 2): quien revisa debe poder ejecutar cada ficha y decidir si aprueba sin interpretar. Anotar aquí cada ficha que no cumpla eso y su corrección.
