@@ -1,6 +1,6 @@
 # Etapa 4 — Registro de ejecuciones
 
-Una fila por ejecución (RUN). La ficha completa de cada RUN va en `evidencias/RUNnn/ficha.md`, copiando la plantilla de abajo. El resultado observado se escribe **antes** de clasificar la prueba.
+Una fila por ejecución (RUN). Las RUN planificadas están en [plan-ejecuciones.csv](plan-ejecuciones.csv) y el paso a paso en [guion-ejecucion.md](guion-ejecucion.md). La ficha de cada RUN la crea `backend\e3.bat nuevo RUNnn` en `evidencias/RUNnn/ficha.md`, con los resultados esperados copiados del protocolo; `e3 cerrar RUNnn` agrega la fila de este resumen y completa [planilla-resultados.csv](planilla-resultados.csv). La plantilla de abajo queda como referencia. El resultado observado se escribe **antes** de clasificar la prueba.
 
 ## Resumen
 

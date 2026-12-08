@@ -10,6 +10,7 @@ Uso (desde backend/, con run_all.py en marcha):
   python scripts/e3_verificar.py preparar-stock 4 2
   python scripts/e3_verificar.py preparar-stock 5 20 --no-disponible
   python scripts/e3_verificar.py crear-pedido cliente1@ejemplo.cl 1 2 --pagar
+  python scripts/e3_verificar.py preparar-bloque E
 
 Para guardar la salida como evidencia:
   python scripts/e3_verificar.py pedido DT-1A2B3C4D > ..\\docs\\e3\\evidencias\\RUN01\\E05-pedido.txt
@@ -119,6 +120,30 @@ def cmd_crear_pedido(a):
         r = c.post(f"/api/v1/payments/sandbox/{pago}/aprobar")
         print(f"# POST S16b aprobar {pago} -> {r.status_code} rid={r.headers.get('x-request-id')}")
     print(f"listo: {oid}")
+    return oid
+
+
+def cmd_preparar_bloque(a):
+    """Preparación de datos de cada bloque, tal como la indica el protocolo (§5). Imprime los ids a anotar en la ficha."""
+    import time
+    b = a.bloque.upper()
+    pedido = lambda correo, prod, cant, pagar: cmd_crear_pedido(argparse.Namespace(correo=correo, producto=prod, cantidad=cant, pagar=pagar))
+    ids = {}
+    if b == "C":
+        cmd_preparar_stock(argparse.Namespace(id=9, stock=2, no_disponible=False))
+    elif b == "D":
+        ids["DT-1 (pagado, cliente1, PROD-A x2)"] = pedido("cliente1@ejemplo.cl", 1, 2, True)
+        ids["DT-2 (pendiente, cliente1, PROD-A x1)"] = pedido("cliente1@ejemplo.cl", 1, 1, False)
+    elif b == "E":
+        ids["DT-3 (pagado primero, cliente1)"] = pedido("cliente1@ejemplo.cl", 1, 1, True)
+        time.sleep(1.2)  # pagadoEn tiene resolución de segundos: así DT-3 y DT-4 no empatan en el orden de llegada
+        ids["DT-4 (pagado después, cliente2)"] = pedido("cliente2@ejemplo.cl", 1, 1, True)
+        ids["DT-5 (pendiente, cliente1)"] = pedido("cliente1@ejemplo.cl", 1, 1, False)
+    else:
+        sys.exit("Los bloques A, B y F no tienen preparación al inicio: siguen el guion (P02 usa preparar-stock dentro del bloque).")
+    print(f"\n== Preparación del bloque {b} terminada {ahora()}")
+    for k, v in ids.items():
+        print(f"   {k}: {v}")
 
 
 def main():
@@ -141,6 +166,9 @@ def main():
     s.add_argument("cantidad", type=int)
     s.add_argument("--pagar", action="store_true")
     s.set_defaults(f=cmd_crear_pedido)
+    s = sub.add_parser("preparar-bloque", help="prepara los datos del bloque C, D o E del protocolo")
+    s.add_argument("bloque", choices=["C", "D", "E", "c", "d", "e"])
+    s.set_defaults(f=cmd_preparar_bloque)
     a = ap.parse_args()
     print(f"# e3_verificar {a.cmd} {ahora()} base={BASE}")
     a.f(a)

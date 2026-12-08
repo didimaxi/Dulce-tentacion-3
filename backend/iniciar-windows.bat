@@ -41,5 +41,6 @@ if not exist ".env" (
 )
 
 echo [4/4] Levantando los servicios. Abre http://localhost:8000
-".venv\Scripts\python.exe" scripts\run_all.py --reset --seed
+rem Argumentos extra se pasan a run_all.py, p. ej.: iniciar-windows.bat --demorar inventory=6000
+".venv\Scripts\python.exe" scripts\run_all.py --reset --seed %*
 pause

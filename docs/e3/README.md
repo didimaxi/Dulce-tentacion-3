@@ -13,13 +13,16 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Inventario de flujos con riesgo y prioridad | 1 | [01-linea-base.md §6](01-linea-base.md), [inventario-flujos.csv](inventario-flujos.csv) | Redactado; falta asignar responsables |
 | Diagrama del recorrido de las solicitudes | 1 | [01-linea-base.md §7](01-linea-base.md) | Redactado |
 | Limitaciones iniciales y clasificación de dependencias | 1 | [01-linea-base.md §4.4, §5](01-linea-base.md) | Redactado |
-| Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Borrador v0.1: 17 requisitos, 35 criterios |
-| Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.1: 34 fichas; falta revisión cruzada y fijar ids de productos (D01) |
+| Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Borrador v0.4: 17 requisitos, 35 criterios; falta revisión cruzada para congelar 1.0 |
+| Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.4: 34 fichas; D01 resuelta; falta revisión cruzada |
 | Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00–I05 integrados y pre-verificados; verificación del equipo pendiente ([verificacion-I00.md](verificacion-I00.md)). Guías para la defensa en [explicaciones/](explicaciones/) |
+| Guion de ejecución (paso a paso en Windows) | 4 | [guion-ejecucion.md](guion-ejecucion.md) | Listo; usar con el protocolo 1.0 |
+| Plan de ejecuciones (21 RUN) | 4 | [plan-ejecuciones.csv](plan-ejecuciones.csv) | Listo |
+| Planilla de resultados (97 filas) | 4 y 6 | [planilla-resultados.csv](planilla-resultados.csv) | Vacía; la completa `e3 cerrar` |
 | Contratos actualizados | 3 | `contratos.md` | No iniciado |
-| Registro de ejecuciones | 4 | [04-ejecuciones.md](04-ejecuciones.md) | Plantilla lista; sin ejecuciones |
-| Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención de nombres lista; sin evidencias |
-| Registro de incidencias | 5 | `05-incidencias.md` | No iniciado |
+| Registro de ejecuciones y fichas RUN | 4 | [04-ejecuciones.md](04-ejecuciones.md), `evidencias/RUNnn/ficha.md` | Listo (`e3 nuevo` / `e3 cerrar`); sin ejecuciones formales |
+| Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención y ayudas listas; sin evidencias |
+| Registro de incidencias | 4 y 5 | [05-incidencias.md](05-incidencias.md) | Plantilla lista; sin incidencias formales |
 | Indicadores y conclusiones | 6 | `06-resultados.md` | No iniciado |
 | Matriz de trazabilidad | 7 | `trazabilidad.xlsx` | No iniciado |
 | Informe final y guion de defensa | 7 | `informe-final` | No iniciado |

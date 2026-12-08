@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolos de prueba
 
-**Versión del protocolo: 0.3 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
+**Versión del protocolo: 0.4 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
 
 Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2) — **cumplida el 2026-12-08**, y (3) el resultado de la verificación del incremento I00 en Windows. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
 
@@ -194,8 +194,8 @@ En las precondiciones, "versión" es siempre la etiqueta o commit que declare la
 **P06 — Acción protegida sin sesión y con la sesión vencida**
 - Identificación: F04 · RI02 · CA07
 - Precondiciones: EI; carrito con PROD-A ×1
-- Procedimiento: a) Sin sesión, ir al checkout y confirmar. b) Iniciar sesión como cliente1, anotar la hora, esperar 16 minutos sin cerrar sesión y confirmar el pedido
-- Resultado esperado: a y b → 401 `NO_AUTENTICADO`, el mensaje de CA07 y el carrito intacto; ningún pedido nuevo para cliente1 (V-API: S11 como cliente1 después de volver a entrar)
+- Procedimiento: a) Sin sesión, ir al checkout; luego, en la consola: `fetch('/api/v1/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipoEntrega:'retiro',items:[{productoId:1,cantidad:1}]})}).then(r=>r.json()).then(console.log)`. b) Iniciar sesión como cliente1, abrir el checkout, anotar la hora, esperar 16 minutos sin cerrar sesión y confirmar el pedido
+- Resultado esperado: a) el checkout no ofrece confirmar: pide iniciar sesión y conserva el carrito; el `fetch` a S10 recibe 401 `NO_AUTENTICADO`. b) S10 401 `NO_AUTENTICADO`, el mensaje de CA07 y el carrito intacto; ningún pedido nuevo para cliente1 (V-API: S11 como cliente1 después de volver a entrar)
 - Verificación: V-UI, V-RED (401 con rid), V-LOG (en b, la hora del login y la del 401 separadas por más de 15 min)
 - Restauración: ninguna
 
@@ -299,7 +299,7 @@ Preparación al inicio del bloque: `e3_verificar.py crear-pedido cliente1@ejempl
 **P18 — Pedido ajeno**
 - Identificación: F08 · RI02, RI04 · CA19 · RC3 rechazo
 - Precondiciones: sesión de cliente2
-- Procedimiento: abrir `mis-pedidos.html?id=<DT-1>` (o la ruta de detalle que defina I04). En la consola: `fetch('/api/v1/orders/<DT-1>').then(r=>r.status)`
+- Procedimiento: abrir `mis-pedidos.html?id=<DT-1>`. En la consola: `fetch('/api/v1/orders/<DT-1>').then(r=>r.status)`
 - Resultado esperado: G01 `resumenPedido` → `null`; S12 → 404; la interfaz muestra "Pedido no encontrado" sin datos; V-API confirma que DT-1 no cambió
 - Verificación: V-UI, V-RED, V-LOG, V-API
 - Restauración: ninguna
@@ -344,7 +344,7 @@ Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar
 **P23 — Panel por orden de llegada y avance de estado**
 - Identificación: F10 · RF11, RF02 · CA24, CA25 · RC4 éxito
 - Precondiciones: sesión de despacho
-- Procedimiento: 1) Abrir el panel. 2) Avanzar DT-3. 3) Abrir la orden de despacho de DT-3. 4) Con la sesión de cliente1, abrir Mis pedidos
+- Procedimiento: 1) Abrir el panel. 2) Avanzar DT-3. 3) Con el filtro "En preparación", abrir la orden de despacho de DT-3. 4) Con la sesión de cliente1, abrir Mis pedidos
 - Resultado esperado: el panel lista DT-3 antes que DT-4 y no ofrece preparar DT-5; DT-3 queda `EN_PREPARACION` (S32 200); S33 200; cliente1 ve `EN_PREPARACION`
 - Verificación: V-UI (panel y vista del cliente), V-RED, V-LOG, V-API
 - Restauración: ninguna
@@ -487,6 +487,7 @@ Con este diseño, los 17 requisitos en alcance tienen criterios y pruebas defini
 | 0.1 | 2026-12-07 | Borrador preparado con asistencia de IA para revisión del equipo | Versión inicial | — |
 | 0.2 | 2026-12-08 | Asistente, por decisión del equipo | D01 confirmada (catálogo de 18 productos del informe E2): PROD-A = 1, PROD-B = 9, PROD-C = 17 | — (aún no hay ejecuciones) |
 | 0.3 | 2026-12-08 | Asistente | CA30 y P28 a): el I02 valida el RUN en el navegador, así que un RUN inválido ya no llega al servidor desde la pantalla; la respuesta 400 del servidor se comprueba aparte desde la consola | — (aún no hay ejecuciones formales) |
+| 0.4 | 2026-12-08 | Asistente, al preparar el guion de ejecución | P06 a): desde el I03 el checkout sin sesión no muestra el botón Confirmar (pide iniciar sesión antes), así que S10 no se llama desde la pantalla; el 401 de S10 sin sesión se comprueba desde la consola. CA07 no cambia. P18: la ruta de detalle quedó definida por el I04 (`mis-pedidos.html?id=`). P23: la orden de DT-3 se abre con el filtro "En preparación", porque tras avanzar sale de la lista de pagados | — (aún no hay ejecuciones formales) |
 | 1.0 | | Revisor: integrante distinto de quien implementa cada flujo | Congelar tras la revisión cruzada, la confirmación de D01 (ids de PROD-A/B/C) y el resultado de I00 | — |
 
 Criterio de la revisión cruzada (Etapa 2): quien revisa debe poder ejecutar cada ficha y decidir si aprueba sin interpretar. Anotar aquí cada ficha que no cumpla eso y su corrección.
