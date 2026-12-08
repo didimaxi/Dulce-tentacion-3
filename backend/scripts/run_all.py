@@ -54,6 +54,15 @@ def comando(args):
         return f"(no disponible: {type(e).__name__})"
 
 
+def paquetes():
+    """Lista nombre==versión de los paquetes instalados en el intérprete que ejecuta los servicios.
+    Se usa importlib.metadata (no pip) para que funcione también en entornos creados sin pip."""
+    from importlib import metadata
+    nombres = sorted({f"{d.metadata['Name']}=={d.version}" for d in metadata.distributions() if d.metadata["Name"]},
+                     key=str.lower)
+    return "\n".join(nombres) or "(sin información)"
+
+
 def escribir_entorno(carpeta, opciones):
     lineas = [
         f"fecha_inicio: {ahora()}",
@@ -65,7 +74,7 @@ def escribir_entorno(carpeta, opciones):
         f"vault: {'configurado (VAULT_ADDR definido)' if os.getenv('VAULT_ADDR') or leer_env_local().get('VAULT_ADDR') else 'no configurado: secretos desde .env'}",
         "",
         "paquetes:",
-        comando([sys.executable, "-m", "pip", "freeze"]),
+        paquetes(),
     ]
     (carpeta / "entorno.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
