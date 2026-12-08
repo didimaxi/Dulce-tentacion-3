@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolos de prueba
 
-**Versión del protocolo: 0.2 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
+**Versión del protocolo: 0.3 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
 
 Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2) — **cumplida el 2026-12-08**, y (3) el resultado de la verificación del incremento I00 en Windows. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
 
@@ -69,7 +69,7 @@ Cada criterio describe tres cosas observables: lo que muestra la **interfaz**, e
 | CA27 | RI02 | F10 | cliente1 en el panel de despacho: S31 responde 403 `SIN_PERMISO` y la interfaz muestra "No tienes permiso para ver esta página" sin listar pedidos. S32 con sesión de cliente responde 403 y el estado no cambia |
 | CA28 | RI05 | Todos | En modo Docker, cada servicio registra `secreto ref=<x> origen=vault` para los secretos que usa. Ningún valor de secreto aparece en logs, respuestas ni evidencias. Una solicitud directa a un servicio privado sin el secreto interno recibe 403 |
 | CA29 | RI06 | Todos | En 1366×768 y en 390×844 (emulado), las 9 páginas y las pantallas nuevas no tienen desplazamiento horizontal; menús, botones y formularios se pueden usar; los mensajes de error se leen sin superponerse |
-| CA30 | RF05 | F03 | Un registro válido (S03, 201) lleva a la pantalla de verificación; el código llega a `data/outbox`; S04 (200) activa la cuenta y permite iniciar sesión. Un RUN inválido → 400 `RUN_INVALIDO` junto al campo; un correo ya registrado → 409 sin crear otra cuenta |
+| CA30 | RF05 | F03 | Un registro válido (S03, 201) lleva a la pantalla de verificación; el código llega a `data/outbox`; S04 (200) activa la cuenta y permite iniciar sesión. Un RUN inválido se marca junto al campo sin enviar la solicitud, y si llega al servidor este responde 400 `RUN_INVALIDO`; un correo ya registrado → 409 sin crear otra cuenta |
 | CA31 | RF03 | F09 | Anular un pedido `PAGADO` con un motivo de al menos 5 caracteres lo deja `ANULADO`, repone el stock y marca `reembolsoPendiente`. Anular uno `EN_PREPARACION` recibe 409 `NO_ANULABLE` |
 | CA32 | RF05 | F11 | Los datos de contacto editados en Mi perfil (S09) se conservan al recargar; RUN y correo no son editables |
 | CA33 | RF06, RF09 | F12 | Marcar un producto como no disponible en el panel de productos (S22, 200) hace que la Carta lo muestre "Agotado" (CA02) al recargar |
@@ -388,7 +388,7 @@ Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar
 - Identificación: F03 · RF05 · CA30
 - Precondiciones: EI; sin sesión
 - Procedimiento: a) registrar con el RUN inválido `12345678-9`; b) registrar con RUN `7654321-6`, nombre `Prueba Evaluación Tres`, dirección `Av. Siempre Viva 742`, comuna `Providencia`, provincia `Santiago`, región `Metropolitana`, nacimiento `1999-05-10`, sexo `O`, correo `nuevo.e3@ejemplo.cl`, teléfono `+56911112222` y una clave nueva de 12 caracteres (no se anota); c) copiar el código de `data/outbox` y verificar; d) iniciar sesión; e) registrar de nuevo el mismo correo
-- Resultado esperado: a) 400 `RUN_INVALIDO`; b) 201; c) 200; d) 200; e) 409
+- Resultado esperado: a) el campo RUN queda marcado y no se envía S03 (pestaña Red); además, en la consola: `fetch('/api/v1/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:'12345678-9'})}).then(r=>r.json())` devuelve 400 (`VALIDACION` o `RUN_INVALIDO`); b) 201; c) 200; d) 200; e) 409
 - Verificación: V-UI, V-RED (sin la clave), V-OUT (el código se tapa en la captura), V-LOG
 - Restauración: EI
 
@@ -486,6 +486,7 @@ Con este diseño, los 17 requisitos en alcance tienen criterios y pruebas defini
 |---|---|---|---|---|
 | 0.1 | 2026-12-07 | Borrador preparado con asistencia de IA para revisión del equipo | Versión inicial | — |
 | 0.2 | 2026-12-08 | Asistente, por decisión del equipo | D01 confirmada (catálogo de 18 productos del informe E2): PROD-A = 1, PROD-B = 9, PROD-C = 17 | — (aún no hay ejecuciones) |
+| 0.3 | 2026-12-08 | Asistente | CA30 y P28 a): el I02 valida el RUN en el navegador, así que un RUN inválido ya no llega al servidor desde la pantalla; la respuesta 400 del servidor se comprueba aparte desde la consola | — (aún no hay ejecuciones formales) |
 | 1.0 | | Revisor: integrante distinto de quien implementa cada flujo | Congelar tras la revisión cruzada, la confirmación de D01 (ids de PROD-A/B/C) y el resultado de I00 | — |
 
 Criterio de la revisión cruzada (Etapa 2): quien revisa debe poder ejecutar cada ficha y decidir si aprueba sin interpretar. Anotar aquí cada ficha que no cumpla eso y su corrección.

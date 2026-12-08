@@ -2,59 +2,66 @@
    Dulce Tentación — main.js
    Comportamiento general del sitio (no relacionado al carrito):
    - Link activo del navbar
-   - Sesión de usuario (front-end, guardada en localStorage; sin backend)
+   - Sesión de usuario real (S05 login, S06 me, S07 logout) desde el incremento I02
    - Buscador de la carta (pide-aqui.html)
    - Categoría activa al hacer scroll (pide-aqui.html)
    - Cierre automático del menú móvil al navegar
    ========================================================== */
 
-const CLAVE_USUARIOS = "dulceTentacionUsuarios";  // "base de datos" de cuentas, en este navegador
-const CLAVE_SESION = "dulceTentacionSesion";      // usuario con sesión iniciada
+/* ---------- Sesión real (I02) ----------
+   La sesión la maneja el backend: S05 crea una cookie HttpOnly que este código no puede leer,
+   S06 (/auth/me) dice quién es el usuario y S07 la revoca. En el navegador solo se guarda en
+   memoria el nombre y los roles que devuelve S06, nunca contraseñas ni tokens. */
 
-/* ---------- Utilidades de usuarios (simulación sin servidor) ---------- */
+let sesionActual = null; // { id, nombre, roles } o null
 
-function obtenerUsuarios() {
-  const datos = localStorage.getItem(CLAVE_USUARIOS);
-  return datos ? JSON.parse(datos) : [];
-}
-
-function guardarUsuarios(usuarios) {
-  localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuarios));
-}
+// Claves de la versión simulada anterior: guardaban usuarios con la contraseña en texto plano.
+["dulceTentacionUsuarios", "dulceTentacionSesion"].forEach((clave) => localStorage.removeItem(clave));
 
 function obtenerUsuarioSesion() {
-  const datos = localStorage.getItem(CLAVE_SESION);
-  return datos ? JSON.parse(datos) : null;
+  return sesionActual;
 }
 
-function iniciarSesion(email, password) {
-  const usuarios = obtenerUsuarios();
-  const usuario = usuarios.find(
-    (u) => u.email.toLowerCase() === email.toLowerCase() && u.password === password
-  );
-  if (!usuario) return false;
-  localStorage.setItem(CLAVE_SESION, JSON.stringify({ nombre: usuario.nombre, email: usuario.email }));
-  return true;
-}
-
-function registrarUsuario(nombre, email, password) {
-  const usuarios = obtenerUsuarios();
-  const existe = usuarios.some((u) => u.email.toLowerCase() === email.toLowerCase());
-  if (existe) return false;
-
-  usuarios.push({ nombre, email, password });
-  guardarUsuarios(usuarios);
-  localStorage.setItem(CLAVE_SESION, JSON.stringify({ nombre, email }));
-  return true;
-}
-
-function cerrarSesion() {
-  localStorage.removeItem(CLAVE_SESION);
+async function cargarSesion() {
+  try {
+    sesionActual = await api.get("/auth/me", undefined, { avisar401: false });
+  } catch (error) {
+    sesionActual = null; // 401 = sin sesión; otros errores: se muestra como sin sesión
+    if (error.status !== 401) console.warn("[sesion] no se pudo consultar /auth/me:", error.message);
+  }
   actualizarInterfazSesion();
+  window.dispatchEvent(new CustomEvent("dt:sesion-cambio", { detail: sesionActual }));
+  return sesionActual;
+}
+
+function mostrarMensaje(id, texto) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = texto || "";
+  el.style.display = texto ? "block" : "none";
+}
+
+async function iniciarSesion(correo, clave) {
+  await api.post("/auth/login", { correo, clave }, undefined, { avisar401: false });
+  return cargarSesion();
+}
+
+async function cerrarSesion() {
+  try {
+    await api.post("/auth/logout", undefined, undefined, { avisar401: false });
+  } catch (error) {
+    // Si la sesión ya había vencido (401), el resultado es el mismo: no hay sesión.
+    if (error.status !== 401) {
+      mostrarMensaje("logoutError", error.message);
+      return;
+    }
+  }
+  mostrarMensaje("logoutError", "");
+  await cargarSesion();
 }
 
 function actualizarInterfazSesion() {
-  const usuario = obtenerUsuarioSesion();
+  const usuario = sesionActual;
   const iconoCuenta = document.getElementById("iconoCuenta");
   const panelSesion = document.getElementById("panelSesionActiva");
   const panelFormularios = document.getElementById("panelFormularios");
@@ -68,6 +75,7 @@ function actualizarInterfazSesion() {
     if (panelSesion) panelSesion.style.display = "block";
     if (panelFormularios) panelFormularios.style.display = "none";
     if (nombreSesion) nombreSesion.textContent = usuario.nombre;
+    mostrarMensaje("avisoSesion", "");
   } else {
     if (iconoCuenta) {
       iconoCuenta.innerHTML = `<i class="bi bi-person"></i>`;
@@ -77,6 +85,15 @@ function actualizarInterfazSesion() {
     if (panelFormularios) panelFormularios.style.display = "block";
   }
 }
+
+// Una acción protegida respondió 401: se ofrece iniciar sesión sin perder lo que el usuario estaba haciendo.
+window.addEventListener("dt:sesion-requerida", () => {
+  sesionActual = null;
+  actualizarInterfazSesion();
+  mostrarMensaje("avisoSesion", "Tu sesión expiró o no has iniciado sesión. Inicia sesión para continuar; tu carrito se conserva.");
+  const modal = document.getElementById("modalAcceso");
+  if (modal && window.bootstrap) bootstrap.Modal.getOrCreateInstance(modal).show();
+});
 
 /* ---------- Buscador de la carta (pide-aqui.html) ---------- */
 
@@ -162,42 +179,32 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Sesión de usuario
-  actualizarInterfazSesion();
+  // Sesión de usuario (real, contra el backend)
+  cargarSesion();
 
   const formLogin = document.getElementById("formLogin");
   if (formLogin) {
-    formLogin.addEventListener("submit", (evento) => {
+    formLogin.addEventListener("submit", async (evento) => {
       evento.preventDefault();
-      const email = document.getElementById("loginEmail").value;
-      const password = document.getElementById("loginPassword").value;
-      const error = document.getElementById("loginError");
-
-      if (iniciarSesion(email, password)) {
-        error.style.display = "none";
-        formLogin.reset();
-        actualizarInterfazSesion();
-      } else {
-        error.style.display = "block";
+      const correo = document.getElementById("loginEmail").value.trim();
+      const clave = document.getElementById("loginPassword").value;
+      if (!correo || !clave) {
+        mostrarMensaje("loginError", "Ingresa tu correo y tu contraseña.");
+        return;
       }
-    });
-  }
-
-  const formRegistro = document.getElementById("formRegistro");
-  if (formRegistro) {
-    formRegistro.addEventListener("submit", (evento) => {
-      evento.preventDefault();
-      const nombre = document.getElementById("registroNombre").value.trim();
-      const email = document.getElementById("registroEmail").value.trim();
-      const password = document.getElementById("registroPassword").value;
-      const error = document.getElementById("registroError");
-
-      if (registrarUsuario(nombre, email, password)) {
-        error.style.display = "none";
-        formRegistro.reset();
-        actualizarInterfazSesion();
-      } else {
-        error.style.display = "block";
+      const boton = document.getElementById("btnLogin");
+      boton.disabled = true;
+      try {
+        await iniciarSesion(correo, clave);
+        mostrarMensaje("loginError", "");
+        formLogin.reset();
+      } catch (error) {
+        // 401 CREDENCIALES: mensaje genérico, sin decir si falló el correo o la clave.
+        // 429 BLOQUEADO o límite de intentos: se muestra el mensaje del servidor.
+        mostrarMensaje("loginError", error.codigo === "CREDENCIALES" ? "Correo o contraseña incorrectos." : error.message);
+        document.getElementById("loginPassword").value = "";
+      } finally {
+        boton.disabled = false;
       }
     });
   }

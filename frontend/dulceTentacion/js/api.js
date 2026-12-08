@@ -32,7 +32,7 @@ const MENSAJES_RED = {
  * Llama al backend y devuelve el JSON de la respuesta.
  * Lanza ApiError si la respuesta no es 2xx o si no hubo respuesta.
  */
-async function apiFetch(ruta, { metodo = "GET", cuerpo, params, cabeceras = {} } = {}) {
+async function apiFetch(ruta, { metodo = "GET", cuerpo, params, cabeceras = {}, avisar401 = true } = {}) {
   const url = new URL(API_BASE + ruta, window.location.origin);
   if (params) {
     Object.entries(params).forEach(([clave, valor]) => {
@@ -66,13 +66,20 @@ async function apiFetch(ruta, { metodo = "GET", cuerpo, params, cabeceras = {} }
   if (!respuesta.ok) {
     const codigo = (datos && datos.error) || "ERROR_" + respuesta.status;
     const mensaje = MENSAJES_RED[respuesta.status] || (datos && datos.mensaje) || "Ocurrió un error inesperado.";
-    throw new ApiError(respuesta.status, codigo, mensaje, requestId);
+    const error = new ApiError(respuesta.status, codigo, mensaje, requestId);
+    error.campos = datos && datos.campos; // en errores de validación (400 VALIDACION), qué campos fallaron
+    // Una acción protegida sin sesión válida (no hay cookie o venció a los 15 min): se avisa a la página
+    // para que ofrezca iniciar sesión. El estado de la página (p. ej. el carrito) no se toca.
+    if (respuesta.status === 401 && codigo === "NO_AUTENTICADO" && avisar401) {
+      window.dispatchEvent(new CustomEvent("dt:sesion-requerida", { detail: { requestId } }));
+    }
+    throw error;
   }
   return datos;
 }
 
 const api = {
-  get: (ruta, params) => apiFetch(ruta, { params }),
-  post: (ruta, cuerpo, cabeceras) => apiFetch(ruta, { metodo: "POST", cuerpo, cabeceras }),
+  get: (ruta, params, opciones = {}) => apiFetch(ruta, { params, ...opciones }),
+  post: (ruta, cuerpo, cabeceras, opciones = {}) => apiFetch(ruta, { metodo: "POST", cuerpo, cabeceras, ...opciones }),
   put: (ruta, cuerpo) => apiFetch(ruta, { metodo: "PUT", cuerpo }),
 };
