@@ -44,97 +44,8 @@
   </header>
 
   <main class="container my-4">
-    <div class="row g-4">
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Torta Húmeda de Chocolate">
-          <div class="cuerpo">
-            <p class="nombre">Torta Húmeda de Chocolate</p>
-            <p class="precio mb-2">$8.500</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Torta Húmeda de Chocolate" data-precio="8500">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80" alt="Torta Tres Leches">
-          <div class="cuerpo">
-            <p class="nombre">Torta Tres Leches</p>
-            <p class="precio mb-2">$8.900</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Torta Tres Leches" data-precio="8900">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=400&q=80" alt="Kuchen de Frutas">
-          <div class="cuerpo">
-            <p class="nombre">Kuchen de Frutas</p>
-            <p class="precio mb-2">$7.900</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Kuchen de Frutas" data-precio="7900">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80" alt="Tronco de Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Tronco de Manjar</p>
-            <p class="precio mb-2">$7.600</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Tronco de Manjar" data-precio="7600">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Torta de Milhojas">
-          <div class="cuerpo">
-            <p class="nombre">Torta de Milhojas</p>
-            <p class="precio mb-2">$8.200</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Torta de Milhojas" data-precio="8200">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="Torta de Panqueque Nuez">
-          <div class="cuerpo">
-            <p class="nombre">Torta de Panqueque Nuez</p>
-            <p class="precio mb-2">$8.300</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Torta de Panqueque Nuez" data-precio="8300">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=400&q=80" alt="Mini Torta Individual">
-          <div class="cuerpo">
-            <p class="nombre">Mini Torta Individual</p>
-            <p class="precio mb-2">$3.200</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Mini Torta Individual" data-precio="3200">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80" alt="Torta Sin Azúcar">
-          <div class="cuerpo">
-            <p class="nombre">Torta Sin Azúcar</p>
-            <p class="precio mb-2">$9.200</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Torta Sin Azúcar" data-precio="9200">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <!-- Tortas reales desde el backend (S01 category=tortas); ver js/catalogo.js -->
+    <div class="row g-4" data-catalogo="categoria:tortas"></div>
   </main>
 
   <footer class="footer-dulce">
@@ -230,7 +141,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
 </body>
 </html>

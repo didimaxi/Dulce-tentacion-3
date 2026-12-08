@@ -1,0 +1,13 @@
+# Pruebas de integración del frontend
+
+Cargan las páginas reales que sirve el gateway, ejecutan su JavaScript con jsdom y llaman al backend real. No reemplazan las pruebas manuales en el navegador (capturas, viewport móvil); sirven para detectar regresiones rápido y de forma repetible.
+
+## Requisitos
+Node 18 o superior. Una vez: `npm install` dentro de esta carpeta.
+
+## Uso (con `run_all.py --reset --seed` en marcha)
+- `node test_i01.js normal`: CA01 (catálogo = S01), CA04 (búsqueda sin resultados), carrito por productoId, destacados, tortas, descarte de ítems antiguos y nombre con HTML mostrado como texto.
+- `node test_i01.js agotado`: antes, `python scripts/e3_verificar.py preparar-stock 17 20 --no-disponible` (desde `backend/`); comprueba CA02. Después restaurar con `preparar-stock 17 20`.
+- `node test_i01.js caido`: requiere detener inventory y volver a iniciarlo durante la prueba (CA03). En Linux lo coordina `ejecutar_i01.sh`, que usa `levantar.sh`; en Windows hacerlo a mano en la consola de `run_all.py` o seguir la ficha P03.
+
+`ejecutar_i01.sh` y `levantar.sh` son los scripts con que el asistente ejecutó la pre-verificación en la VM Linux; esperan un entorno virtual en `$HOME/work/venv312` y deben adaptarse si se usan en otro equipo.

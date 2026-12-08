@@ -49,13 +49,7 @@
       </div>
     </div>
 
-    <div class="d-flex flex-wrap gap-2 mb-4" id="filtrosCategoria">
-      <a href="#calientes" class="filtro-categoria text-decoration-none">Bebestibles calientes</a>
-      <a href="#frias" class="filtro-categoria text-decoration-none">Bebestibles frías</a>
-      <a href="#pasteles" class="filtro-categoria text-decoration-none">Pasteles</a>
-      <a href="#sandwiches" class="filtro-categoria text-decoration-none">Sandwiches</a>
-      <a href="tortas.html" class="filtro-categoria text-decoration-none">Tortas</a>
-    </div>
+    <div class="d-flex flex-wrap gap-2 mb-4" id="filtrosCategoria"><!-- se generan desde las categorías del backend --></div>
 
     <p id="sinResultadosCarta" class="text-muted text-center py-4" style="display:none;">
       No encontramos productos que coincidan con tu búsqueda.
@@ -63,191 +57,8 @@
   </header>
 
   <main class="container my-4">
-
-    <section id="calientes" class="mb-5">
-      <h2 class="seccion-titulo">Bebestibles calientes</h2>
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80" alt="Café Americano">
-            <div class="cuerpo">
-              <p class="nombre">Café Americano</p>
-              <p class="precio mb-2">$1.800</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Café Americano" data-precio="1800">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="Cappuccino">
-            <div class="cuerpo">
-              <p class="nombre">Cappuccino</p>
-              <p class="precio mb-2">$2.500</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Cappuccino" data-precio="2500">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1517578239113-b03992dcdd25?w=400&q=80" alt="Chocolate Caliente">
-            <div class="cuerpo">
-              <p class="nombre">Chocolate Caliente</p>
-              <p class="precio mb-2">$2.800</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Chocolate Caliente" data-precio="2800">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400&q=80" alt="Té a Elección">
-            <div class="cuerpo">
-              <p class="nombre">Té a Elección</p>
-              <p class="precio mb-2">$1.500</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Té a Elección" data-precio="1500">Agregar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="frias" class="mb-5">
-      <h2 class="seccion-titulo">Bebestibles frías</h2>
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400&q=80" alt="Limonada Menta">
-            <div class="cuerpo">
-              <p class="nombre">Limonada Menta</p>
-              <p class="precio mb-2">$2.500</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Limonada Menta" data-precio="2500">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=80" alt="Jugo Natural">
-            <div class="cuerpo">
-              <p class="nombre">Jugo Natural</p>
-              <p class="precio mb-2">$2.300</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Jugo Natural" data-precio="2300">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80" alt="Frappé de Café">
-            <div class="cuerpo">
-              <p class="nombre">Frappé de Café</p>
-              <p class="precio mb-2">$3.200</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Frappé de Café" data-precio="3200">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?w=400&q=80" alt="Té Helado">
-            <div class="cuerpo">
-              <p class="nombre">Té Helado</p>
-              <p class="precio mb-2">$2.200</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Té Helado" data-precio="2200">Agregar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pasteles" class="mb-5">
-      <h2 class="seccion-titulo">Pasteles</h2>
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Pastel Hojarasca Manjar">
-            <div class="cuerpo">
-              <p class="nombre">Pastel Hojarasca Manjar</p>
-              <p class="precio mb-2">$3.650</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Hojarasca Manjar" data-precio="3650">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Pastel Húmedo Chocolate Manjar">
-            <div class="cuerpo">
-              <p class="nombre">Pastel Húmedo Chocolate Manjar</p>
-              <p class="precio mb-2">$3.650</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Húmedo Chocolate Manjar" data-precio="3650">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=400&q=80" alt="Alfajor Tres Capas">
-            <div class="cuerpo">
-              <p class="nombre">Alfajor Tres Capas</p>
-              <p class="precio mb-2">$1.500</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Alfajor Tres Capas" data-precio="1500">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="Pastel Panqueque Nuez Manjar">
-            <div class="cuerpo">
-              <p class="nombre">Pastel Panqueque Nuez Manjar</p>
-              <p class="precio mb-2">$3.650</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Panqueque Nuez Manjar" data-precio="3650">Agregar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sandwiches" class="mb-5">
-      <h2 class="seccion-titulo">Sandwiches</h2>
-      <div class="row g-4">
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?w=400&q=80" alt="Sandwich de Jamón y Queso">
-            <div class="cuerpo">
-              <p class="nombre">Sandwich de Jamón y Queso</p>
-              <p class="precio mb-2">$3.200</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Sandwich de Jamón y Queso" data-precio="3200">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=80" alt="Sandwich Vegetariano">
-            <div class="cuerpo">
-              <p class="nombre">Sandwich Vegetariano</p>
-              <p class="precio mb-2">$3.000</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Sandwich Vegetariano" data-precio="3000">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1481070555726-e2fe8357725c?w=400&q=80" alt="Sandwich de Pollo">
-            <div class="cuerpo">
-              <p class="nombre">Sandwich de Pollo</p>
-              <p class="precio mb-2">$3.500</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Sandwich de Pollo" data-precio="3500">Agregar</button>
-            </div>
-          </div>
-        </div>
-        <div class="col-6 col-md-3">
-          <div class="tarjeta-producto">
-            <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=400&q=80" alt="Croissant Jamón Queso">
-            <div class="cuerpo">
-              <p class="nombre">Croissant Jamón Queso</p>
-              <p class="precio mb-2">$3.100</p>
-              <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Croissant Jamón Queso" data-precio="3100">Agregar</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- Carta real desde el backend (S01), agrupada por categoría; ver js/catalogo.js -->
+    <div id="catalogoCarta" data-catalogo="carta"></div>
   </main>
 
   <footer class="footer-dulce">
@@ -343,7 +154,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
 </body>
 </html>

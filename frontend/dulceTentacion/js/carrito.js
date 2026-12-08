@@ -3,13 +3,24 @@
    Maneja el carrito de compras usando localStorage.
    Se incluye en todas las páginas para que el contador del
    navbar y el botón "Agregar" funcionen en cualquier parte.
+   Desde el incremento I01 cada ítem se identifica por el productoId
+   del backend (no por el nombre). El precio guardado es referencial:
+   el total definitivo lo calcula el servidor al confirmar el pedido.
    ========================================================== */
 
 const CLAVE_CARRITO = "dulceTentacionCarrito";
 
 function obtenerCarrito() {
   const datos = localStorage.getItem(CLAVE_CARRITO);
-  return datos ? JSON.parse(datos) : [];
+  const carrito = datos ? JSON.parse(datos) : [];
+  // Ítems de la versión anterior (catálogo escrito en el HTML, sin productoId) no existen
+  // en el backend: se descartan para que no lleguen a un pedido.
+  const vigentes = carrito.filter((item) => Number.isInteger(item.productoId));
+  if (vigentes.length !== carrito.length) {
+    localStorage.setItem(CLAVE_CARRITO, JSON.stringify(vigentes));
+    console.info(`[carrito] se descartaron ${carrito.length - vigentes.length} ítem(s) sin productoId (catálogo anterior)`);
+  }
+  return vigentes;
 }
 
 function guardarCarrito(carrito) {
@@ -17,34 +28,34 @@ function guardarCarrito(carrito) {
   actualizarContadorCarrito();
 }
 
-function agregarAlCarrito(nombre, precio) {
+function agregarAlCarrito(productoId, nombre, precio) {
   const carrito = obtenerCarrito();
-  const existente = carrito.find((item) => item.nombre === nombre);
+  const existente = carrito.find((item) => item.productoId === productoId);
 
   if (existente) {
     existente.cantidad += 1;
   } else {
-    carrito.push({ nombre: nombre, precio: precio, cantidad: 1 });
+    carrito.push({ productoId: productoId, nombre: nombre, precio: precio, cantidad: 1 });
   }
 
   guardarCarrito(carrito);
 }
 
-function quitarDelCarrito(nombre) {
+function quitarDelCarrito(productoId) {
   let carrito = obtenerCarrito();
-  carrito = carrito.filter((item) => item.nombre !== nombre);
+  carrito = carrito.filter((item) => item.productoId !== productoId);
   guardarCarrito(carrito);
   renderizarCarrito();
 }
 
-function cambiarCantidad(nombre, delta) {
+function cambiarCantidad(productoId, delta) {
   const carrito = obtenerCarrito();
-  const item = carrito.find((i) => i.nombre === nombre);
+  const item = carrito.find((i) => i.productoId === productoId);
   if (!item) return;
 
   item.cantidad += delta;
   if (item.cantidad <= 0) {
-    quitarDelCarrito(nombre);
+    quitarDelCarrito(productoId);
     return;
   }
 
@@ -102,35 +113,48 @@ function renderizarCarrito() {
     const subtotal = item.precio * item.cantidad;
     total += subtotal;
 
+    // Se arma con nodos y textContent: el nombre viene del servidor y no debe interpretarse como HTML.
     const fila = document.createElement("tr");
-    fila.innerHTML = `
-      <td>${item.nombre}</td>
-      <td>${formatearPrecio(item.precio)}</td>
-      <td>
-        <div class="d-flex align-items-center gap-2">
-          <button class="btn btn-sm btn-outline-secondary btn-restar" data-nombre="${item.nombre}">-</button>
-          <span>${item.cantidad}</span>
-          <button class="btn btn-sm btn-outline-secondary btn-sumar" data-nombre="${item.nombre}">+</button>
-        </div>
-      </td>
-      <td>${formatearPrecio(subtotal)}</td>
-      <td><button class="btn btn-sm btn-outline-danger btn-quitar" data-nombre="${item.nombre}"><i class="bi bi-trash"></i></button></td>
-    `;
+    const celda = (texto) => {
+      const td = document.createElement("td");
+      if (texto !== undefined) td.textContent = texto;
+      return td;
+    };
+    const boton = (clase, contenido, accion) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = clase;
+      b.textContent = contenido;
+      b.addEventListener("click", accion);
+      return b;
+    };
+
+    const tdCantidad = celda();
+    const grupo = document.createElement("div");
+    grupo.className = "d-flex align-items-center gap-2";
+    const cantidad = document.createElement("span");
+    cantidad.textContent = item.cantidad;
+    grupo.append(
+      boton("btn btn-sm btn-outline-secondary btn-restar", "-", () => cambiarCantidad(item.productoId, -1)),
+      cantidad,
+      boton("btn btn-sm btn-outline-secondary btn-sumar", "+", () => cambiarCantidad(item.productoId, 1))
+    );
+    tdCantidad.appendChild(grupo);
+
+    const tdQuitar = celda();
+    const quitar = boton("btn btn-sm btn-outline-danger btn-quitar", "", () => quitarDelCarrito(item.productoId));
+    quitar.setAttribute("aria-label", "Quitar " + item.nombre);
+    const icono = document.createElement("i");
+    icono.className = "bi bi-trash";
+    quitar.appendChild(icono);
+    tdQuitar.appendChild(quitar);
+
+    fila.append(celda(item.nombre), celda(formatearPrecio(item.precio)), tdCantidad, celda(formatearPrecio(subtotal)), tdQuitar);
     filas.appendChild(fila);
   });
 
   document.getElementById("subtotalCarrito").textContent = formatearPrecio(total);
   document.getElementById("totalCarrito").textContent = formatearPrecio(total);
-
-  filas.querySelectorAll(".btn-sumar").forEach((btn) => {
-    btn.addEventListener("click", () => cambiarCantidad(btn.dataset.nombre, 1));
-  });
-  filas.querySelectorAll(".btn-restar").forEach((btn) => {
-    btn.addEventListener("click", () => cambiarCantidad(btn.dataset.nombre, -1));
-  });
-  filas.querySelectorAll(".btn-quitar").forEach((btn) => {
-    btn.addEventListener("click", () => quitarDelCarrito(btn.dataset.nombre));
-  });
 }
 
 /* ---------- Pedido por WhatsApp (sin backend) ---------- */
@@ -172,16 +196,16 @@ document.addEventListener("DOMContentLoaded", () => {
   actualizarContadorCarrito();
   renderizarCarrito();
 
-  document.querySelectorAll(".btn-agregar").forEach((boton) => {
-    boton.addEventListener("click", () => {
-      const nombre = boton.dataset.nombre;
-      const precio = parseInt(boton.dataset.precio, 10);
-      agregarAlCarrito(nombre, precio);
+  // Delegación de eventos: las tarjetas del catálogo se crean después de cargar la página
+  // (catalogo.js), así que se escucha el clic en el documento y no en cada botón.
+  document.addEventListener("click", (evento) => {
+    const boton = evento.target.closest(".btn-agregar");
+    if (!boton || boton.disabled || !boton.dataset.productoId) return;
+    agregarAlCarrito(parseInt(boton.dataset.productoId, 10), boton.dataset.nombre, parseInt(boton.dataset.precio, 10));
 
-      const textoOriginal = boton.textContent;
-      boton.textContent = "Agregado ✓";
-      setTimeout(() => { boton.textContent = textoOriginal; }, 900);
-    });
+    const textoOriginal = boton.textContent;
+    boton.textContent = "Agregado ✓";
+    setTimeout(() => { boton.textContent = textoOriginal; }, 900);
   });
 
   const btnVaciar = document.getElementById("btnVaciarCarrito");

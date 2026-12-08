@@ -84,11 +84,12 @@ function inicializarBuscadorCarta() {
   const input = document.getElementById("buscadorCarta");
   if (!input) return; // No estamos en pide-aqui.html
 
-  const secciones = document.querySelectorAll("main section[id]");
   const filtros = document.getElementById("filtrosCategoria");
   const sinResultados = document.getElementById("sinResultadosCarta");
 
   input.addEventListener("input", () => {
+    // Las secciones se buscan en cada búsqueda porque catalogo.js las crea después de cargar la página.
+    const secciones = document.querySelectorAll("main section[id]");
     const termino = input.value.trim().toLowerCase();
     let hayResultados = false;
 

@@ -1,0 +1,7 @@
+{
+  "name": "dulce-tentacion-pruebas-frontend",
+  "private": true,
+  "description": "Pruebas de integración del frontend contra el backend real (jsdom)",
+  "scripts": { "i01": "node test_i01.js normal" },
+  "dependencies": { "jsdom": "^24.0.0" }
+}

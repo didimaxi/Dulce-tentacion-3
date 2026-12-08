@@ -149,6 +149,12 @@ a:hover {
   margin-bottom: 0.25rem;
 }
 
+/* Producto sin stock (S01 disponible=false): visible pero no se puede agregar */
+.tarjeta-producto.agotado img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
 .tarjeta-producto .precio {
   color: var(--color-cafe-suave);
   font-weight: 600;

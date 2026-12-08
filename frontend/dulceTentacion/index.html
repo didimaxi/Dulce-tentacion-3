@@ -96,101 +96,12 @@
     </div>
   </header>
 
-  <!-- ===== Tortas más vendidas ===== -->
+  <!-- ===== Tortas destacadas ===== -->
   <main class="container my-5" id="tortas">
-    <h2 class="seccion-titulo">Tortas más vendidas</h2>
+    <h2 class="seccion-titulo">Tortas destacadas</h2>
 
-    <div class="row g-4">
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Pastel Hojarasca Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Pastel Hojarasca Manjar</p>
-            <p class="precio mb-2">$3.650</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Hojarasca Manjar" data-precio="3650">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Pastel Húmedo Chocolate Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Pastel Húmedo Chocolate Manjar</p>
-            <p class="precio mb-2">$3.650</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Húmedo Chocolate Manjar" data-precio="3650">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400&q=80" alt="Pastel Panqueque Nuez Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Pastel Panqueque Nuez Manjar</p>
-            <p class="precio mb-2">$3.650</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Panqueque Nuez Manjar" data-precio="3650">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=400&q=80" alt="Alfajor Tres Capas">
-          <div class="cuerpo">
-            <p class="nombre">Alfajor Tres Capas</p>
-            <p class="precio mb-2">$1.500</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Alfajor Tres Capas" data-precio="1500">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80" alt="Pastel Panqueque Chocolate Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Pastel Panqueque Chocolate Manjar</p>
-            <p class="precio mb-2">$3.650</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Pastel Panqueque Chocolate Manjar" data-precio="3650">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&q=80" alt="Porción Torta Tres Leches">
-          <div class="cuerpo">
-            <p class="nombre">Porción Torta Tres Leches</p>
-            <p class="precio mb-2">$4.200</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Porción Torta Tres Leches" data-precio="4200">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=400&q=80" alt="Porción Kuchen de Frutas">
-          <div class="cuerpo">
-            <p class="nombre">Porción Kuchen de Frutas</p>
-            <p class="precio mb-2">$3.900</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Porción Kuchen de Frutas" data-precio="3900">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-6 col-md-3">
-        <div class="tarjeta-producto">
-          <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80" alt="Porción Tronco de Manjar">
-          <div class="cuerpo">
-            <p class="nombre">Porción Tronco de Manjar</p>
-            <p class="precio mb-2">$3.800</p>
-            <button class="btn btn-pedir btn-sm w-100 btn-agregar" data-nombre="Porción Tronco de Manjar" data-precio="3800">Agregar</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    <!-- Productos reales desde el backend (S01, destacado=true); ver js/catalogo.js -->
+    <div class="row g-4" data-catalogo="destacados"></div>
 
     <div class="text-center mt-4">
       <a href="pide-aqui.html" class="btn btn-pedir">Ver carta completa</a>
@@ -292,7 +203,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/carrito.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/catalogo.js"></script>
 </body>
 </html>
