@@ -136,7 +136,7 @@ async function pagar() {
     return;
   } catch (error) {
     if ([0, 502, 503, 504].includes(error.status)) {
-      error.message = "El servicio de pagos no está disponible. Tu pedido quedó pendiente y puedes pagarlo más tarde desde esta misma página.";
+      error.message = "El servicio de pagos no está disponible. Tu pedido quedó pendiente y puedes pagarlo más tarde desde Mis pedidos.";
     } else if (error.codigo === "NO_PAGABLE") {
       return cargarPedido(pedidoId);                    // ya se pagó o se anuló: se muestra su estado
     }
