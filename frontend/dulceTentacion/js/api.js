@@ -68,6 +68,7 @@ async function apiFetch(ruta, { metodo = "GET", cuerpo, params, cabeceras = {}, 
     const mensaje = MENSAJES_RED[respuesta.status] || (datos && datos.mensaje) || "Ocurrió un error inesperado.";
     const error = new ApiError(respuesta.status, codigo, mensaje, requestId);
     error.campos = datos && datos.campos; // en errores de validación (400 VALIDACION), qué campos fallaron
+    error.datos = datos;                  // cuerpo completo, p. ej. { productos: [...] } en 409 SIN_STOCK
     // Una acción protegida sin sesión válida (no hay cookie o venció a los 15 min): se avisa a la página
     // para que ofrezca iniciar sesión. El estado de la página (p. ej. el carrito) no se toca.
     if (respuesta.status === 401 && codigo === "NO_AUTENTICADO" && avisar401) {

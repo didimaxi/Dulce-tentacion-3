@@ -71,16 +71,18 @@
               <span>Subtotal</span>
               <span id="subtotalCarrito">$0</span>
             </div>
-            <div class="d-flex justify-content-between mb-3">
+            <div class="d-flex justify-content-between gap-3 mb-3">
               <span>Despacho</span>
-              <span>A calcular en el despacho</span>
+              <span class="text-end">Sin costo en comunas de cobertura</span>
             </div>
-            <div class="d-flex justify-content-between fw-bold mb-3">
-              <span>Total</span>
+            <div class="d-flex justify-content-between fw-bold mb-1">
+              <span>Total referencial</span>
               <span id="totalCarrito">$0</span>
             </div>
-            <button class="btn btn-pedir w-100 mb-2" id="btnPedirWhatsapp">
-              <i class="bi bi-whatsapp me-1"></i>Enviar pedido por WhatsApp
+            <p class="small text-muted mb-3">El total final lo calcula el servidor con los precios vigentes al confirmar el pedido.</p>
+            <a href="checkout.html" class="btn btn-pedir w-100 mb-2" id="btnContinuarCompra">Continuar con la compra</a>
+            <button class="btn btn-outline-success w-100 mb-2" id="btnPedirWhatsapp">
+              <i class="bi bi-whatsapp me-1"></i>Consultar por WhatsApp
             </button>
             <button class="btn btn-outline-secondary w-100" id="btnVaciarCarrito">Vaciar carrito</button>
           </div>
