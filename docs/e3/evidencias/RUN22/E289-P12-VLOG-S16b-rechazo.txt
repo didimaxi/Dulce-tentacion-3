@@ -1,0 +1,4 @@
+# rid 2124dce221b9 en backend/logs/20261208-235404/ (consultado 2026-12-08T23:55:13-03:00)
+auth.log: 2026-12-08T23:55:13.352-03:00 auth rid=2124dce221b9 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:55:13.361-03:00 gateway rid=2124dce221b9 S16b POST /api/v1/payments/sandbox/PAG-036A403A/rechazar -> payments 200 11ms
+payments.log: 2026-12-08T23:55:13.359-03:00 payments rid=2124dce221b9 POST /sandbox/PAG-036A403A/rechazar 200 3ms

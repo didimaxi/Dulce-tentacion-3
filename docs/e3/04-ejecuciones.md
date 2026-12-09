@@ -17,6 +17,7 @@ Una fila por ejecución (RUN). Las RUN planificadas están en [plan-ejecuciones.
 | RUN09 | 2026-12-08T23:41:03-03:00 | Suite automatizada pruebas-e2e (escrita con asistencia de IA), lanzada por el asistente de IA (Claude) desde el PC de Esteban Yanes, a su pedido | `e3-ejecucion-1` | E | 1366x768 | 1 | P23, P24, P25 | 3 | 0 | 0 | 0 | 20261208-234057 |
 | RUN10 | 2026-12-08T23:41:49-03:00 | Suite automatizada pruebas-e2e (escrita con asistencia de IA), lanzada por el asistente de IA (Claude) desde el PC de Esteban Yanes, a su pedido | `e3-ejecucion-1` | E | 390x844 (emulado) | 1 | P23, P24 | 2 | 0 | 0 | 0 | 20261208-234143 |
 | RUN21 | 2026-12-08T23:42:22-03:00 | Suite automatizada pruebas-e2e (escrita con asistencia de IA), lanzada por el asistente de IA (Claude) desde el PC de Esteban Yanes, a su pedido | `e3-ejecucion-1` | F | 1366x768 y 390x844 | 1 | P26, P27, P28, P29, P30, P31, P32, P33 | 7 | 0 | 1 | 0 | 20261208-234215, 20261208-234449 |
+| RUN22 | 2026-12-08T23:54:10-03:00 | Suite automatizada pruebas-e2e (escrita con asistencia de IA), lanzada por el asistente de IA (Claude) desde el PC de Esteban Yanes, a su pedido | `e3-ejecucion-1.1` | C | 1366x768 | 1 | P09, P10, P08, P14, P11, P13, P12, P15, P16 | 9 | 0 | 0 | 0 | 20261208-235404 |
 
 ## Plantilla de ficha (copiar a `evidencias/RUNnn/ficha.md`)
 

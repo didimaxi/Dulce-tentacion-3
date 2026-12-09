@@ -1,0 +1,7 @@
+# rid b2dc34e3fb46 en backend/logs/20261208-235404/ (consultado 2026-12-08T23:54:58-03:00)
+auth.log: 2026-12-08T23:54:51.286-03:00 auth rid=b2dc34e3fb46 POST /introspect 200 0ms
+clients.log: 2026-12-08T23:54:51.333-03:00 clients rid=b2dc34e3fb46 GET /internal/clients/USR-4EA04EF6 200 0ms
+gateway.log: 2026-12-08T23:54:51.342-03:00 gateway rid=b2dc34e3fb46 S16b POST /api/v1/payments/sandbox/PAG-D2169BB8/aprobar -> payments 200 58ms
+inventory.log: 2026-12-08T23:54:51.311-03:00 inventory rid=b2dc34e3fb46 POST /reservations/DT-C96A24A0/commit 200 2ms
+orders.log: 2026-12-08T23:54:51.336-03:00 orders rid=b2dc34e3fb46 POST /internal/orders/DT-C96A24A0/payment-approved 200 36ms
+payments.log: 2026-12-08T23:54:51.340-03:00 payments rid=b2dc34e3fb46 POST /sandbox/PAG-D2169BB8/aprobar 200 50ms

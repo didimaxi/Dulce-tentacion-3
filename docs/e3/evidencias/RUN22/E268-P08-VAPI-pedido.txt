@@ -1,0 +1,14 @@
+# e3_verificar pedido 2026-12-08T23:54:39-03:00 base=http://localhost:8000
+# 2026-12-08T23:54:41-03:00 login admin@dulce.cl: 200 rid=fb640f7104e4
+# GET /api/v1/orders/DT-C96A24A0 -> 200 rid=aea4140a70ef
+pedido DT-C96A24A0 | estado PENDIENTE_PAGO | total 37800 | creado 2026-12-08T23:54:37-03:00 | pagadoEn None
+entrega despacho | comuna Providencia | anulacion None
+  item productoId=1 Torta tres leches x2 a 18900
+# GET /api/v1/orders/DT-C96A24A0/payments -> 404 rid=3bffb02e095f
+ultimo pago (S15): 404
+persistencia (lectura directa, solo lectura):
+  orders.ventas   = [{'n': 0, 'total': None, 'caja': None}]
+  orders.boletas  = []
+  payments.pagos  = []
+  payments.eventos= []
+  correos del pedido en data/outbox (doble de prueba): []

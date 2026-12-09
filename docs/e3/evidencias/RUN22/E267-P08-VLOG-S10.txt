@@ -1,0 +1,5 @@
+# rid e744721393ae en backend/logs/20261208-235404/ (consultado 2026-12-08T23:54:38-03:00)
+auth.log: 2026-12-08T23:54:37.137-03:00 auth rid=e744721393ae POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:54:37.170-03:00 gateway rid=e744721393ae S10 POST /api/v1/orders -> orders 201 35ms
+inventory.log: 2026-12-08T23:54:37.166-03:00 inventory rid=e744721393ae POST /reservations 201 2ms
+orders.log: 2026-12-08T23:54:37.169-03:00 orders rid=e744721393ae POST /orders 201 26ms

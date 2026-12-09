@@ -1,0 +1,4 @@
+# rid 8ca9f4123f01 en backend/logs/20261208-235404/ (consultado 2026-12-08T23:55:03-03:00)
+auth.log: 2026-12-08T23:55:03.606-03:00 auth rid=8ca9f4123f01 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:55:03.611-03:00 gateway rid=8ca9f4123f01 S16b POST /api/v1/payments/sandbox/PAG-D2169BB8/aprobar -> payments 200 8ms
+payments.log: 2026-12-08T23:55:03.610-03:00 payments rid=8ca9f4123f01 POST /sandbox/PAG-D2169BB8/aprobar 200 0ms

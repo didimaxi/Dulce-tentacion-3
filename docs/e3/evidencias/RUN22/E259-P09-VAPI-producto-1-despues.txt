@@ -1,0 +1,5 @@
+# e3_verificar producto 2026-12-08T23:54:22-03:00 base=http://localhost:8000
+# 2026-12-08T23:54:24-03:00 login admin@dulce.cl: 200 rid=2c29dd22e862
+# GET /api/v1/admin/products -> 200 rid=1d89cfdc778f
+id | nombre | precio | stock | reservado | libre | disponible_publico | activo
+1 | Torta tres leches | 18900 | 20 | 0 | 20 | True | True

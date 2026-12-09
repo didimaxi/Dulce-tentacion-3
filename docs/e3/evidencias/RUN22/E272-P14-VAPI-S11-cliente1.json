@@ -1,0 +1,14 @@
+[
+  {
+    "id": "DT-1406BD6D",
+    "estado": "PENDIENTE_PAGO",
+    "total": 18900,
+    "creado": "2026-12-08T23:54:46-03:00"
+  },
+  {
+    "id": "DT-C96A24A0",
+    "estado": "PENDIENTE_PAGO",
+    "total": 37800,
+    "creado": "2026-12-08T23:54:37-03:00"
+  }
+]

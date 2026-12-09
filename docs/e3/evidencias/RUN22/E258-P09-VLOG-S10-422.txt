@@ -1,0 +1,4 @@
+# rid 463d95c2b3a2 en backend/logs/20261208-235404/ (consultado 2026-12-08T23:54:21-03:00)
+auth.log: 2026-12-08T23:54:19.704-03:00 auth rid=463d95c2b3a2 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:54:19.710-03:00 gateway rid=463d95c2b3a2 S10 POST /api/v1/orders -> orders 422 8ms
+orders.log: 2026-12-08T23:54:19.709-03:00 orders rid=463d95c2b3a2 POST /orders 422 1ms

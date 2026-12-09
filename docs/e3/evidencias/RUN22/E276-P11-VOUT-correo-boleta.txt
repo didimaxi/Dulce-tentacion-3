@@ -1,0 +1,4 @@
+To: cliente1@ejemplo.cl
+Subject: Boleta N° 1 - Dulce Tentación
+
+<h1>Dulce Tentación</h1><h2>Boleta N° 1</h2><p>Pedido DT-C96A24A0 · 2026-12-08T23:54:51-03:00</p><table border='1' cellpadding='6'><tr><th>Producto</th><th>Cant.</th><th>Precio</th></tr><tr><td>Torta tres leches</td><td>2</td><td>$18.900</td></tr></table><h3>Total: $37.800</h3>

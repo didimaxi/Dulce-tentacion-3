@@ -1,0 +1,5 @@
+# rid c7e60ab3c98a en backend/logs/20261208-235404/ (consultado 2026-12-08T23:54:31-03:00)
+auth.log: 2026-12-08T23:54:29.954-03:00 auth rid=c7e60ab3c98a POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:54:30.027-03:00 gateway rid=c7e60ab3c98a S10 POST /api/v1/orders -> orders 409 75ms
+inventory.log: 2026-12-08T23:54:30.024-03:00 inventory rid=c7e60ab3c98a POST /reservations 409 1ms
+orders.log: 2026-12-08T23:54:30.025-03:00 orders rid=c7e60ab3c98a POST /orders 409 67ms

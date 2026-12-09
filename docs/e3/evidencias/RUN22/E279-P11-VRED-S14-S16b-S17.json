@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:54:51-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-C96A24A0/payments",
+    "status": 201,
+    "x-request-id": "e43e6bb1ebde",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-D2169BB8\",\"urlPago\":\"/pago.html?pagoId=PAG-D2169BB8&pedido=DT-C96A24A0\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-08T23:54:51-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-D2169BB8/aprobar",
+    "status": 200,
+    "x-request-id": "b2dc34e3fb46",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true}"
+  }
+]
