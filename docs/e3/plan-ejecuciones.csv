@@ -9,16 +9,16 @@ RUN07;D;RC3 Mis pedidos (GraphQL);1366x768;1;P17,P18,P19,P20,P21,P22;P22 una vez
 RUN08;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);1;P17,P18,P19,P21;ejecución automatizada (suite pruebas-e2e)
 RUN09;E;RC4 Despacho;1366x768;1;P23,P24,P25;ejecución automatizada (suite pruebas-e2e)
 RUN10;E;RC4 Despacho;390x844 (emulado);1;P23,P24;ejecución automatizada (suite pruebas-e2e)
-RUN11;A;RC1 Catálogo;1366x768;2;P01,P02,P03;ejecución manual (guion)
-RUN12;A;RC1 Catálogo;390x844 (emulado);2;P01,P02,P03;ejecución manual (guion)
-RUN13;B;Sesión;1366x768;2;P04,P05,P07;ejecución manual (guion)
-RUN14;B;Sesión;390x844 (emulado);2;P04,P05,P07;ejecución manual (guion)
-RUN15;C;RC2 Compra y pago;1366x768;2;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica); ejecución manual (guion)
-RUN16;C;RC2 Compra y pago;390x844 (emulado);2;P09,P10,P08,P14,P11,P13,P12,P15;ejecución manual (guion)
-RUN17;D;RC3 Mis pedidos (GraphQL);1366x768;2;P17,P18,P19,P20,P21;ejecución manual (guion)
-RUN18;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);2;P17,P18,P19,P21;ejecución manual (guion)
-RUN19;E;RC4 Despacho;1366x768;2;P23,P24,P25;ejecución manual (guion)
-RUN20;E;RC4 Despacho;390x844 (emulado);2;P23,P24;ejecución manual (guion)
+RUN11;A;RC1 Catálogo;1366x768;2;P01,P02,P03;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN12;A;RC1 Catálogo;390x844 (emulado);2;P01,P02,P03;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN13;B;Sesión;1366x768;2;P04,P05,P07;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN14;B;Sesión;390x844 (emulado);2;P04,P05,P07;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN15;C;RC2 Compra y pago;1366x768;2;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica); ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN16;C;RC2 Compra y pago;390x844 (emulado);2;P09,P10,P08,P14,P11,P13,P12,P15;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN17;D;RC3 Mis pedidos (GraphQL);1366x768;2;P17,P18,P19,P20,P21;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN18;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);2;P17,P18,P19,P21;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN19;E;RC4 Despacho;1366x768;2;P23,P24,P25;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
+RUN20;E;RC4 Despacho;390x844 (emulado);2;P23,P24;ejecución automatizada (suite pruebas-e2e), cambio 1.1 del protocolo
 RUN21;F;Transversales y prioridad 2-3;1366x768 y 390x844;1;P26,P27,P28,P29,P30,P31,P32,P33;P26 depende de D04 (Docker); ejecución automatizada (suite pruebas-e2e); P30-P32 con las pantallas del I06
 RUN22;C;RC2 Compra y pago;1366x768;1;P09,P10,P08,P14,P11,P13,P12,P15,P16;repetición completa de RUN05 (5 pruebas bloqueadas por un error de la suite: espera de navegación); ejecución automatizada (suite pruebas-e2e)
 RUN23;C;RC2 Compra y pago;1366x768;1;P09,P10,P08,P14,P11,P13,P12,P15,P16;regresión por C12 (boleta escapada, S17) · revalidación de la Etapa 5 sobre e3-correccion-1 · ejecución automatizada (suite pruebas-e2e)
