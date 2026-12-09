@@ -96,3 +96,12 @@ RUN21;F;1366x768 y 390x844;1;P30;Mi perfil;CA32;2;aprobada;✔ Guardar → S09 2
 RUN21;F;1366x768 y 390x844;1;P31;Disponibilidad desde el panel de productos;CA33;2;aprobada;"✔ desmarcar ""Disponible"" y guardar → S22 200 (rid a01671f8737b); el panel muestra ""Agotado"" · ✔ la Carta, sin sesión, muestra el producto ""Agotado""";a01671f8737b;E244, E245, E246, E247, E248;;2026-12-08T23:45:08-03:00;
 RUN21;F;1366x768 y 390x844;1;P32;Reporte de ventas;CA34;2;aprobada;"✔ dueña, reporte por día: S34 200 (rid 9e2abf690d4e); total $29.300 = 18900 + 5000 + 5400 = $29.300 · ✔ desde posterior a hasta → S34 400 RANGO_INVALIDO; mensaje ""El rango debe ser válido y no superar 366 días (código de se"" · Notas: duración de S34 en el gateway: 11 ms (dato para el ADR); P32 se ej";9e2abf690d4e;E249, E250, E251, E252, E253;;2026-12-08T23:45:08-03:00;
 RUN21;F;1366x768 y 390x844;1;P33;Mantenedores por API;CA35;3;aprobada;✔ pytest: ======================== 1 passed, 1 warning in 0.52s ========================= · Notas: CA35 queda parcial: la creación por S24 y S28 no tiene prueba automatizada (declarado en E2);—;E254;;2026-12-08T23:45:08-03:00;
+RUN22;C;1366x768;1;P09;Comuna fuera de cobertura;CA10;1;;;;;;;
+RUN22;C;1366x768;1;P10;Cantidad mayor al stock;CA10;1;;;;;;;
+RUN22;C;1366x768;1;P08;Confirmar pedido;CA09;1;;;;;;;
+RUN22;C;1366x768;1;P14;Doble envío del pedido;CA14;1;;;;;;;
+RUN22;C;1366x768;1;P11;Pago aprobado, boleta y persistencia;CA11, CA15;1;;;;;;;
+RUN22;C;1366x768;1;P13;Pago repetido y aprobación duplicada;CA13;1;;;;;;;
+RUN22;C;1366x768;1;P12;Pago rechazado;CA12;1;;;;;;;
+RUN22;C;1366x768;1;P15;Payments caído al pagar y recuperación;CA16;1;;;;;;;
+RUN22;C;1366x768;1;P16;Aviso del proveedor con firma o monto inválidos;CA17;1;;;;;;;

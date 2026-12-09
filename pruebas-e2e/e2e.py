@@ -16,7 +16,11 @@ from e2e_lib import (RAIZ, BACKEND, E3, Backend, Navegador, Expediente, completa
 
 CORREOS = {"c1": "cliente1@ejemplo.cl", "c2": "cliente2@ejemplo.cl", "desp": "despacho@dulce.cl",
            "admin": "admin@dulce.cl", "dueno": "dueno@dulce.cl"}
-EJECUCION1 = [f"RUN{i:02d}" for i in range(1, 11)] + ["RUN21"]
+def ejecucion1():
+    """RUN de la ejecución 1 según el plan (incluye repeticiones declaradas, como RUN22)."""
+    sys.path.insert(0, str(BACKEND / "scripts"))
+    import e3_run
+    return [f["RUN"] for f in e3_run.leer_csv(e3_run.PLAN) if f["Ejecucion"] == "1"]
 
 
 class ContextoRun:
@@ -131,7 +135,7 @@ def main():
     ap.add_argument("--omitir-espera", action="store_true", help="solo en ensayos")
     ap.add_argument("--espera-min", type=int, default=16, help="solo en ensayos: minutos de espera de P06 b) (formal: 16)")
     args = ap.parse_args()
-    runs = [r for x in args.runs for r in (EJECUCION1 if x.lower() == "ejecucion1" else [x.upper()])]
+    runs = [r for x in args.runs for r in (ejecucion1() if x.lower() == "ejecucion1" else [x.upper()])]
     if (args.pruebas or args.omitir_espera or args.espera_min != 16) and not args.ensayo:
         sys.exit("--pruebas y --omitir-espera solo se permiten con --ensayo: una RUN formal ejecuta todas sus pruebas.")
     if args.ensayo:

@@ -1,6 +1,6 @@
 # Etapa 6 — Cálculo de indicadores (generado)
 
-> Archivo generado por `e3 indicadores` el 2026-12-08T23:45:08-03:00 sobre la versión `e3-ejecucion-1-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
+> Archivo generado por `e3 indicadores` el 2026-12-09T02:52:14+00:00 sobre la versión `e3-ejecucion-1-1-gf3b45cf-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
 
 ## Indicadores
 
@@ -8,12 +8,12 @@
 |---|---|---|---|---|
 | Cobertura del diseño | 17 requisitos con criterios y pruebas | 17 requisitos en alcance | 100.0 % | Mide planificación, no logro funcional |
 | Ejecución del plan | 33 pruebas distintas aprobadas o fallidas | 34 pruebas planificadas | 97.1 % | Bloqueadas: **1** · No ejecutadas: **0** (no se eliminan del plan) |
-| Aprobación observada | 32 aprobadas | 33 ejecutadas | 97.0 % | Fallidas: **1**. Ejecuciones individuales: 48 de 97 planificadas con resultado |
+| Aprobación observada | 32 aprobadas | 33 ejecutadas | 97.0 % | Fallidas: **1**. Ejecuciones individuales: 48 de 106 planificadas con resultado |
 | Logro demostrado | 5 requisitos demostrados | 17 requisitos en alcance | 29.4 % | Parciales: **10** · No demostrados: **2** |
 
 Los porcentajes describen esta validación, no la probabilidad de éxito en producción.
 
-**Criterio de consolidación.** Consolidación de repeticiones (por prueba distinta): **fallida** si al menos una ejecución falló; **aprobada** si al menos una aprobó y ninguna falló; **bloqueada** si ninguna aprobó ni falló y al menos una quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias.
+**Criterio de consolidación.** Consolidación de repeticiones (por prueba distinta): **fallida** si al menos una ejecución falló; **aprobada** si al menos una aprobó y ninguna falló; **bloqueada** si ninguna aprobó ni falló y al menos una quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias. Una ejecución bloqueada por un error de la herramienta de prueba y repetida completa en otra RUN se marca "Reemplazada por RUNnn" en la planilla: queda a la vista, pero cuenta su repetición.
 
 **Criterio de logro.** Un requisito cuenta como **demostrado** solo si todas las pruebas de todos sus criterios están aprobadas y completas. Si hay alguna fallida es **no demostrado**; en cualquier otro caso (aprobadas incompletas, bloqueadas o sin ejecutar) es **parcial** y no suma al indicador, como exige la pauta.
 
@@ -28,15 +28,15 @@ Los porcentajes describen esta validación, no la probabilidad de éxito en prod
 | P05 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
 | P06 | 1 | 1 | 0 | 0 | 0 | aprobada | sí |
 | P07 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
-| P08 | 4 | 1 | 0 | 1 | 2 | aprobada | no |
-| P09 | 4 | 1 | 0 | 1 | 2 | aprobada | no |
-| P10 | 4 | 1 | 0 | 1 | 2 | aprobada | no |
-| P11 | 4 | 1 | 0 | 1 | 2 | aprobada | no |
-| P12 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
-| P13 | 4 | 1 | 0 | 1 | 2 | aprobada | no |
-| P14 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
-| P15 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
-| P16 | 2 | 1 | 0 | 0 | 1 | aprobada | no |
+| P08 | 5 | 1 | 0 | 1 | 3 | aprobada | no |
+| P09 | 5 | 1 | 0 | 1 | 3 | aprobada | no |
+| P10 | 5 | 1 | 0 | 1 | 3 | aprobada | no |
+| P11 | 5 | 1 | 0 | 1 | 3 | aprobada | no |
+| P12 | 5 | 2 | 0 | 0 | 3 | aprobada | no |
+| P13 | 5 | 1 | 0 | 1 | 3 | aprobada | no |
+| P14 | 5 | 2 | 0 | 0 | 3 | aprobada | no |
+| P15 | 5 | 2 | 0 | 0 | 3 | aprobada | no |
+| P16 | 3 | 1 | 0 | 0 | 2 | aprobada | no |
 | P17 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
 | P18 | 4 | 2 | 0 | 0 | 2 | aprobada | no |
 | P19 | 4 | 2 | 0 | 0 | 2 | aprobada | no |

@@ -107,7 +107,7 @@ def agregar(ctx, pid, n):
 def al_checkout(ctx):
     pg = abrir(ctx, "carrito.html", "#btnContinuarCompra")
     pg.locator("#btnContinuarCompra").click()
-    pg.wait_for_url("**/checkout.html*", timeout=10000)
+    pg.wait_for_url("**/checkout.html*", wait_until="domcontentloaded", timeout=30000)
     esperar_alguno(pg, "#pasoConfirmar", "#requiereSesion")
     return pg
 
@@ -521,7 +521,7 @@ def P11(c):
     # Mismo destino que el botón "Pagar" de Mis pedidos: el checkout del pedido de P08, pendiente de pago
     pg = abrir(ctx, f"checkout.html?pedido={oid}", "#btnPagar")
     r14 = _pagar_desde(pg, ctx)
-    pg.wait_for_url("**/pago.html*", timeout=15000); pg.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
+    pg.wait_for_url("**/pago.html*", wait_until="domcontentloaded", timeout=30000); pg.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
     s14 = ultima(ctx, "POST", r"/orders/[^/]+/payments$"); pago = cuerpo_json(s14).get("pagoId", "")
     c.datos["PAG_P11"] = pago
     prueba_txt = pg.locator("body").text_content() or ""
@@ -577,10 +577,10 @@ def P13(c):
     pg = abrir(ctx, f"checkout.html?pedido={oid}", "#btnPagar")
     with pg.expect_response(lambda r: re.search(r"/payments$", r.url) and r.request.method == "POST", timeout=15000):
         pg.locator("#btnPagar").dblclick()
-    pg.wait_for_url("**/pago.html*", timeout=15000); time.sleep(1)
+    pg.wait_for_url("**/pago.html*", wait_until="domcontentloaded", timeout=30000); time.sleep(1)
     pg.go_back(wait_until="domcontentloaded"); pg.wait_for_selector("#btnPagar", state="visible", timeout=15000)
     _pagar_desde(pg, ctx)
-    pg.wait_for_url("**/pago.html*", timeout=15000); pg.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
+    pg.wait_for_url("**/pago.html*", wait_until="domcontentloaded", timeout=30000); pg.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
     pg.locator("#btnAprobar").click(); pg.wait_for_selector("#pagoResultado", state="visible", timeout=15000)
     s14s = [x for x in ctx.red[i0:] if x["metodo"] == "POST" and re.search(r"/payments$", x["ruta"])]
     ids = {cuerpo_json(x).get("pagoId") for x in s14s}
@@ -614,7 +614,7 @@ def P12(c):
     pg, oid = _pedido_nuevo(c)
     stock0 = productos_admin(c)[PROD_A]
     _pagar_desde(pg, ctx)
-    pg.wait_for_url("**/pago.html*", timeout=15000); pg.wait_for_selector("#btnRechazar", state="visible", timeout=15000)
+    pg.wait_for_url("**/pago.html*", wait_until="domcontentloaded", timeout=30000); pg.wait_for_selector("#btnRechazar", state="visible", timeout=15000)
     with pg.expect_response(lambda r: "/sandbox/" in r.url, timeout=15000) as info:
         pg.locator("#btnRechazar").click()
     pg.wait_for_selector("#pagoResultado", state="visible", timeout=15000)
@@ -648,9 +648,9 @@ def P15(c):
     time.sleep(2)
     mp = abrir(ctx, "mis-pedidos.html", f'[data-pedido-id="{oid}"]')
     mp.locator(f'[data-pedido-id="{oid}"] a:has-text("Pagar")').click()
-    mp.wait_for_url("**/checkout.html?pedido=*", timeout=15000); mp.wait_for_selector("#btnPagar", state="visible", timeout=15000)
+    mp.wait_for_url("**/checkout.html?pedido=*", wait_until="domcontentloaded", timeout=30000); mp.wait_for_selector("#btnPagar", state="visible", timeout=15000)
     r2 = _pagar_desde(mp, ctx)
-    mp.wait_for_url("**/pago.html*", timeout=15000); mp.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
+    mp.wait_for_url("**/pago.html*", wait_until="domcontentloaded", timeout=30000); mp.wait_for_selector("#btnAprobar", state="visible", timeout=15000)
     mp.locator("#btnAprobar").click(); mp.wait_for_selector("#pagoResultado", state="visible", timeout=15000)
     ped = pedido_admin(c, oid); db = vdb(oid)
     R.check(r2.status in (200, 201) and ped.get("estado") == "PAGADO" and db["ventas"] == 1, f"con payments de vuelta, desde Mis pedidos: S14 {r2.status}, pedido {ped.get('estado')}, {db['ventas']} venta")

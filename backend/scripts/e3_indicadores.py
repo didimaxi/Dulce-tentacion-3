@@ -23,7 +23,9 @@ SALIDA = E3 / "06-resultados-calculo.md"
 REGLA = ("Consolidación de repeticiones (por prueba distinta): **fallida** si al menos una ejecución falló; "
          "**aprobada** si al menos una aprobó y ninguna falló; **bloqueada** si ninguna aprobó ni falló y al menos una "
          "quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron "
-         "todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias.")
+         "todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias. Una ejecución "
+         "bloqueada por un error de la herramienta de prueba y repetida completa en otra RUN se marca \"Reemplazada por "
+         "RUNnn\" en la planilla: queda a la vista, pero cuenta su repetición.")
 REGLA_LOGRO = ("Un requisito cuenta como **demostrado** solo si todas las pruebas de todos sus criterios están "
                "aprobadas y completas. Si hay alguna fallida es **no demostrado**; en cualquier otro caso (aprobadas "
                "incompletas, bloqueadas o sin ejecutar) es **parcial** y no suma al indicador, como exige la pauta.")
@@ -86,7 +88,10 @@ def main():
 
     planificadas = sorted({p for f in plan for p in lista(f["Pruebas"])})
     por_prueba = defaultdict(list)
+    reemplazadas = [f for f in planilla if (f.get("Observaciones") or "").startswith("Reemplazada por RUN")]
     for fila in planilla:
+        if fila in reemplazadas:
+            continue  # bloqueada por un error de la herramienta y repetida en otra RUN: cuenta la repetición
         por_prueba[fila["Prueba"]].append(fila)
     cons, completa, detalle = {}, {}, {}
     for p in planificadas:
@@ -131,8 +136,10 @@ def main():
                       if not (cons.get(p) == "aprobada" and completa.get(p))]
             estado_req[r], motivo_req[r] = "parcial", "pendiente: " + ", ".join(faltan)
     demostrados = [r for r in reqs if estado_req[r] == "demostrado"]
-    total_ejec = len(planilla)
-    ejec_hechas = sum(1 for f in planilla if (f["Estado"] or "").strip().lower() in ("aprobada", "fallida"))
+    vigentes = [f for f in planilla if f not in reemplazadas]
+    total_ejec = len(vigentes)
+    ejec_hechas = sum(1 for f in vigentes if (f["Estado"] or "").strip().lower() in ("aprobada", "fallida"))
+    nota_reemp = f" ({len(reemplazadas)} reemplazadas por repetición)" if reemplazadas else ""
 
     L = [
         "# Etapa 6 — Cálculo de indicadores (generado)", "",
@@ -142,7 +149,7 @@ def main():
         "| Indicador | Numerador | Denominador | Resultado | Cuidado de interpretación |", "|---|---|---|---|---|",
         f"| Cobertura del diseño | {len(cubiertos)} requisitos con criterios y pruebas | {len(reqs)} requisitos en alcance | {pct(len(cubiertos), len(reqs), 'sin requisitos')} | Mide planificación, no logro funcional |",
         f"| Ejecución del plan | {ejecutadas} pruebas distintas aprobadas o fallidas | {n_plan} pruebas planificadas | {pct(ejecutadas, n_plan, 'sin pruebas planificadas')} | Bloqueadas: **{len(bloq)}** · No ejecutadas: **{len(noej)}** (no se eliminan del plan) |",
-        f"| Aprobación observada | {len(aprob)} aprobadas | {ejecutadas} ejecutadas | {pct(len(aprob), ejecutadas, 'aún no hay pruebas ejecutadas')} | Fallidas: **{len(fall)}**. Ejecuciones individuales: {ejec_hechas} de {total_ejec} planificadas con resultado |",
+        f"| Aprobación observada | {len(aprob)} aprobadas | {ejecutadas} ejecutadas | {pct(len(aprob), ejecutadas, 'aún no hay pruebas ejecutadas')} | Fallidas: **{len(fall)}**. Ejecuciones individuales: {ejec_hechas} de {total_ejec} planificadas con resultado{nota_reemp} |",
         f"| Logro demostrado | {len(demostrados)} requisitos demostrados | {len(reqs)} requisitos en alcance | {pct(len(demostrados), len(reqs), 'sin requisitos')} | Parciales: **{sum(1 for r in reqs if estado_req[r] == 'parcial')}** · No demostrados: **{sum(1 for r in reqs if estado_req[r] == 'no demostrado')}** |",
         "", "Los porcentajes describen esta validación, no la probabilidad de éxito en producción.", "",
         "**Criterio de consolidación.** " + REGLA, "", "**Criterio de logro.** " + REGLA_LOGRO, "",
