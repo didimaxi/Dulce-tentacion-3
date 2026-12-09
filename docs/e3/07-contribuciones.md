@@ -44,11 +44,11 @@ Estas filas se completan con evidencia a medida que ocurren:
 |---|---|---|
 | Revisión técnica del protocolo para congelar la 1.0: hecha por el asistente por delegación de Esteban (2026-12-08), por falta de tiempo; Esteban aprobó la congelación | Esteban (decisión), asistente (revisión) | §9 del protocolo; filas "[Asistente]" de [revision-cruzada.csv](revision-cruzada.csv) |
 | Revisión entre integrantes del protocolo 1.0 (2026-12-09): mismas conclusiones que la revisión técnica, sin discrepancias | Esteban Yanes y Maximiliano Corrotea | §9 del protocolo (fila "1.0 (revisión entre integrantes)"); [revision-cruzada.md](revision-cruzada.md) |
-| Revisión entre integrantes que pide la pauta: **pendiente** (Maximiliano bloques A–C, Esteban D–F) | | Columnas del CSV completadas por cada uno |
-| Ejecución 1 (RUN01–RUN10 y RUN21): lanzar la suite automatizada, revisar las capturas y registrar las incidencias | Esteban (propuesto) | Campo "Ejecutor" de cada `evidencias/RUNnn/ficha.md` ("lanzada por …") |
-| Ejecución 2 (RUN11–RUN20), en su propio PC | Maximiliano (propuesto) | Campo "Ejecutor" de cada ficha; comprobación §8.6 de la línea base |
+| Publicación en GitHub de los cambios del 2026-12-09 (commits hasta `48b150b` y etiquetas `e3-ejecucion-1`, `e3-ejecucion-1.1`, `e3-correccion-1`, `e3-ejecucion-2`) y commit propio `caef6d1` | Esteban Yanes | Historial de GitHub |
+| Ejecución 1 (RUN01–RUN10, RUN21, RUN22), revalidación (RUN23–RUN28) y ejecución 2 (RUN11–RUN20): la suite corrió en el PC de Esteban, a su pedido | Esteban (equipo y decisión de cada corrida) | Campo "Ejecutor" de cada `evidencias/RUNnn/ficha.md` |
+| Video de demostración del recorrido de compra y de un rechazo (2026-12-08, paquete 4) | Maximiliano Corrotea | Zoom Clips; índice de evidencias, "Material complementario" |
 | Análisis de incidencias y decisión de correcciones | | [05-incidencias.md](05-incidencias.md) |
-| Conclusiones e informe final | | `06-resultados.md` |
+| Conclusiones e informe final | | Informe final (documento del equipo) |
 | (otros aportes fuera de estos registros) | | |
 
 ## Apéndice — Historial de commits
