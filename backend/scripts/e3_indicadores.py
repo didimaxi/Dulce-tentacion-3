@@ -58,6 +58,10 @@ def git_describe():
         return "(git no disponible)"
 
 
+# Criterios que el protocolo declara cubiertos solo en parte: su requisito no puede contar como demostrado.
+CA_PARCIALES = {"CA35": "la creación de usuarios (S28) y clientes (S24) no tiene prueba; P33 solo prueba la denegación"}
+
+
 def requisitos_en_alcance():
     texto = (E3 / "02-criterios-y-protocolos.md").read_text(encoding="utf-8")
     m = re.search(r"\nSe conservan.*?\n(\|.*?)\n\n", texto, re.S)
@@ -127,6 +131,9 @@ def main():
             estado_req[r], motivo_req[r] = "no demostrado", "sin criterios ni pruebas"
         elif any(cons.get(p) == "fallida" for p in ps):
             estado_req[r], motivo_req[r] = "no demostrado", "fallida: " + ", ".join(p for p in ps if cons.get(p) == "fallida")
+        elif all(cons.get(p) == "aprobada" and completa.get(p) for p in ps) and ca_de[r] & set(CA_PARCIALES):
+            c = sorted(ca_de[r] & set(CA_PARCIALES))[0]
+            estado_req[r], motivo_req[r] = "parcial", f"pruebas aprobadas, pero {c} está cubierto solo en parte: {CA_PARCIALES[c]}"
         elif all(cons.get(p) == "aprobada" and completa.get(p) for p in ps):
             estado_req[r], motivo_req[r] = "demostrado", "todas las pruebas aprobadas y completas"
         elif not any(cons.get(p) == "aprobada" for p in ps):

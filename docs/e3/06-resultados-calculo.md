@@ -1,6 +1,6 @@
 # Etapa 6 — Cálculo de indicadores (generado)
 
-> Archivo generado por `e3 indicadores` el 2026-12-09T02:57:17+00:00 sobre la versión `e3-ejecucion-1.1-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
+> Archivo generado por `e3 indicadores` el 2026-12-09T02:58:52+00:00 sobre la versión `e3-ejecucion-1.1-1-gb82dc8f-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
 
 ## Indicadores
 
@@ -9,7 +9,7 @@
 | Cobertura del diseño | 17 requisitos con criterios y pruebas | 17 requisitos en alcance | 100.0 % | Mide planificación, no logro funcional |
 | Ejecución del plan | 33 pruebas distintas aprobadas o fallidas | 34 pruebas planificadas | 97.1 % | Bloqueadas: **1** · No ejecutadas: **0** (no se eliminan del plan) |
 | Aprobación observada | 32 aprobadas | 33 ejecutadas | 97.0 % | Fallidas: **1**. Ejecuciones individuales: 57 de 101 planificadas con resultado (5 reemplazadas por repetición) |
-| Logro demostrado | 5 requisitos demostrados | 17 requisitos en alcance | 29.4 % | Parciales: **10** · No demostrados: **2** |
+| Logro demostrado | 4 requisitos demostrados | 17 requisitos en alcance | 23.5 % | Parciales: **11** · No demostrados: **2** |
 
 Los porcentajes describen esta validación, no la probabilidad de éxito en producción.
 
@@ -68,7 +68,7 @@ Los porcentajes describen esta validación, no la probabilidad de éxito en prod
 | RF06 | Consultar y actualizar la disponibilidad de productos | CA01, CA02, CA33 | P01, P02, P31 | parcial | pendiente: P01 (aprobada, incompleta), P02 (aprobada, incompleta) |
 | RF07 | Boleta digital por venta enviada al correo del cliente | CA11, CA18 | P11, P17 | parcial | pendiente: P11 (aprobada, incompleta), P17 (aprobada, incompleta) |
 | RF08 | Reporte de ventas por período para el dueño | CA34 | P32 | demostrado | todas las pruebas aprobadas y completas |
-| RF09 | Mantenedores de productos, usuarios y clientes | CA33, CA35 | P31, P33 | demostrado | todas las pruebas aprobadas y completas |
+| RF09 | Mantenedores de productos, usuarios y clientes | CA33, CA35 | P31, P33 | parcial | pruebas aprobadas, pero CA35 está cubierto solo en parte: la creación de usuarios (S28) y clientes (S24) no tiene prueba; P33 solo prueba la denegación |
 | RF10 | Autenticación y acceso según perfil | CA05, CA06, CA08 | P04, P05, P07 | parcial | pendiente: P04 (aprobada, incompleta), P05 (aprobada, incompleta), P07 (aprobada, incompleta) |
 | RF11 | Órdenes de despacho para cocina en orden de llegada | CA24, CA25, CA26 | P23, P25 | parcial | pendiente: P23 (aprobada, incompleta), P25 (aprobada, incompleta) |
 | RI01 | Las pantallas operan con los servicios reales a través del API Gateway, sin datos locales que sustituyan respuestas del backend | CA01, CA05, CA09, CA11, CA15 | P01, P04, P08, P11 | parcial | pendiente: P01 (aprobada, incompleta), P04 (aprobada, incompleta), P08 (aprobada, incompleta), P11 (aprobada, incompleta) |
@@ -92,7 +92,7 @@ Las columnas marcadas con ✎ las redacta el equipo en `06-resultados.md`; el re
 | RF06 | | CA01, CA02, CA33 | RUN01, RUN02, RUN21; E001, E002, E003, E004, E005, E006, E007, E008, E009, E010, E011, E021, E022, E023, E024, E025, E026, E027, E028, E029, E030, E031, E244, E245, E246, E247, E248 | parcial | | | |
 | RF07 | | CA11, CA18 | RUN06, RUN07, RUN08, RUN22; E103, E104, E105, E106, E107, E108, E109, E110, E111, E126, E127, E128, E129, E130, E147, E148, E149, E150, E151, E273, E274, E275, E276, E277, E278, E279, E280, E281 | parcial | | | |
 | RF08 | | CA34 | RUN21; E249, E250, E251, E252, E253 | demostrado | | | |
-| RF09 | | CA33, CA35 | RUN21; E244, E245, E246, E247, E248, E254 | demostrado | | | |
+| RF09 | | CA33, CA35 | RUN21; E244, E245, E246, E247, E248, E254 | parcial | | | |
 | RF10 | | CA05, CA06, CA08 | RUN03, RUN04; E040, E041, E042, E043, E044, E045, E046, E047, E054, E055, E056, E057, E058, E059, E060, E061, E062, E063, E064, E065, E066, E067 | parcial | | | |
 | RF11 | | CA24, CA25, CA26 | RUN09, RUN10; E163, E164, E165, E166, E167, E168, E169, E174, E175, E176, E177, E178, E179, E180, E181, E182, E183, E184 | parcial | | | |
 | RI01 | | CA01, CA05, CA09, CA11, CA15 | RUN01, RUN02, RUN03, RUN04, RUN06, RUN22; E001, E002, E003, E004, E005, E021, E022, E023, E024, E025, E040, E041, E042, E043, E044, E057, E058, E059, E060, E061, E095, E096, E097, E098, E099, E103, E104, E105, E106, E107, E108, E109, E110, E111, E265, E266, E267, E268, E269, E273, E274, E275, E276, E277, E278, E279, E280, E281 | parcial | | | |
