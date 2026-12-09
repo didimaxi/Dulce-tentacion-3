@@ -1,6 +1,6 @@
 # Etapa 6 — Cálculo de indicadores (generado)
 
-> Archivo generado por `e3 indicadores` el 2026-12-09T00:27:31+00:00 sobre la versión `e3-linea-base-23-gb3db699-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
+> Archivo generado por `e3 indicadores` el 2026-12-09T00:28:39+00:00 sobre la versión `e3-linea-base-24-gfe129e9`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
 
 ## Indicadores
 
