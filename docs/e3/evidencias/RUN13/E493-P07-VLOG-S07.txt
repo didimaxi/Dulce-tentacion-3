@@ -1,0 +1,4 @@
+# rid 9f572e36fb79 en backend/logs/20261209-013319/ (consultado 2026-12-09T01:33:39-03:00)
+auth.log: 2026-12-09T01:33:35.370-03:00 auth rid=9f572e36fb79 POST /introspect 200 0ms
+auth.log: 2026-12-09T01:33:35.378-03:00 auth rid=9f572e36fb79 POST /logout 200 5ms
+gateway.log: 2026-12-09T01:33:35.380-03:00 gateway rid=9f572e36fb79 S07 POST /api/v1/auth/logout -> gateway 204 12ms

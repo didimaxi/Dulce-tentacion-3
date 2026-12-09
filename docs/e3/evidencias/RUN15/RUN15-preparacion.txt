@@ -1,0 +1,5 @@
+# e3_verificar preparar-bloque 2026-12-09T01:34:13-03:00 base=http://localhost:8000
+# 2026-12-09T01:34:15-03:00 login admin@dulce.cl: 200 rid=d76d78bb1ae1
+# PUT S22 producto 9 stock=2 disponible=True -> 200 rid=ca21965736b3
+
+== Preparación del bloque C terminada 2026-12-09T01:34:15-03:00

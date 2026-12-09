@@ -1,0 +1,41 @@
+fecha_inicio: 2026-12-09T01:30:02-03:00
+sistema: Windows-11-10.0.26300-SP0
+python: 3.14.7 (C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\.venv\Scripts\python.exe)
+commit: 5f9005d02de73a9a99e67e14c536fb12fac99d33
+version: e3-ejecucion-2
+opciones: --reset --seed
+vault: no configurado: secretos desde .env
+
+paquetes:
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+click==8.5.1
+colorama==0.4.6
+cross-web==0.9.0
+fastapi==0.162.0
+graphql-core==3.3.2
+greenlet==3.5.6
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.21
+iniconfig==2.3.1
+opentelemetry-api==1.46.1
+packaging==26.4
+pip==26.2.1
+playwright==1.65.3
+pluggy==1.7.0
+pydantic==2.14.2
+pydantic_core==2.50.2
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+python-multipart==0.0.34
+starlette==1.10.0
+strawberry-graphql==0.339.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+uvicorn==0.54.0

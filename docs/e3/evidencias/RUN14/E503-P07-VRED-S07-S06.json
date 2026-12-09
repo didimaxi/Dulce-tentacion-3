@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-09T01:33:59-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/logout",
+    "status": 204,
+    "x-request-id": "61b400bb24a3",
+    "content-type": "",
+    "solicitud": null,
+    "respuesta": ""
+  },
+  {
+    "momento": "2026-12-09T01:34:00-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "status": 401,
+    "x-request-id": "d3ef97fea7b5",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"NO_AUTENTICADO\",\"mensaje\":\"Se requiere una sesión válida\"}"
+  }
+]

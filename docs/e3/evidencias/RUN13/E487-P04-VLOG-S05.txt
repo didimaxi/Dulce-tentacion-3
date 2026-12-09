@@ -1,0 +1,3 @@
+# rid 45fc4dc45322 en backend/logs/20261209-013319/ (consultado 2026-12-09T01:33:30-03:00)
+auth.log: 2026-12-09T01:33:26.802-03:00 auth rid=45fc4dc45322 POST /login 200 63ms
+gateway.log: 2026-12-09T01:33:26.803-03:00 gateway rid=45fc4dc45322 S05 POST /api/v1/auth/login -> auth 200 68ms

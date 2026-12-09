@@ -1,0 +1,32 @@
+
+# 2026-12-09T01:31:37-03:00 suite: run_all.py --reset --seed 
+[run_all 01:31:40] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 01:31:43] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261209-013140
+[run_all 01:31:43] servicios activos. Abre http://localhost:8000
+[run_all 01:31:44] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-09T01:31:59-03:00 suite escribe en la consola: detener inventory
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 01:31:59] inventory detenido a propósito (2026-12-09T01:31:59-03:00)
+# 2026-12-09T01:32:05-03:00 suite escribe en la consola: iniciar inventory
+[run_all 01:32:07] inventory iniciado (2026-12-09T01:32:07-03:00)
+# 2026-12-09T01:32:09-03:00 suite escribe en la consola: salir
+[run_all 01:32:10] todos los servicios detenidos
+
+# 2026-12-09T01:32:10-03:00 suite: run_all.py --reset --seed --demorar inventory=6000
+[run_all 01:32:12] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 01:32:15] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261209-013212
+[run_all 01:32:15] FALLA CONTROLADA: inventory responde con 6000 ms de demora
+[run_all 01:32:15] servicios activos. Abre http://localhost:8000
+[run_all 01:32:16] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-09T01:33:07-03:00 suite escribe en la consola: salir
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 01:33:07] todos los servicios detenidos
+
+# 2026-12-09T01:33:07-03:00 suite: run_all.py --reset --seed 
+[run_all 01:33:09] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 01:33:12] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261209-013309
+[run_all 01:33:12] servicios activos. Abre http://localhost:8000
+[run_all 01:33:13] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-09T01:33:16-03:00 suite escribe en la consola: salir
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 01:33:16] todos los servicios detenidos

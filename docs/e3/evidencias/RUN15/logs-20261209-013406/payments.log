@@ -1,0 +1,44 @@
+# 2026-12-09T01:34:06-03:00 inicio de payments
+2026-12-09T01:34:43.320-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T01:34:43.320-03:00 payments rid=f519aa1557cc GET /orders/DT-1251E7EE/payments 404 2ms
+2026-12-09T01:34:52.809-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T01:34:52.888-03:00 payments rid=94ea9b8f1946 POST /orders/DT-1251E7EE/payments 201 79ms
+2026-12-09T01:34:52.973-03:00 payments rid=758269eae231 GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:34:53.189-03:00 payments rid=b2852c2dc124 POST /sandbox/PAG-AD76C27E/aprobar 200 83ms
+2026-12-09T01:34:53.206-03:00 payments rid=db5f20416bd6 GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:34:54.413-03:00 payments rid=a50fb20f9fe0 GET /orders/DT-1251E7EE/payments 200 1ms
+2026-12-09T01:34:58.936-03:00 payments rid=c02f47356ddd GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:34:59.784-03:00 payments rid=30f4b2a68b1d GET /orders/DT-96A97989/payments 404 0ms
+2026-12-09T01:34:59.803-03:00 payments rid=30f4b2a68b1d GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:35:03.311-03:00 payments rid=211c6fb6a655 GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:35:04.059-03:00 payments rid=9c5f5b56742f POST /orders/DT-96A97989/payments 201 17ms
+2026-12-09T01:35:05.114-03:00 payments rid=8957e22611ff GET /orders/DT-96A97989/payments 200 0ms
+2026-12-09T01:35:05.256-03:00 payments rid=44cdcce5c158 POST /orders/DT-96A97989/payments 201 10ms
+2026-12-09T01:35:05.331-03:00 payments rid=8df5168d6f57 GET /orders/DT-96A97989/payments 200 0ms
+2026-12-09T01:35:05.450-03:00 payments rid=a446269e2a0e POST /sandbox/PAG-99624746/aprobar 200 59ms
+2026-12-09T01:35:05.466-03:00 payments rid=665877681adc GET /orders/DT-96A97989/payments 200 0ms
+2026-12-09T01:35:05.660-03:00 payments rid=78be9066d405 POST /sandbox/PAG-AD76C27E/aprobar 200 0ms
+2026-12-09T01:35:08.595-03:00 payments rid=5caa167841c2 GET /orders/DT-96A97989/payments 200 0ms
+2026-12-09T01:35:11.422-03:00 payments rid=17483ed84242 GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:35:15.455-03:00 payments rid=855d7e96f7af POST /orders/DT-98D27B6D/payments 201 16ms
+2026-12-09T01:35:15.529-03:00 payments rid=30a25f946bbe GET /orders/DT-98D27B6D/payments 200 1ms
+2026-12-09T01:35:15.601-03:00 payments rid=98c4046f6090 POST /sandbox/PAG-1135B7A1/rechazar 200 11ms
+2026-12-09T01:35:15.618-03:00 payments rid=63dc62e1fcba GET /orders/DT-98D27B6D/payments 200 1ms
+2026-12-09T01:35:15.657-03:00 payments rid=30bf1bfc7a52 GET /orders/DT-98D27B6D/payments 200 0ms
+2026-12-09T01:35:18.664-03:00 payments rid=88758672cc47 GET /orders/DT-98D27B6D/payments 200 0ms
+# 2026-12-09T01:35:28-03:00 inicio de payments
+2026-12-09T01:35:35.049-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T01:35:35.050-03:00 payments rid=ca0fc58e89e0 GET /orders/DT-D5E0A9D1/payments 404 2ms
+2026-12-09T01:35:35.088-03:00 payments rid=ca0fc58e89e0 GET /orders/DT-98D27B6D/payments 200 0ms
+2026-12-09T01:35:35.107-03:00 payments rid=ca0fc58e89e0 GET /orders/DT-96A97989/payments 200 0ms
+2026-12-09T01:35:35.126-03:00 payments rid=ca0fc58e89e0 GET /orders/DT-1251E7EE/payments 200 0ms
+2026-12-09T01:35:35.792-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T01:35:35.865-03:00 payments rid=bbfed0942233 POST /orders/DT-D5E0A9D1/payments 201 74ms
+2026-12-09T01:35:35.927-03:00 payments rid=08c2cf00685c GET /orders/DT-D5E0A9D1/payments 200 0ms
+2026-12-09T01:35:36.045-03:00 payments rid=e3ad0dea3e00 POST /sandbox/PAG-6C771693/aprobar 200 56ms
+2026-12-09T01:35:36.059-03:00 payments rid=af9e519f21b8 GET /orders/DT-D5E0A9D1/payments 200 0ms
+2026-12-09T01:35:39.007-03:00 payments rid=0d6e34dd4e6b GET /orders/DT-D5E0A9D1/payments 200 0ms
+2026-12-09T01:35:40.135-03:00 payments rid=10051b0e0f87 POST /orders/DT-59BDD00F/payments 201 35ms
+2026-12-09T01:35:40.161-03:00 payments secreto ref=webhook_hmac origen=env
+2026-12-09T01:35:40.161-03:00 payments rid=6eaf22f336b6 POST /webhook 401 1ms
+2026-12-09T01:35:40.193-03:00 payments rid=f06c18f6fe22 POST /webhook 422 1ms

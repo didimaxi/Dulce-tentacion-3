@@ -1,0 +1,14 @@
+# e3_verificar pedido 2026-12-09T01:39:42-03:00 base=http://localhost:8000
+# 2026-12-09T01:39:45-03:00 login admin@dulce.cl: 200 rid=f6bdaaa6f28c
+# GET /api/v1/orders/DT-591C1E7B -> 200 rid=3e8ad97eafd7
+pedido DT-591C1E7B | estado EN_PREPARACION | total 18900 | creado 2026-12-09T01:39:28-03:00 | pagadoEn 2026-12-09T01:39:28-03:00
+entrega despacho | comuna Providencia | anulacion None
+  item productoId=1 Torta tres leches x1 a 18900
+# GET /api/v1/orders/DT-591C1E7B/payments -> 200 rid=31716b47ff76
+ultimo pago (S15): {'pagoId': 'PAG-E7B33B46', 'estado': 'APROBADO'}
+persistencia (lectura directa, solo lectura):
+  orders.ventas   = [{'n': 1, 'total': 18900, 'caja': 'CAJA-VIRTUAL-01'}]
+  orders.boletas  = [{'folio': 1, 'enviada': 1}]
+  payments.pagos  = [{'id': 'PAG-E7B33B46', 'estado': 'APROBADO', 'monto': 18900, 'con_clave': 1}]
+  payments.eventos= [{'evento_id': 'evt-PAG-E7B33B46-aprobar'}]
+  correos del pedido en data/outbox (doble de prueba): ['1796791168900046500-cliente1@ejemplo.cl.txt']

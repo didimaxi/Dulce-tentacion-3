@@ -1,0 +1,3 @@
+# rid 97db0ea291a9 en backend/logs/20261209-013140/ (consultado 2026-12-09T01:31:49-03:00)
+gateway.log: 2026-12-09T01:31:47.041-03:00 gateway rid=97db0ea291a9 S01 GET /api/v1/products -> inventory 200 6ms
+inventory.log: 2026-12-09T01:31:47.039-03:00 inventory rid=97db0ea291a9 GET /products 200 1ms

@@ -1,0 +1,41 @@
+# 2026-12-09T01:38:03-03:00 inicio de gateway
+2026-12-09T01:38:04.214-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-09T01:38:08.922-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-09T01:38:08.931-03:00 gateway rid=615388399b14 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-09T01:38:11.819-03:00 gateway secreto ref=auth_in origen=env
+2026-12-09T01:38:11.888-03:00 gateway rid=1745876b8dc8 S05 POST /api/v1/auth/login -> auth 200 68ms
+2026-12-09T01:38:11.894-03:00 gateway secreto ref=orders_in origen=env
+2026-12-09T01:38:11.960-03:00 gateway rid=03d94b765a84 S10 POST /api/v1/orders -> orders 201 70ms
+2026-12-09T01:38:11.966-03:00 gateway secreto ref=payments_in origen=env
+2026-12-09T01:38:12.061-03:00 gateway rid=989fa7c656ec S14 POST /api/v1/orders/DT-4075FD11/payments -> payments 201 99ms
+2026-12-09T01:38:12.182-03:00 gateway rid=06dc7f6eab06 S16b POST /api/v1/payments/sandbox/PAG-70F8D94F/aprobar -> payments 200 119ms
+2026-12-09T01:38:14.300-03:00 gateway rid=31994a7d1432 S05 POST /api/v1/auth/login -> auth 200 68ms
+2026-12-09T01:38:14.329-03:00 gateway rid=9ef6db14b23a S10 POST /api/v1/orders -> orders 201 27ms
+2026-12-09T01:38:14.619-03:00 gateway rid=14294e96230f S05 POST /api/v1/auth/login -> auth 200 77ms
+2026-12-09T01:38:14.858-03:00 gateway rid=42a5bb419cc3 S06 GET /api/v1/auth/me -> gateway 200 4ms
+2026-12-09T01:38:14.866-03:00 gateway secreto ref=graphql_in origen=env
+2026-12-09T01:38:15.035-03:00 gateway rid=5822ac36f129 G01 POST /api/v1/graphql -> graphql 200 173ms
+2026-12-09T01:38:15.716-03:00 gateway rid=1093efa3dce5 S05 POST /api/v1/auth/login -> auth 200 66ms
+2026-12-09T01:38:15.727-03:00 gateway rid=2cde78599331 S12 GET /api/v1/orders/DT-4075FD11 -> orders 200 7ms
+2026-12-09T01:38:15.736-03:00 gateway rid=9ee96be5c983 S12 GET /api/v1/orders/DT-7C3C423E -> orders 200 7ms
+2026-12-09T01:38:18.737-03:00 gateway rid=a8836dd0d3dd S05 POST /api/v1/auth/login -> auth 200 66ms
+2026-12-09T01:38:18.746-03:00 gateway rid=9387f60368e8 S12 GET /api/v1/orders/DT-4075FD11 -> orders 200 7ms
+2026-12-09T01:38:18.755-03:00 gateway rid=7cb1b6314120 S15 GET /api/v1/orders/DT-4075FD11/payments -> payments 200 8ms
+2026-12-09T01:38:21.516-03:00 gateway rid=c575d3f16eed S05 POST /api/v1/auth/login -> auth 200 66ms
+2026-12-09T01:38:21.526-03:00 gateway rid=8a532f6598d7 S12 GET /api/v1/orders/DT-7C3C423E -> orders 200 7ms
+2026-12-09T01:38:21.534-03:00 gateway rid=ae1be7fad39a S15 GET /api/v1/orders/DT-7C3C423E/payments -> payments 404 7ms
+2026-12-09T01:38:21.685-03:00 gateway rid=e363de71eb56 S05 POST /api/v1/auth/login -> auth 200 76ms
+2026-12-09T01:38:21.923-03:00 gateway rid=4a64886af7be S06 GET /api/v1/auth/me -> gateway 200 5ms
+2026-12-09T01:38:21.964-03:00 gateway rid=c3c9a5d7556a G01 POST /api/v1/graphql -> graphql 200 34ms
+2026-12-09T01:38:22.510-03:00 gateway rid=a59f70b93af4 S12 GET /api/v1/orders/DT-4075FD11 -> orders 404 8ms
+2026-12-09T01:38:22.521-03:00 gateway rid=018addc441ec S12 GET /api/v1/orders/DT-4075FD11 -> orders 200 7ms
+2026-12-09T01:38:25.515-03:00 gateway rid=51ac537043fa S05 POST /api/v1/auth/login -> auth 200 67ms
+2026-12-09T01:38:25.524-03:00 gateway rid=98cab1aa20e1 S12 GET /api/v1/orders/DT-4075FD11 -> orders 200 7ms
+2026-12-09T01:38:25.532-03:00 gateway rid=6fb2e1e50579 S15 GET /api/v1/orders/DT-4075FD11/payments -> payments 200 6ms
+2026-12-09T01:38:28.684-03:00 gateway rid=093648b74de6 S06 GET /api/v1/auth/me -> gateway 200 4ms
+2026-12-09T01:38:32.803-03:00 gateway rid=a513105212ef G01 POST /api/v1/graphql -> graphql 200 4114ms
+2026-12-09T01:38:37.720-03:00 gateway rid=7bc502f9a944 S01 GET /api/v1/products -> inventory 200 5ms
+2026-12-09T01:38:39.777-03:00 gateway rid=9d7bb416d0bc S06 GET /api/v1/auth/me -> gateway 200 8ms
+2026-12-09T01:38:39.859-03:00 gateway rid=cbfdbcd52296 G01 POST /api/v1/graphql -> graphql 200 75ms
+2026-12-09T01:38:40.351-03:00 gateway rid=329ea67db762 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-09T01:38:40.931-03:00 gateway rid=c94221ccc1b9 G01 POST /api/v1/graphql -> graphql 401 0ms

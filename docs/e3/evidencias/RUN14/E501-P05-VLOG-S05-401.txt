@@ -1,0 +1,3 @@
+# rid b681c5b09c80 en backend/logs/20261209-013342/ (consultado 2026-12-09T01:33:57-03:00)
+auth.log: 2026-12-09T01:33:56.183-03:00 auth rid=b681c5b09c80 POST /login 401 63ms
+gateway.log: 2026-12-09T01:33:56.185-03:00 gateway rid=b681c5b09c80 S05 POST /api/v1/auth/login -> auth 401 66ms

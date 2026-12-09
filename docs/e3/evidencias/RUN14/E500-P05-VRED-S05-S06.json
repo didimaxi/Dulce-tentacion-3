@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-09T01:33:56-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 401,
+    "x-request-id": "b681c5b09c80",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"error\":\"CREDENCIALES\",\"mensaje\":\"Correo o contraseña incorrectos\"}"
+  },
+  {
+    "momento": "2026-12-09T01:33:54-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "status": 401,
+    "x-request-id": "61d62b75c9b4",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"NO_AUTENTICADO\",\"mensaje\":\"Se requiere una sesión válida\"}"
+  }
+]

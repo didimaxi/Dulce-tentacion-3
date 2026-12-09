@@ -1,0 +1,7 @@
+# rid b41feb138449 en backend/logs/20261209-013543/ (consultado 2026-12-09T01:36:38-03:00)
+auth.log: 2026-12-09T01:36:30.837-03:00 auth rid=b41feb138449 POST /introspect 200 1ms
+clients.log: 2026-12-09T01:36:30.885-03:00 clients rid=b41feb138449 GET /internal/clients/USR-8D64D257 200 1ms
+gateway.log: 2026-12-09T01:36:30.905-03:00 gateway rid=b41feb138449 S16b POST /api/v1/payments/sandbox/PAG-5829AA8F/aprobar -> payments 200 72ms
+inventory.log: 2026-12-09T01:36:30.870-03:00 inventory rid=b41feb138449 POST /reservations/DT-0C675AE2/commit 200 6ms
+orders.log: 2026-12-09T01:36:30.892-03:00 orders rid=b41feb138449 POST /internal/orders/DT-0C675AE2/payment-approved 200 39ms
+payments.log: 2026-12-09T01:36:30.904-03:00 payments rid=b41feb138449 POST /sandbox/PAG-5829AA8F/aprobar 200 63ms

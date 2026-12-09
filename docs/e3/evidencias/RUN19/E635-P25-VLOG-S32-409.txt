@@ -1,0 +1,4 @@
+# rid fe3d35325eff en backend/logs/20261209-013844/ (consultado 2026-12-09T01:39:14-03:00)
+auth.log: 2026-12-09T01:39:13.966-03:00 auth rid=fe3d35325eff POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:39:13.977-03:00 gateway rid=fe3d35325eff S32 PUT /api/v1/admin/orders/DT-1FBC82FB/status -> orders 409 13ms
+orders.log: 2026-12-09T01:39:13.976-03:00 orders rid=fe3d35325eff PUT /admin/orders/DT-1FBC82FB/status 409 6ms

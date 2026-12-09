@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T01:36:16-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 201,
+    "x-request-id": "dd7fe766035c",
+    "content-type": "application/json",
+    "solicitud": "{\"tipoEntrega\":\"despacho\",\"items\":[{\"productoId\":1,\"cantidad\":2}],\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\"}",
+    "respuesta": "{\"id\":\"DT-0C675AE2\",\"clienteId\":\"USR-8D64D257\",\"estado\":\"PENDIENTE_PAGO\",\"tipoEntrega\":\"despacho\",\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\",\"total\":37800,\"creado\":\"2026-12-09T01:36:16-03:00\",\"pagadoEn\":null,\"items\":[{\"productoId\":1,\"nombre\":\"Torta tres leches\",\"cantidad\":2,\"precioUnitario\":18900}],\"anulacion\":null}"
+  }
+]

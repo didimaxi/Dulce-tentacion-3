@@ -1,0 +1,4 @@
+# rid 2e4a37592bc0 en backend/logs/20261209-013844/ (consultado 2026-12-09T01:39:14-03:00)
+auth.log: 2026-12-09T01:39:13.984-03:00 auth rid=2e4a37592bc0 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:39:13.989-03:00 gateway rid=2e4a37592bc0 S33 GET /api/v1/admin/orders/DT-BE5E9E23/dispatch-order -> orders 409 7ms
+orders.log: 2026-12-09T01:39:13.987-03:00 orders rid=2e4a37592bc0 GET /admin/orders/DT-BE5E9E23/dispatch-order 409 0ms

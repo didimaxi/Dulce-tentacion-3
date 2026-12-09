@@ -1,0 +1,5 @@
+# rid c3c9a5d7556a en backend/logs/20261209-013803/ (consultado 2026-12-09T01:38:22-03:00)
+auth.log: 2026-12-09T01:38:21.933-03:00 auth rid=c3c9a5d7556a POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:38:21.964-03:00 gateway rid=c3c9a5d7556a G01 POST /api/v1/graphql -> graphql 200 34ms
+graphql.log: 2026-12-09T01:38:21.961-03:00 graphql rid=c3c9a5d7556a POST /graphql 200 22ms
+orders.log: 2026-12-09T01:38:21.960-03:00 orders rid=c3c9a5d7556a GET /orders/DT-4075FD11 404 1ms

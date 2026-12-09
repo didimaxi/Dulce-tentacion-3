@@ -1,0 +1,8 @@
+# 2026-12-09T01:33:42-03:00 inicio de inventory
+2026-12-09T01:33:47.840-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-09T01:33:47.841-03:00 inventory rid=b5652cfd63e3 GET /products 200 2ms
+2026-12-09T01:33:48.523-03:00 inventory rid=a99dc76d82d8 GET /products 200 1ms
+2026-12-09T01:33:52.199-03:00 inventory rid=35af7ac768be GET /products 200 1ms
+2026-12-09T01:33:54.817-03:00 inventory rid=ebc4d1361809 GET /products 200 1ms
+2026-12-09T01:33:58.033-03:00 inventory rid=72e8c3b7b741 GET /products 200 1ms
+2026-12-09T01:34:00.951-03:00 inventory rid=5db3dba45f18 GET /products 200 1ms

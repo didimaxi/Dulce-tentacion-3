@@ -1,0 +1,4 @@
+# rid 1ef6d373e1c5 en backend/logs/20261209-013543/ (consultado 2026-12-09T01:36:00-03:00)
+auth.log: 2026-12-09T01:35:58.653-03:00 auth rid=1ef6d373e1c5 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:35:58.660-03:00 gateway rid=1ef6d373e1c5 S10 POST /api/v1/orders -> orders 422 10ms
+orders.log: 2026-12-09T01:35:58.658-03:00 orders rid=1ef6d373e1c5 POST /orders 422 2ms

@@ -1,0 +1,4 @@
+# rid 683b7c7d6f1c en backend/logs/20261209-013720/ (consultado 2026-12-09T01:37:58-03:00)
+auth.log: 2026-12-09T01:37:58.329-03:00 auth rid=683b7c7d6f1c POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:37:58.335-03:00 gateway rid=683b7c7d6f1c G01 POST /api/v1/graphql -> graphql 200 9ms
+graphql.log: 2026-12-09T01:37:58.334-03:00 graphql rid=683b7c7d6f1c POST /graphql 200 2ms

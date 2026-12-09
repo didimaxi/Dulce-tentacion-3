@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T01:36:53-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-8A9694FE/rechazar",
+    "status": 200,
+    "x-request-id": "e46788d06ae7",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true}"
+  }
+]

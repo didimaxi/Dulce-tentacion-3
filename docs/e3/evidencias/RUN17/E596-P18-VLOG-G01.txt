@@ -1,0 +1,5 @@
+# rid b4a5a3ccb749 en backend/logs/20261209-013720/ (consultado 2026-12-09T01:37:40-03:00)
+auth.log: 2026-12-09T01:37:39.643-03:00 auth rid=b4a5a3ccb749 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:37:39.671-03:00 gateway rid=b4a5a3ccb749 G01 POST /api/v1/graphql -> graphql 200 31ms
+graphql.log: 2026-12-09T01:37:39.668-03:00 graphql rid=b4a5a3ccb749 POST /graphql 200 20ms
+orders.log: 2026-12-09T01:37:39.667-03:00 orders rid=b4a5a3ccb749 GET /orders/DT-BDB16097 404 1ms

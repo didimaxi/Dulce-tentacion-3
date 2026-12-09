@@ -1,0 +1,4 @@
+# rid 8662dca58007 en backend/logs/20261209-013140/ (consultado 2026-12-09T01:31:56-03:00)
+auth.log: 2026-12-09T01:31:54.879-03:00 auth rid=8662dca58007 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:31:54.891-03:00 gateway rid=8662dca58007 S22 PUT /api/v1/admin/products/17/availability -> inventory 200 13ms
+inventory.log: 2026-12-09T01:31:54.889-03:00 inventory rid=8662dca58007 PUT /admin/products/17/availability 200 7ms

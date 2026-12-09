@@ -1,0 +1,4 @@
+# rid 3ab6ba714f43 en backend/logs/20261209-013543/ (consultado 2026-12-09T01:36:43-03:00)
+auth.log: 2026-12-09T01:36:43.406-03:00 auth rid=3ab6ba714f43 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:36:43.411-03:00 gateway rid=3ab6ba714f43 S16b POST /api/v1/payments/sandbox/PAG-5829AA8F/aprobar -> payments 200 8ms
+payments.log: 2026-12-09T01:36:43.410-03:00 payments rid=3ab6ba714f43 POST /sandbox/PAG-5829AA8F/aprobar 200 0ms

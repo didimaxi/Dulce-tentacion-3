@@ -1,0 +1,3 @@
+document.cookie → ''
+Object.keys(localStorage) → []
+(evaluado 2026-12-09T01:33:27-03:00)

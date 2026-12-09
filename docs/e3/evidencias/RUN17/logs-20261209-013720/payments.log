@@ -1,0 +1,24 @@
+# 2026-12-09T01:37:21-03:00 inicio de payments
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 166, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto
+2026-12-09T01:37:29.840-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T01:37:29.841-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T01:37:29.917-03:00 payments rid=52950b5399fa POST /orders/DT-BDB16097/payments 201 78ms
+2026-12-09T01:37:30.021-03:00 payments rid=8d6c9e7965d0 POST /sandbox/PAG-49CB3049/aprobar 200 95ms
+2026-12-09T01:37:32.822-03:00 payments rid=a6a98c52914c GET /orders/DT-E3155556/payments 404 1ms
+2026-12-09T01:37:32.842-03:00 payments rid=a6a98c52914c GET /orders/DT-BDB16097/payments 200 0ms
+2026-12-09T01:37:36.468-03:00 payments rid=05154facd16b GET /orders/DT-BDB16097/payments 200 0ms
+2026-12-09T01:37:39.266-03:00 payments rid=348655989af5 GET /orders/DT-E3155556/payments 404 0ms
+2026-12-09T01:37:43.194-03:00 payments rid=c8e5f41bb534 GET /orders/DT-BDB16097/payments 200 0ms
+# 2026-12-09T01:37:51-03:00 inicio de payments
+2026-12-09T01:37:57.440-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T01:37:57.441-03:00 payments rid=3d886e2f1fa0 GET /orders/DT-E3155556/payments 404 2ms
+2026-12-09T01:37:57.476-03:00 payments rid=3d886e2f1fa0 GET /orders/DT-BDB16097/payments 200 1ms

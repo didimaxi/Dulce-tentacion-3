@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T01:33:06-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/products?page=1&limit=50",
+    "status": 504,
+    "x-request-id": "d64692f764d7",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"TIEMPO_AGOTADO\",\"mensaje\":\"El servicio tardó demasiado en responder\"}"
+  }
+]

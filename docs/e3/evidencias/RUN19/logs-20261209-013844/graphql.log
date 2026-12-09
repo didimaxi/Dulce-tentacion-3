@@ -1,0 +1,10 @@
+# 2026-12-09T01:38:44-03:00 inicio de graphql
+2026-12-09T01:39:01.968-03:00 graphql secreto ref=graphql_in origen=env
+2026-12-09T01:39:01.973-03:00 graphql secreto ref=orders_in origen=env
+2026-12-09T01:39:02.042-03:00 graphql secreto ref=inventory_in origen=env
+2026-12-09T01:39:02.055-03:00 graphql secreto ref=payments_in origen=env
+2026-12-09T01:39:02.069-03:00 graphql secreto ref=clients_in origen=env
+2026-12-09T01:39:02.150-03:00 graphql rid=0d70ccdf128a POST /graphql 200 185ms
+2026-12-09T01:39:02.841-03:00 graphql rid=e71c2f7b5dff POST /graphql 200 44ms
+2026-12-09T01:39:04.523-03:00 graphql rid=b08de78ef235 POST /graphql 200 56ms
+2026-12-09T01:39:06.004-03:00 graphql rid=e36f4f33667d POST /graphql 200 60ms

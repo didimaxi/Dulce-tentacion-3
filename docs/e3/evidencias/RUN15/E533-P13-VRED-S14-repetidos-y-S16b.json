@@ -1,0 +1,32 @@
+[
+  {
+    "momento": "2026-12-09T01:35:04-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-96A97989/payments",
+    "status": 201,
+    "x-request-id": "9c5f5b56742f",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-99624746\",\"urlPago\":\"/pago.html?pagoId=PAG-99624746&pedido=DT-96A97989\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T01:35:05-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-96A97989/payments",
+    "status": 201,
+    "x-request-id": "44cdcce5c158",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-99624746\",\"urlPago\":\"/pago.html?pagoId=PAG-99624746&pedido=DT-96A97989\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T01:35:05-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-AD76C27E/aprobar",
+    "status": 200,
+    "x-request-id": "78be9066d405",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true,\"duplicado\":true}"
+  }
+]

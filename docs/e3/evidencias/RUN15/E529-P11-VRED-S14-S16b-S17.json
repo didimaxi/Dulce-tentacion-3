@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-09T01:34:52-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-1251E7EE/payments",
+    "status": 201,
+    "x-request-id": "94ea9b8f1946",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-AD76C27E\",\"urlPago\":\"/pago.html?pagoId=PAG-AD76C27E&pedido=DT-1251E7EE\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T01:34:53-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-AD76C27E/aprobar",
+    "status": 200,
+    "x-request-id": "b2852c2dc124",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true}"
+  }
+]

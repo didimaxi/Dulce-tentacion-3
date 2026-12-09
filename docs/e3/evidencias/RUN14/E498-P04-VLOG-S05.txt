@@ -1,0 +1,3 @@
+# rid e2e9d0007e4a en backend/logs/20261209-013342/ (consultado 2026-12-09T01:33:54-03:00)
+auth.log: 2026-12-09T01:33:50.153-03:00 auth rid=e2e9d0007e4a POST /login 200 65ms
+gateway.log: 2026-12-09T01:33:50.155-03:00 gateway rid=e2e9d0007e4a S05 POST /api/v1/auth/login -> auth 200 70ms

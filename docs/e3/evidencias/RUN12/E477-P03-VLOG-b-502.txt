@@ -1,0 +1,2 @@
+# rid 2e55ab580a5a en backend/logs/20261209-013140/ (consultado 2026-12-09T01:32:05-03:00)
+gateway.log: 2026-12-09T01:32:04.664-03:00 gateway rid=2e55ab580a5a S01 GET /api/v1/products -> inventory 502 2025ms

@@ -1,0 +1,7 @@
+# e3_verificar producto 2026-12-09T01:31:49-03:00 base=http://localhost:8000
+# 2026-12-09T01:31:52-03:00 login admin@dulce.cl: 200 rid=ccff65f02501
+# GET /api/v1/admin/products -> 200 rid=c023d654245b
+id | nombre | precio | stock | reservado | libre | disponible_publico | activo
+1 | Torta tres leches | 18900 | 20 | 0 | 20 | True | True
+9 | Brownie con nueces | 2500 | 20 | 0 | 20 | True | True
+11 | Café latte | 2800 | 20 | 0 | 20 | True | True

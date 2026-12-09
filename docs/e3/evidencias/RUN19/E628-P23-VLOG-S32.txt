@@ -1,0 +1,4 @@
+# rid ef64e41e5525 en backend/logs/20261209-013844/ (consultado 2026-12-09T01:39:06-03:00)
+auth.log: 2026-12-09T01:39:02.765-03:00 auth rid=ef64e41e5525 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:39:02.776-03:00 gateway rid=ef64e41e5525 S32 PUT /api/v1/admin/orders/DT-1001300D/status -> orders 200 13ms
+orders.log: 2026-12-09T01:39:02.774-03:00 orders rid=ef64e41e5525 PUT /admin/orders/DT-1001300D/status 200 6ms

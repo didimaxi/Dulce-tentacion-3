@@ -1,0 +1,15 @@
+# e3_verificar preparar-bloque 2026-12-09T01:38:09-03:00 base=http://localhost:8000
+# 2026-12-09T01:38:11-03:00 login cliente1@ejemplo.cl: 200 rid=1745876b8dc8
+# POST S10 -> 201 rid=03d94b765a84
+pedido creado: DT-4075FD11 total 37800
+# POST S14 -> 201 rid=989fa7c656ec
+# POST S16b aprobar PAG-70F8D94F -> 200 rid=06dc7f6eab06
+listo: DT-4075FD11
+# 2026-12-09T01:38:14-03:00 login cliente1@ejemplo.cl: 200 rid=31994a7d1432
+# POST S10 -> 201 rid=9ef6db14b23a
+pedido creado: DT-7C3C423E total 18900
+listo: DT-7C3C423E
+
+== Preparación del bloque D terminada 2026-12-09T01:38:14-03:00
+   DT-1 (pagado, cliente1, PROD-A x2): DT-4075FD11
+   DT-2 (pendiente, cliente1, PROD-A x1): DT-7C3C423E

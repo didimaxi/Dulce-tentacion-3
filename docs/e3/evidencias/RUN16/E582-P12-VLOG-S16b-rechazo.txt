@@ -1,0 +1,4 @@
+# rid e46788d06ae7 en backend/logs/20261209-013543/ (consultado 2026-12-09T01:36:53-03:00)
+auth.log: 2026-12-09T01:36:53.335-03:00 auth rid=e46788d06ae7 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:36:53.352-03:00 gateway rid=e46788d06ae7 S16b POST /api/v1/payments/sandbox/PAG-8A9694FE/rechazar -> payments 200 20ms
+payments.log: 2026-12-09T01:36:53.350-03:00 payments rid=e46788d06ae7 POST /sandbox/PAG-8A9694FE/rechazar 200 11ms

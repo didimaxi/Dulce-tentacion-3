@@ -1,0 +1,3 @@
+# rid 899f103484a2 en backend/logs/20261209-013844/ (consultado 2026-12-09T01:39:10-03:00)
+auth.log: 2026-12-09T01:39:10.279-03:00 auth rid=899f103484a2 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:39:10.281-03:00 gateway rid=899f103484a2 S32 PUT /api/v1/admin/orders/DT-1FBC82FB/status -> orders 403 4ms

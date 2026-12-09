@@ -1,0 +1,4 @@
+# rid 78be9066d405 en backend/logs/20261209-013406/ (consultado 2026-12-09T01:35:05-03:00)
+auth.log: 2026-12-09T01:35:05.656-03:00 auth rid=78be9066d405 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:35:05.662-03:00 gateway rid=78be9066d405 S16b POST /api/v1/payments/sandbox/PAG-AD76C27E/aprobar -> payments 200 7ms
+payments.log: 2026-12-09T01:35:05.660-03:00 payments rid=78be9066d405 POST /sandbox/PAG-AD76C27E/aprobar 200 0ms

@@ -1,0 +1,4 @@
+# rid 98c4046f6090 en backend/logs/20261209-013406/ (consultado 2026-12-09T01:35:15-03:00)
+auth.log: 2026-12-09T01:35:15.586-03:00 auth rid=98c4046f6090 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:35:15.602-03:00 gateway rid=98c4046f6090 S16b POST /api/v1/payments/sandbox/PAG-1135B7A1/rechazar -> payments 200 19ms
+payments.log: 2026-12-09T01:35:15.601-03:00 payments rid=98c4046f6090 POST /sandbox/PAG-1135B7A1/rechazar 200 11ms

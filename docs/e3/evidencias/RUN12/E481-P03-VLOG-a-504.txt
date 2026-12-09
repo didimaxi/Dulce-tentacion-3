@@ -1,0 +1,2 @@
+# rid d64692f764d7 en backend/logs/20261209-013212/ (consultado 2026-12-09T01:33:07-03:00)
+gateway.log: 2026-12-09T01:33:06.277-03:00 gateway rid=d64692f764d7 S01 GET /api/v1/products -> inventory 504 5018ms

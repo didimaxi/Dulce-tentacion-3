@@ -1,0 +1,19 @@
+# 2026-12-09T01:38:03-03:00 inicio de orders
+2026-12-09T01:38:11.899-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T01:38:11.899-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T01:38:11.958-03:00 orders rid=03d94b765a84 POST /orders 201 61ms
+2026-12-09T01:38:12.053-03:00 orders rid=989fa7c656ec GET /internal/orders/DT-4075FD11 200 1ms
+2026-12-09T01:38:12.143-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T01:38:12.170-03:00 orders rid=06dc7f6eab06 POST /internal/orders/DT-4075FD11/payment-approved 200 70ms
+2026-12-09T01:38:14.327-03:00 orders rid=9ef6db14b23a POST /orders 201 20ms
+2026-12-09T01:38:14.937-03:00 orders rid=5822ac36f129 GET /orders 200 1ms
+2026-12-09T01:38:15.725-03:00 orders rid=2cde78599331 GET /orders/DT-4075FD11 200 1ms
+2026-12-09T01:38:15.734-03:00 orders rid=9ee96be5c983 GET /orders/DT-7C3C423E 200 0ms
+2026-12-09T01:38:18.744-03:00 orders rid=9387f60368e8 GET /orders/DT-4075FD11 200 0ms
+2026-12-09T01:38:21.524-03:00 orders rid=8a532f6598d7 GET /orders/DT-7C3C423E 200 0ms
+2026-12-09T01:38:21.960-03:00 orders rid=c3c9a5d7556a GET /orders/DT-4075FD11 404 1ms
+2026-12-09T01:38:22.509-03:00 orders rid=a59f70b93af4 GET /orders/DT-4075FD11 404 1ms
+2026-12-09T01:38:22.520-03:00 orders rid=018addc441ec GET /orders/DT-4075FD11 200 0ms
+2026-12-09T01:38:25.523-03:00 orders rid=98cab1aa20e1 GET /orders/DT-4075FD11 200 0ms
+2026-12-09T01:38:28.712-03:00 orders rid=a513105212ef GET /orders 200 1ms
+2026-12-09T01:38:39.809-03:00 orders rid=cbfdbcd52296 GET /orders 200 1ms

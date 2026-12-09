@@ -1,0 +1,4 @@
+# rid 583fca169a71 en backend/logs/20261209-013002/ (consultado 2026-12-09T01:30:18-03:00)
+auth.log: 2026-12-09T01:30:16.858-03:00 auth rid=583fca169a71 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:30:16.869-03:00 gateway rid=583fca169a71 S22 PUT /api/v1/admin/products/17/availability -> inventory 200 12ms
+inventory.log: 2026-12-09T01:30:16.867-03:00 inventory rid=583fca169a71 PUT /admin/products/17/availability 200 6ms

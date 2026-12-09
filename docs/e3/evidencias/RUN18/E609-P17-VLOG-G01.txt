@@ -1,0 +1,9 @@
+# rid 5822ac36f129 en backend/logs/20261209-013803/ (consultado 2026-12-09T01:38:15-03:00)
+auth.log: 2026-12-09T01:38:14.864-03:00 auth rid=5822ac36f129 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:38:15.035-03:00 gateway rid=5822ac36f129 G01 POST /api/v1/graphql -> graphql 200 173ms
+graphql.log: 2026-12-09T01:38:15.034-03:00 graphql rid=5822ac36f129 POST /graphql 200 164ms
+inventory.log: 2026-12-09T01:38:14.951-03:00 inventory rid=5822ac36f129 GET /products/batch 200 1ms
+inventory.log: 2026-12-09T01:38:15.001-03:00 inventory rid=5822ac36f129 GET /products/batch 200 1ms
+orders.log: 2026-12-09T01:38:14.937-03:00 orders rid=5822ac36f129 GET /orders 200 1ms
+payments.log: 2026-12-09T01:38:14.972-03:00 payments rid=5822ac36f129 GET /orders/DT-7C3C423E/payments 404 1ms
+payments.log: 2026-12-09T01:38:15.032-03:00 payments rid=5822ac36f129 GET /orders/DT-4075FD11/payments 200 0ms

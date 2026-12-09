@@ -1,0 +1,4 @@
+# rid d3e97a34ec6f en backend/logs/20261209-013406/ (consultado 2026-12-09T01:34:23-03:00)
+auth.log: 2026-12-09T01:34:21.338-03:00 auth rid=d3e97a34ec6f POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:34:21.346-03:00 gateway rid=d3e97a34ec6f S10 POST /api/v1/orders -> orders 422 10ms
+orders.log: 2026-12-09T01:34:21.344-03:00 orders rid=d3e97a34ec6f POST /orders 422 1ms

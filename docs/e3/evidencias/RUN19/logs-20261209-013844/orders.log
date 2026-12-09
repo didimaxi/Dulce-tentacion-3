@@ -1,0 +1,29 @@
+# 2026-12-09T01:38:44-03:00 inicio de orders
+2026-12-09T01:38:53.523-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T01:38:53.524-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T01:38:53.594-03:00 orders rid=08f04d71d30d POST /orders 201 72ms
+2026-12-09T01:38:53.677-03:00 orders rid=e498200c18ea GET /internal/orders/DT-1001300D 200 1ms
+2026-12-09T01:38:53.743-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T01:38:53.758-03:00 orders rid=1debeb942ef5 POST /internal/orders/DT-1001300D/payment-approved 200 37ms
+2026-12-09T01:38:57.140-03:00 orders rid=468596700efa POST /orders 201 42ms
+2026-12-09T01:38:57.158-03:00 orders rid=fc672f92deb4 GET /internal/orders/DT-1FBC82FB 200 0ms
+2026-12-09T01:38:57.212-03:00 orders rid=dabb92c32ee2 POST /internal/orders/DT-1FBC82FB/payment-approved 200 32ms
+2026-12-09T01:38:59.361-03:00 orders rid=5fe96cea7571 POST /orders 201 20ms
+2026-12-09T01:39:01.948-03:00 orders rid=36b7dfbeeb18 GET /admin/orders 200 2ms
+2026-12-09T01:39:02.040-03:00 orders rid=0d70ccdf128a GET /orders/DT-1001300D 200 1ms
+2026-12-09T01:39:02.089-03:00 orders rid=0d70ccdf128a GET /orders/DT-1FBC82FB 200 1ms
+2026-12-09T01:39:02.774-03:00 orders rid=ef64e41e5525 PUT /admin/orders/DT-1001300D/status 200 6ms
+2026-12-09T01:39:02.787-03:00 orders rid=9a511112c914 GET /admin/orders 200 1ms
+2026-12-09T01:39:02.814-03:00 orders rid=e71c2f7b5dff GET /orders/DT-1FBC82FB 200 0ms
+2026-12-09T01:39:04.369-03:00 orders rid=b2051f571e57 GET /orders/DT-1001300D 200 0ms
+2026-12-09T01:39:04.455-03:00 orders rid=42984b375001 GET /admin/orders 200 1ms
+2026-12-09T01:39:04.481-03:00 orders rid=b08de78ef235 GET /orders/DT-1001300D 200 1ms
+2026-12-09T01:39:04.812-03:00 orders rid=af3a97eee430 GET /admin/orders/DT-1001300D/dispatch-order 200 11ms
+2026-12-09T01:39:05.961-03:00 orders rid=e36f4f33667d GET /orders 200 1ms
+2026-12-09T01:39:09.527-03:00 orders rid=a31afe43ebef GET /orders/DT-1001300D 200 1ms
+2026-12-09T01:39:10.292-03:00 orders rid=7a1142fcc61c GET /orders/DT-1FBC82FB 200 0ms
+2026-12-09T01:39:13.267-03:00 orders rid=7a1ee86b0a3c GET /orders/DT-1FBC82FB 200 1ms
+2026-12-09T01:39:13.976-03:00 orders rid=fe3d35325eff PUT /admin/orders/DT-1FBC82FB/status 409 6ms
+2026-12-09T01:39:13.987-03:00 orders rid=2e4a37592bc0 GET /admin/orders/DT-BE5E9E23/dispatch-order 409 0ms
+2026-12-09T01:39:13.998-03:00 orders rid=5f6d0ca5e85f GET /orders/DT-1FBC82FB 200 0ms
+2026-12-09T01:39:16.987-03:00 orders rid=4c44e3c9e07e GET /orders/DT-1FBC82FB 200 0ms

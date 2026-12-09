@@ -1,0 +1,5 @@
+# rid 43b21fc2bfa7 en backend/logs/20261209-013406/ (consultado 2026-12-09T01:34:33-03:00)
+auth.log: 2026-12-09T01:34:31.555-03:00 auth rid=43b21fc2bfa7 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:34:31.622-03:00 gateway rid=43b21fc2bfa7 S10 POST /api/v1/orders -> orders 409 70ms
+inventory.log: 2026-12-09T01:34:31.620-03:00 inventory rid=43b21fc2bfa7 POST /reservations 409 1ms
+orders.log: 2026-12-09T01:34:31.621-03:00 orders rid=43b21fc2bfa7 POST /orders 409 62ms

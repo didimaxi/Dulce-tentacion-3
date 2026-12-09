@@ -1,0 +1,3 @@
+# rid fff125e6f323 en backend/logs/20261209-013406/ (consultado 2026-12-09T01:35:28-03:00)
+auth.log: 2026-12-09T01:35:25.624-03:00 auth rid=fff125e6f323 POST /introspect 200 1ms
+gateway.log: 2026-12-09T01:35:27.657-03:00 gateway rid=fff125e6f323 S14 POST /api/v1/orders/DT-D5E0A9D1/payments -> payments 502 2036ms

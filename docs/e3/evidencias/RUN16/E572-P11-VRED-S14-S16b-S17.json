@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-09T01:36:30-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-0C675AE2/payments",
+    "status": 201,
+    "x-request-id": "b8127339dfc3",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-5829AA8F\",\"urlPago\":\"/pago.html?pagoId=PAG-5829AA8F&pedido=DT-0C675AE2\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T01:36:30-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-5829AA8F/aprobar",
+    "status": 200,
+    "x-request-id": "b41feb138449",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true}"
+  }
+]

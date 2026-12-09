@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T01:35:58-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 422,
+    "x-request-id": "1ef6d373e1c5",
+    "content-type": "application/json",
+    "solicitud": "{\"tipoEntrega\":\"despacho\",\"items\":[{\"productoId\":1,\"cantidad\":2}],\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Puente Alto\"}",
+    "respuesta": "{\"error\":\"FUERA_COBERTURA\",\"mensaje\":\"Despachamos solo dentro de la zona de cobertura\"}"
+  }
+]

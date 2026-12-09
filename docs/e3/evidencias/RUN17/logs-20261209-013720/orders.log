@@ -1,0 +1,19 @@
+# 2026-12-09T01:37:21-03:00 inicio de orders
+2026-12-09T01:37:29.743-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T01:37:29.744-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T01:37:29.829-03:00 orders rid=29f5ae93cbd3 POST /orders 201 89ms
+2026-12-09T01:37:29.911-03:00 orders rid=52950b5399fa GET /internal/orders/DT-BDB16097 200 1ms
+2026-12-09T01:37:29.977-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T01:37:30.009-03:00 orders rid=8d6c9e7965d0 POST /internal/orders/DT-BDB16097/payment-approved 200 53ms
+2026-12-09T01:37:32.161-03:00 orders rid=d23c16cff6ee POST /orders 201 21ms
+2026-12-09T01:37:32.802-03:00 orders rid=a6a98c52914c GET /orders 200 1ms
+2026-12-09T01:37:33.467-03:00 orders rid=b5f7f321a46d GET /orders/DT-BDB16097 200 1ms
+2026-12-09T01:37:33.477-03:00 orders rid=f105495bdd60 GET /orders/DT-E3155556 200 0ms
+2026-12-09T01:37:36.459-03:00 orders rid=c5f1715a0c72 GET /orders/DT-BDB16097 200 0ms
+2026-12-09T01:37:39.258-03:00 orders rid=4c0eb5c372e5 GET /orders/DT-E3155556 200 0ms
+2026-12-09T01:37:39.667-03:00 orders rid=b4a5a3ccb749 GET /orders/DT-BDB16097 404 1ms
+2026-12-09T01:37:40.224-03:00 orders rid=eb00642ec525 GET /orders/DT-BDB16097 404 0ms
+2026-12-09T01:37:40.239-03:00 orders rid=463b64db1321 GET /orders/DT-BDB16097 200 1ms
+2026-12-09T01:37:43.186-03:00 orders rid=92c11e953ead GET /orders/DT-BDB16097 200 0ms
+2026-12-09T01:37:46.369-03:00 orders rid=120c8fcb3081 GET /orders 200 1ms
+2026-12-09T01:37:57.421-03:00 orders rid=3d886e2f1fa0 GET /orders 200 1ms

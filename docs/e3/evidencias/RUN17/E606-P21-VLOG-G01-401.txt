@@ -1,0 +1,2 @@
+# rid 9c7f2d46f463 en backend/logs/20261209-013720/ (consultado 2026-12-09T01:37:59-03:00)
+gateway.log: 2026-12-09T01:37:59.338-03:00 gateway rid=9c7f2d46f463 G01 POST /api/v1/graphql -> graphql 401 0ms

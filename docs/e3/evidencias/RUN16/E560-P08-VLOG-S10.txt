@@ -1,0 +1,5 @@
+# rid dd7fe766035c en backend/logs/20261209-013543/ (consultado 2026-12-09T01:36:18-03:00)
+auth.log: 2026-12-09T01:36:16.369-03:00 auth rid=dd7fe766035c POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:36:16.399-03:00 gateway rid=dd7fe766035c S10 POST /api/v1/orders -> orders 201 32ms
+inventory.log: 2026-12-09T01:36:16.390-03:00 inventory rid=dd7fe766035c POST /reservations 201 6ms
+orders.log: 2026-12-09T01:36:16.397-03:00 orders rid=dd7fe766035c POST /orders 201 23ms

@@ -1,0 +1,3 @@
+# rid 91944ddfe868 en backend/logs/20261209-013319/ (consultado 2026-12-09T01:33:33-03:00)
+auth.log: 2026-12-09T01:33:32.500-03:00 auth rid=91944ddfe868 POST /login 401 63ms
+gateway.log: 2026-12-09T01:33:32.502-03:00 gateway rid=91944ddfe868 S05 POST /api/v1/auth/login -> auth 401 67ms

@@ -1,0 +1,3 @@
+# rid 47756ecec230 en backend/logs/20261209-013919/ (consultado 2026-12-09T01:39:46-03:00)
+auth.log: 2026-12-09T01:39:45.786-03:00 auth rid=47756ecec230 POST /introspect 200 0ms
+gateway.log: 2026-12-09T01:39:45.787-03:00 gateway rid=47756ecec230 S32 PUT /api/v1/admin/orders/DT-B8928982/status -> orders 403 4ms

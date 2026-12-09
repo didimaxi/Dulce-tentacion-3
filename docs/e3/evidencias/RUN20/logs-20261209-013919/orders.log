@@ -1,0 +1,25 @@
+# 2026-12-09T01:39:20-03:00 inicio de orders
+2026-12-09T01:39:28.638-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T01:39:28.638-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T01:39:28.710-03:00 orders rid=f52311868dc7 POST /orders 201 74ms
+2026-12-09T01:39:28.792-03:00 orders rid=e0157bfd0cad GET /internal/orders/DT-591C1E7B 200 1ms
+2026-12-09T01:39:28.878-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T01:39:28.905-03:00 orders rid=f139a02c9dad POST /internal/orders/DT-591C1E7B/payment-approved 200 67ms
+2026-12-09T01:39:32.243-03:00 orders rid=b89ec8b1164b POST /orders 201 19ms
+2026-12-09T01:39:32.274-03:00 orders rid=fe857826db26 GET /internal/orders/DT-B8928982 200 1ms
+2026-12-09T01:39:32.343-03:00 orders rid=37a0aba545ff POST /internal/orders/DT-B8928982/payment-approved 200 48ms
+2026-12-09T01:39:34.514-03:00 orders rid=f53b02a84a76 POST /orders 201 33ms
+2026-12-09T01:39:37.181-03:00 orders rid=6ce4472e7cef GET /admin/orders 200 2ms
+2026-12-09T01:39:37.249-03:00 orders rid=5c24507fdf0f GET /orders/DT-591C1E7B 200 1ms
+2026-12-09T01:39:37.305-03:00 orders rid=5c24507fdf0f GET /orders/DT-B8928982 200 0ms
+2026-12-09T01:39:38.125-03:00 orders rid=93e97de77df1 PUT /admin/orders/DT-591C1E7B/status 200 6ms
+2026-12-09T01:39:38.138-03:00 orders rid=6c2ba4890c9a GET /admin/orders 200 1ms
+2026-12-09T01:39:38.166-03:00 orders rid=0691f34487e4 GET /orders/DT-B8928982 200 0ms
+2026-12-09T01:39:39.729-03:00 orders rid=a914e2b56fc7 GET /orders/DT-591C1E7B 200 0ms
+2026-12-09T01:39:39.857-03:00 orders rid=da668f4ac531 GET /admin/orders 200 1ms
+2026-12-09T01:39:39.893-03:00 orders rid=1b971eb251dd GET /orders/DT-591C1E7B 200 0ms
+2026-12-09T01:39:40.200-03:00 orders rid=4d8c2ca3eadd GET /admin/orders/DT-591C1E7B/dispatch-order 200 33ms
+2026-12-09T01:39:41.419-03:00 orders rid=5ed77f506198 GET /orders 200 1ms
+2026-12-09T01:39:45.075-03:00 orders rid=3e8ad97eafd7 GET /orders/DT-591C1E7B 200 0ms
+2026-12-09T01:39:45.797-03:00 orders rid=bfdbd7931ba8 GET /orders/DT-B8928982 200 0ms
+2026-12-09T01:39:48.808-03:00 orders rid=5606fcfd287a GET /orders/DT-B8928982 200 0ms
