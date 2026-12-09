@@ -1,6 +1,6 @@
 # Etapa 6 — Cálculo de indicadores (generado)
 
-> Archivo generado por `e3 indicadores` el 2026-12-09T02:58:52+00:00 sobre la versión `e3-ejecucion-1.1-1-gb82dc8f-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
+> Archivo generado por `e3 indicadores` el 2026-12-09T03:06:33+00:00 sobre la versión `e3-ejecucion-1.1-2-g044bafe-dirty`. **No editar a mano**: se sobrescribe. El análisis y las conclusiones van en `06-resultados.md`.
 
 ## Indicadores
 
@@ -13,7 +13,7 @@
 
 Los porcentajes describen esta validación, no la probabilidad de éxito en producción.
 
-**Criterio de consolidación.** Consolidación de repeticiones (por prueba distinta): **fallida** si al menos una ejecución falló; **aprobada** si al menos una aprobó y ninguna falló; **bloqueada** si ninguna aprobó ni falló y al menos una quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias. Una ejecución bloqueada por un error de la herramienta de prueba y repetida completa en otra RUN se marca "Reemplazada por RUNnn" en la planilla: queda a la vista, pero cuenta su repetición.
+**Criterio de consolidación.** Consolidación de repeticiones (por prueba distinta): **fallida** si al menos una ejecución falló; **aprobada** si al menos una aprobó y ninguna falló; **bloqueada** si ninguna aprobó ni falló y al menos una quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias. Una ejecución bloqueada por un error de la herramienta de prueba y repetida completa en otra RUN se marca "Reemplazada por RUNnn" en la planilla: queda a la vista, pero cuenta su repetición. Una ejecución **fallida** por un defecto del sistema que se corrigió en la Etapa 5 se marca "Corregida y revalidada en RUNnn": cuenta la revalidación sobre la versión corregida, y la falla original se informa aparte en "Antes de la corrección".
 
 **Criterio de logro.** Un requisito cuenta como **demostrado** solo si todas las pruebas de todos sus criterios están aprobadas y completas. Si hay alguna fallida es **no demostrado**; en cualquier otro caso (aprobadas incompletas, bloqueadas o sin ejecutar) es **parcial** y no suma al indicador, como exige la pauta.
 

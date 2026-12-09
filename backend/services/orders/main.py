@@ -1,4 +1,5 @@
 """Orders: pedidos, ciclo de vida, anulaciones, ventas en caja virtual, boletas, despacho y reportes."""
+from html import escape as _escape
 import os, uuid
 from datetime import date, datetime, timedelta
 from typing import Literal
@@ -137,11 +138,20 @@ def interno(oid: str):
     return {"id": oid, "cliente_id": p["cliente_id"], "estado": p["estado"], "total": p["total"]}
 
 
+def esc(v):
+    return _escape("" if v is None else str(v), quote=True)
+
+
+def clp(n):
+    return f"${n:,}".replace(",", ".")
+
+
 def boleta_html(p, folio):
-    filas = "".join(f"<tr><td>{i['nombre']}</td><td>{i['cantidad']}</td><td>${i['precioUnitario']:,}</td></tr>".replace(",", ".") for i in p["items"])
-    return (f"<h1>Dulce Tentación</h1><h2>Boleta N° {folio}</h2><p>Pedido {p['id']} · {ahora()}</p>"
+    # Los textos que vienen de datos (nombres de producto) se escapan: C12 / A27.
+    filas = "".join(f"<tr><td>{esc(i['nombre'])}</td><td>{int(i['cantidad'])}</td><td>{clp(i['precioUnitario'])}</td></tr>" for i in p["items"])
+    return (f"<h1>Dulce Tentación</h1><h2>Boleta N° {int(folio)}</h2><p>Pedido {esc(p['id'])} · {esc(ahora())}</p>"
             f"<table border='1' cellpadding='6'><tr><th>Producto</th><th>Cant.</th><th>Precio</th></tr>{filas}</table>"
-            f"<h3>Total: ${p['total']:,}</h3>".replace(",", "."))
+            f"<h3>Total: {clp(p['total'])}</h3>")
 
 
 @app.post("/internal/orders/{oid}/payment-approved")
@@ -227,9 +237,11 @@ def orden_despacho(oid: str, request: Request):
         c = call("clients", "GET", f"/internal/clients/{p['cliente_id']}").json()
     except HTTPException:
         c = {"nombreCompleto": "(no disponible)", "telefono": ""}
-    filas = "".join(f"<li>{i['cantidad']} × {i['nombre']}</li>" for i in p["items"])
-    return HTMLResponse(f"<h1>Orden de despacho {p['id']}</h1><p>Pagado: {p['pagado_en']}</p><p>Cliente: {c['nombreCompleto']} · {c['telefono']}</p>"
-                        f"<p>Entrega: {p['tipo_entrega']} {p['direccion'] or ''} {p['comuna'] or ''}</p><ul>{filas}</ul>")
+    # Nombre, teléfono, dirección y productos los escribe el cliente o el administrador: se escapan (C11 / A27).
+    filas = "".join(f"<li>{int(i['cantidad'])} × {esc(i['nombre'])}</li>" for i in p["items"])
+    return HTMLResponse(f"<h1>Orden de despacho {esc(p['id'])}</h1><p>Pagado: {esc(p['pagado_en'])}</p>"
+                        f"<p>Cliente: {esc(c.get('nombreCompleto'))} · {esc(c.get('telefono'))}</p>"
+                        f"<p>Entrega: {esc(p['tipo_entrega'])} {esc(p['direccion'] or '')} {esc(p['comuna'] or '')}</p><ul>{filas}</ul>")
 
 
 @app.get("/admin/reports/sales")

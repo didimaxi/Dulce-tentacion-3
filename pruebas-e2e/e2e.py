@@ -2,6 +2,7 @@
 
 Uso (desde la raíz del repositorio; en Windows, con ejecutar-suite-e2e.bat):
   python pruebas-e2e/e2e.py ejecucion1          RUN01–RUN10 y RUN21 (la ejecución 1 del plan)
+  python pruebas-e2e/e2e.py revalidacion        RUN23–RUN28 (revalidación de la Etapa 5)
   python pruebas-e2e/e2e.py RUN05 RUN06         RUN sueltas
   python pruebas-e2e/e2e.py RUN03 --ensayo      ensayo: escribe en ensayos-e2e/ y NO toca el expediente
 Opciones solo para ensayos: --pruebas P01,P02 (subconjunto) y --omitir-espera (salta la espera de 16 min de P06 b).
@@ -21,6 +22,13 @@ def ejecucion1():
     sys.path.insert(0, str(BACKEND / "scripts"))
     import e3_run
     return [f["RUN"] for f in e3_run.leer_csv(e3_run.PLAN) if f["Ejecucion"] == "1"]
+
+
+def revalidacion():
+    """RUN de revalidación de la Etapa 5 (las que el plan marca como revalidación)."""
+    sys.path.insert(0, str(BACKEND / "scripts"))
+    import e3_run
+    return [f["RUN"] for f in e3_run.leer_csv(e3_run.PLAN) if "revalidación" in (f.get("Notas") or "")]
 
 
 class ContextoRun:
@@ -135,7 +143,8 @@ def main():
     ap.add_argument("--omitir-espera", action="store_true", help="solo en ensayos")
     ap.add_argument("--espera-min", type=int, default=16, help="solo en ensayos: minutos de espera de P06 b) (formal: 16)")
     args = ap.parse_args()
-    runs = [r for x in args.runs for r in (ejecucion1() if x.lower() == "ejecucion1" else [x.upper()])]
+    grupos = {"ejecucion1": ejecucion1, "revalidacion": revalidacion}
+    runs = [r for x in args.runs for r in (grupos[x.lower()]() if x.lower() in grupos else [x.upper()])]
     if (args.pruebas or args.omitir_espera or args.espera_min != 16) and not args.ensayo:
         sys.exit("--pruebas y --omitir-espera solo se permiten con --ensayo: una RUN formal ejecuta todas sus pruebas.")
     if args.ensayo:

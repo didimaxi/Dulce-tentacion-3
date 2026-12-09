@@ -25,7 +25,9 @@ REGLA = ("Consolidación de repeticiones (por prueba distinta): **fallida** si a
          "quedó bloqueada; **no ejecutada** en otro caso. Una prueba aprobada es **completa** solo si aprobaron "
          "todas sus ejecuciones planificadas (cada viewport y cada repetición) y cada una cita evidencias. Una ejecución "
          "bloqueada por un error de la herramienta de prueba y repetida completa en otra RUN se marca \"Reemplazada por "
-         "RUNnn\" en la planilla: queda a la vista, pero cuenta su repetición.")
+         "RUNnn\" en la planilla: queda a la vista, pero cuenta su repetición. Una ejecución **fallida** por un defecto del "
+         "sistema que se corrigió en la Etapa 5 se marca \"Corregida y revalidada en RUNnn\": cuenta la revalidación sobre la "
+         "versión corregida, y la falla original se informa aparte en \"Antes de la corrección\".")
 REGLA_LOGRO = ("Un requisito cuenta como **demostrado** solo si todas las pruebas de todos sus criterios están "
                "aprobadas y completas. Si hay alguna fallida es **no demostrado**; en cualquier otro caso (aprobadas "
                "incompletas, bloqueadas o sin ejecutar) es **parcial** y no suma al indicador, como exige la pauta.")
@@ -92,7 +94,8 @@ def main():
 
     planificadas = sorted({p for f in plan for p in lista(f["Pruebas"])})
     por_prueba = defaultdict(list)
-    reemplazadas = [f for f in planilla if (f.get("Observaciones") or "").startswith("Reemplazada por RUN")]
+    corregidas = [f for f in planilla if (f.get("Observaciones") or "").startswith("Corregida y revalidada en RUN")]
+    reemplazadas = [f for f in planilla if (f.get("Observaciones") or "").startswith("Reemplazada por RUN")] + corregidas
     for fila in planilla:
         if fila in reemplazadas:
             continue  # bloqueada por un error de la herramienta y repetida en otra RUN: cuenta la repetición
@@ -146,7 +149,9 @@ def main():
     vigentes = [f for f in planilla if f not in reemplazadas]
     total_ejec = len(vigentes)
     ejec_hechas = sum(1 for f in vigentes if (f["Estado"] or "").strip().lower() in ("aprobada", "fallida"))
-    nota_reemp = f" ({len(reemplazadas)} reemplazadas por repetición)" if reemplazadas else ""
+    n_herr = len(reemplazadas) - len(corregidas)
+    partes = ([f"{n_herr} reemplazadas por repetición"] if n_herr else []) + ([f"{len(corregidas)} corregidas y revalidadas"] if corregidas else [])
+    nota_reemp = f" ({'; '.join(partes)})" if partes else ""
 
     L = [
         "# Etapa 6 — Cálculo de indicadores (generado)", "",
@@ -160,6 +165,16 @@ def main():
         f"| Logro demostrado | {len(demostrados)} requisitos demostrados | {len(reqs)} requisitos en alcance | {pct(len(demostrados), len(reqs), 'sin requisitos')} | Parciales: **{sum(1 for r in reqs if estado_req[r] == 'parcial')}** · No demostrados: **{sum(1 for r in reqs if estado_req[r] == 'no demostrado')}** |",
         "", "Los porcentajes describen esta validación, no la probabilidad de éxito en producción.", "",
         "**Criterio de consolidación.** " + REGLA, "", "**Criterio de logro.** " + REGLA_LOGRO, "",
+    ]
+    if corregidas:
+        L += ["## Antes de la corrección", "",
+              "Ejecuciones que fallaron por un defecto del sistema, corregido en la Etapa 5 y revalidado sobre la versión nueva. "
+              "Siguen en la planilla y en las fichas de sus RUN originales.", "",
+              "| RUN | Prueba | Estado original | Incidencia | Evidencias | Revalidación |", "|---|---|---|---|---|---|"]
+        for f in corregidas:
+            L.append(f"| {f['RUN']} | {f['Prueba']} | {f['Estado']} | {f['Incidencia'] or '—'} | {f['Evidencias'] or '—'} | {f['Observaciones']} |")
+        L.append("")
+    L += [
         "## Pruebas distintas", "",
         "| Prueba | Ejecuciones planificadas | Aprobadas | Fallidas | Bloqueadas | No ejecutadas | Consolidado | Completa |", "|---|---|---|---|---|---|---|---|",
     ]

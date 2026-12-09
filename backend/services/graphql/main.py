@@ -1,6 +1,8 @@
 """GraphQL Gateway privado: agrega orders, inventory, payments y clients. No accede a bases de datos ajenas."""
 import strawberry
-from strawberry.extensions import QueryDepthLimiter
+from strawberry.extensions import AddValidationRules
+from graphql import (FieldNode, FragmentSpreadNode, GraphQLError, InlineFragmentNode,
+                     OperationDefinitionNode, ValidationRule)
 from strawberry.fastapi import GraphQLRouter
 from fastapi import HTTPException
 from common.lib import *
@@ -102,5 +104,36 @@ class Query:
         return [resumen(p, who, info.context["rid"]) for p in r.json()["items"][offset: offset + first]]
 
 
-schema = strawberry.Schema(Query, extensions=[QueryDepthLimiter(max_depth=4)])
+PROFUNDIDAD_MAXIMA = 4  # misma convención que QueryDepthLimiter: los campos de primer nivel tienen profundidad 0
+
+
+def _profundidad(seleccion, fragmentos, nivel, vistos):
+    """Profundidad máxima bajo una selección. A diferencia de QueryDepthLimiter de Strawberry,
+    cuenta también los campos de introspección (__schema, __type), que eran el hueco de INC01/A10."""
+    if seleccion is None:
+        return nivel - 1
+    maxima = nivel - 1
+    for nodo in seleccion.selections:
+        if isinstance(nodo, FieldNode):
+            maxima = max(maxima, nivel if nodo.selection_set is None else _profundidad(nodo.selection_set, fragmentos, nivel + 1, vistos))
+        elif isinstance(nodo, InlineFragmentNode):
+            maxima = max(maxima, _profundidad(nodo.selection_set, fragmentos, nivel, vistos))
+        elif isinstance(nodo, FragmentSpreadNode):
+            nombre = nodo.name.value
+            if nombre in vistos or nombre not in fragmentos:
+                continue  # los ciclos y fragmentos inexistentes los rechazan las reglas estándar
+            maxima = max(maxima, _profundidad(fragmentos[nombre].selection_set, fragmentos, nivel, vistos | {nombre}))
+    return maxima
+
+
+class LimiteProfundidad(ValidationRule):
+    def enter_operation_definition(self, nodo: OperationDefinitionNode, *_):
+        fragmentos = {f.name.value: f for f in self.context.document.definitions if f.kind == "fragment_definition"}
+        prof = _profundidad(nodo.selection_set, fragmentos, 0, frozenset())
+        if prof > PROFUNDIDAD_MAXIMA:
+            nombre = nodo.name.value if nodo.name else "anónima"
+            self.report_error(GraphQLError(f"La consulta '{nombre}' excede la profundidad máxima de {PROFUNDIDAD_MAXIMA} (tiene {prof})", nodo))
+
+
+schema = strawberry.Schema(Query, extensions=[AddValidationRules([LimiteProfundidad])])
 app.include_router(GraphQLRouter(schema, path="/graphql", context_getter=ctx, graphql_ide=None))
