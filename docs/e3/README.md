@@ -19,13 +19,16 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Guion de ejecución (paso a paso en Windows) | 4 | [guion-ejecucion.md](guion-ejecucion.md) | Listo; usar con el protocolo 1.0 |
 | Plan de ejecuciones (21 RUN) | 4 | [plan-ejecuciones.csv](plan-ejecuciones.csv) | Listo |
 | Planilla de resultados (97 filas) | 4 y 6 | [planilla-resultados.csv](planilla-resultados.csv) | Vacía; la completa `e3 cerrar` |
+| Revisión cruzada del protocolo | 2 | [revision-cruzada.md](revision-cruzada.md), [revision-cruzada.csv](revision-cruzada.csv) | Lista para completar (17 fichas por integrante) |
 | Contratos actualizados | 3 | [contratos.md](contratos.md) | Redactado: 36 rutas, GraphQL, contratos internos y 14 diferencias (C01–C14) |
 | Registro de ejecuciones y fichas RUN | 4 | [04-ejecuciones.md](04-ejecuciones.md), `evidencias/RUNnn/ficha.md` | Listo (`e3 nuevo` / `e3 cerrar`); sin ejecuciones formales |
 | Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención y ayudas listas; sin evidencias |
 | Registro de incidencias | 4 y 5 | [05-incidencias.md](05-incidencias.md) | Plantilla lista; sin incidencias formales |
-| Indicadores y conclusiones | 6 | `06-resultados.md` | No iniciado |
-| Matriz de trazabilidad | 7 | `trazabilidad.xlsx` | No iniciado |
+| Indicadores (cálculo) | 6 | [06-resultados-calculo.md](06-resultados-calculo.md), generado por `e3 indicadores` | Listo. Hoy: cobertura del diseño 100 % (17/17); el resto espera las ejecuciones |
+| Análisis y conclusiones | 6 | `06-resultados.md` | No iniciado (después de las ejecuciones) |
+| Matriz de trazabilidad | 7 | [trazabilidad.xlsx](trazabilidad.xlsx) (y `.csv`), generada por `e3 indicadores` | Lista: 55 filas requisito–flujo–pantalla–rol–servicio–criterio–prueba; ejecución, evidencia y conclusión se llenan con las corridas |
 | Informe final y guion de defensa | 7 | `informe-final` | No iniciado |
+| Bitácora de contribuciones | 7 | [07-contribuciones.md](07-contribuciones.md) | Redactada con lo verificable y la asistencia de IA declarada; la completan los integrantes |
 
 ## Convención de identificadores
 

@@ -267,4 +267,5 @@ Preparación: `e3 preparar-bloque E` → anotar **DT-3** (pagado primero), **DT-
 ## 5. Al terminar las 21 RUN
 
 - `e3 revisar todo`: revisión final de secretos en todo el expediente.
-- La planilla queda lista para calcular los 4 indicadores de la Etapa 6. Las incidencias abiertas pasan a la Etapa 5 (corrección y revalidación con una etiqueta nueva).
+- `e3 indicadores`: calcula los 4 indicadores de la pauta en `06-resultados-calculo.md` y regenera la matriz de trazabilidad (`trazabilidad.xlsx`). Se puede ejecutar después de cada RUN para ver el avance.
+- La planilla queda lista para la Etapa 6. Las incidencias abiertas pasan a la Etapa 5 (corrección y revalidación con una etiqueta nueva).
