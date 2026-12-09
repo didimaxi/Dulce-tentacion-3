@@ -1,0 +1,34 @@
+# 2026-12-08T23:42:16-03:00 inicio de inventory
+2026-12-08T23:42:22.189-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-08T23:42:22.190-03:00 inventory rid=4c1e24340421 GET /products 200 3ms
+2026-12-08T23:42:23.145-03:00 inventory rid=67ebf7073f4a GET /products 200 1ms
+2026-12-08T23:42:24.359-03:00 inventory rid=8bf7d730436b GET /products 200 1ms
+2026-12-08T23:42:25.708-03:00 inventory rid=2a18543ef86e GET /products 200 1ms
+2026-12-08T23:42:27.472-03:00 inventory rid=d98df8f9b422 GET /products 200 2ms
+2026-12-08T23:43:15.391-03:00 inventory rid=4cab422ebedd GET /admin/products 200 1ms
+2026-12-08T23:43:22.196-03:00 inventory rid=96e2597e5128 GET /products 200 1ms
+2026-12-08T23:43:26.074-03:00 inventory rid=1c8ac11a1ba0 GET /products 200 1ms
+2026-12-08T23:43:27.167-03:00 inventory rid=59960322f76f GET /products 200 1ms
+2026-12-08T23:43:28.994-03:00 inventory rid=6d41257fe1b8 GET /products 200 1ms
+2026-12-08T23:43:30.844-03:00 inventory rid=7277ed607312 GET /products 200 1ms
+2026-12-08T23:43:57.866-03:00 inventory rid=8a7008925714 GET /admin/products 200 1ms
+2026-12-08T23:44:01.233-03:00 inventory rid=d5f331ed6e48 GET /products 200 1ms
+2026-12-08T23:44:15.479-03:00 inventory rid=99c348915416 GET /products 200 1ms
+2026-12-08T23:44:23.443-03:00 inventory rid=bb335ed431b5 POST /reservations 201 4ms
+2026-12-08T23:44:23.580-03:00 inventory rid=43d71d3296df POST /reservations/DT-5B1926D1/commit 200 2ms
+2026-12-08T23:44:26.483-03:00 inventory rid=ff87022ecf60 POST /reservations 201 2ms
+2026-12-08T23:44:26.538-03:00 inventory rid=d80db1f0334f POST /reservations/DT-23717B94/commit 200 2ms
+2026-12-08T23:44:26.822-03:00 inventory rid=1f69bfc48dea GET /admin/products 200 1ms
+2026-12-08T23:44:27.145-03:00 inventory rid=ae6648be6464 GET /products/batch 200 1ms
+2026-12-08T23:44:27.170-03:00 inventory rid=ae6648be6464 GET /products/batch 200 0ms
+2026-12-08T23:44:27.998-03:00 inventory rid=77aa6289296e POST /reservations/DT-5B1926D1/release 200 3ms
+2026-12-08T23:44:28.042-03:00 inventory rid=27541d4e949c GET /products/batch 200 1ms
+2026-12-08T23:44:28.062-03:00 inventory rid=27541d4e949c GET /products/batch 200 0ms
+2026-12-08T23:44:29.533-03:00 inventory rid=42962fd1881a GET /admin/products 200 1ms
+2026-12-08T23:44:35.444-03:00 inventory rid=104abaf4ba74 GET /admin/products 200 1ms
+2026-12-08T23:44:37.712-03:00 inventory rid=085f8d36c5a9 GET /admin/products 200 1ms
+2026-12-08T23:44:38.589-03:00 inventory rid=a01671f8737b PUT /admin/products/17/availability 200 3ms
+2026-12-08T23:44:38.604-03:00 inventory rid=278339300227 GET /admin/products 200 1ms
+2026-12-08T23:44:40.367-03:00 inventory rid=ba7e4308721b GET /products 200 1ms
+2026-12-08T23:44:43.920-03:00 inventory rid=dd3f84f4c9bb GET /admin/products 200 1ms
+2026-12-08T23:44:46.797-03:00 inventory rid=e856d63a73ee PUT /admin/products/17/availability 200 2ms

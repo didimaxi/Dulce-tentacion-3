@@ -1,0 +1,13 @@
+# 2026-12-08T23:10:22-03:00 inicio de inventory
+2026-12-08T23:10:28.906-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-08T23:10:28.907-03:00 inventory rid=c2e5739a879c GET /products 200 2ms
+2026-12-08T23:10:29.602-03:00 inventory rid=1bba34b7119f GET /products 200 1ms
+2026-12-08T23:10:30.358-03:00 inventory rid=e6311e009b5d GET /admin/products 200 1ms
+2026-12-08T23:10:33.473-03:00 inventory rid=1d77752ec45b GET /admin/products 200 1ms
+2026-12-08T23:10:36.247-03:00 inventory rid=4aae297c9884 PUT /admin/products/17/availability 200 7ms
+2026-12-08T23:10:36.359-03:00 inventory rid=2159d8f20abe GET /products 200 1ms
+2026-12-08T23:10:40.479-03:00 inventory rid=6d1311e3892e PUT /admin/products/17/availability 200 5ms
+# 2026-12-08T23:10:46-03:00 inicio de inventory
+2026-12-08T23:10:50.517-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-08T23:10:50.518-03:00 inventory rid=8ef03988f8d8 GET /products 200 3ms
+2026-12-08T23:10:50.558-03:00 inventory rid=68c7c39f6a7c GET /products 200 2ms

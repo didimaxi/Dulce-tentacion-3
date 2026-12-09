@@ -1,0 +1,4 @@
+# rid 89f193c8e090 en backend/logs/20261208-233058/ (consultado 2026-12-08T23:36:35-03:00)
+auth.log: 2026-12-08T23:36:35.092-03:00 auth rid=89f193c8e090 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:36:35.110-03:00 gateway rid=89f193c8e090 S16b POST /api/v1/payments/sandbox/PAG-B8311C53/rechazar -> payments 200 23ms
+payments.log: 2026-12-08T23:36:35.108-03:00 payments rid=89f193c8e090 POST /sandbox/PAG-B8311C53/rechazar 200 11ms

@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:37:45-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 409,
+    "x-request-id": "07d1b3c1680b",
+    "content-type": "application/json",
+    "solicitud": "{\"tipoEntrega\":\"despacho\",\"items\":[{\"productoId\":9,\"cantidad\":3}],\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\"}",
+    "respuesta": "{\"error\":\"SIN_STOCK\",\"mensaje\":\"No hay stock suficiente\",\"productos\":[9]}"
+  }
+]

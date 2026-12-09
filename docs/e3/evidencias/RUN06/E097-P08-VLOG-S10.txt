@@ -1,0 +1,5 @@
+# rid 121b532f68e3 en backend/logs/20261208-233719/ (consultado 2026-12-08T23:37:54-03:00)
+auth.log: 2026-12-08T23:37:52.775-03:00 auth rid=121b532f68e3 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:37:52.806-03:00 gateway rid=121b532f68e3 S10 POST /api/v1/orders -> orders 201 34ms
+inventory.log: 2026-12-08T23:37:52.796-03:00 inventory rid=121b532f68e3 POST /reservations 201 6ms
+orders.log: 2026-12-08T23:37:52.804-03:00 orders rid=121b532f68e3 POST /orders 201 24ms

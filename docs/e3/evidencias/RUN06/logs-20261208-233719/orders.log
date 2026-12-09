@@ -1,0 +1,52 @@
+# 2026-12-08T23:37:19-03:00 inicio de orders
+2026-12-08T23:37:31.591-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:37:31.592-03:00 orders rid=6f09a2c66e2d GET /orders 200 2ms
+2026-12-08T23:37:34.631-03:00 orders rid=bbfd57dd182e POST /orders 422 2ms
+2026-12-08T23:37:36.173-03:00 orders rid=a01be5fde651 GET /orders 200 1ms
+2026-12-08T23:37:42.394-03:00 orders rid=e6890dde3bb8 GET /orders 200 0ms
+2026-12-08T23:37:45.296-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:37:45.384-03:00 orders rid=07d1b3c1680b POST /orders 409 88ms
+2026-12-08T23:37:46.912-03:00 orders rid=c29b8604cf01 GET /orders 200 0ms
+2026-12-08T23:37:52.804-03:00 orders rid=121b532f68e3 POST /orders 201 24ms
+2026-12-08T23:37:57.443-03:00 orders rid=44a85afd4e94 GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:00.449-03:00 orders rid=8521bf23ecd7 GET /orders 200 1ms
+2026-12-08T23:38:02.796-03:00 orders rid=85bc4f6ce28c POST /orders 201 35ms
+2026-12-08T23:38:06.317-03:00 orders rid=fed003b66688 GET /orders 200 1ms
+2026-12-08T23:38:06.566-03:00 orders rid=bff977a6a71b GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:07.204-03:00 orders rid=d120015c8e3f GET /internal/orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:07.284-03:00 orders rid=e387b76e2fe2 GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:07.513-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:38:07.531-03:00 orders rid=6338f83931f1 POST /internal/orders/DT-E9DA0628/payment-approved 200 43ms
+2026-12-08T23:38:07.558-03:00 orders rid=b9c75439e23c GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:07.730-03:00 orders rid=2dbc728c3f04 GET /orders/DT-E9DA0628/receipt 200 1ms
+2026-12-08T23:38:08.406-03:00 orders rid=cf6558b962d4 GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:08.511-03:00 orders rid=50148d9b9321 GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:12.244-03:00 orders rid=acca496e300f GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:14.092-03:00 orders rid=f0fcec4d45d2 GET /orders 200 1ms
+2026-12-08T23:38:17.791-03:00 orders rid=d474fcf0ae3d GET /orders/DT-E9DA0628 200 1ms
+2026-12-08T23:38:17.959-03:00 orders rid=7fa41f6e6268 GET /orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:18.556-03:00 orders rid=0e34315dc987 GET /internal/orders/DT-21467B5E 200 0ms
+2026-12-08T23:38:18.637-03:00 orders rid=b12aed2e6d19 GET /orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:19.717-03:00 orders rid=b3c8fcaf9958 GET /orders/DT-21467B5E 200 0ms
+2026-12-08T23:38:19.805-03:00 orders rid=58382ffe90cd GET /internal/orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:19.886-03:00 orders rid=9b1bdb5a782d GET /orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:20.015-03:00 orders rid=dfc492663a93 POST /internal/orders/DT-21467B5E/payment-approved 200 44ms
+2026-12-08T23:38:20.046-03:00 orders rid=ee384e76eec3 GET /orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:23.281-03:00 orders rid=e40be92dd09b GET /orders/DT-21467B5E 200 1ms
+2026-12-08T23:38:26.171-03:00 orders rid=97fcf5d155d9 GET /orders/DT-E9DA0628 200 0ms
+2026-12-08T23:38:28.748-03:00 orders rid=b766fd4d5314 POST /orders 201 23ms
+2026-12-08T23:38:30.302-03:00 orders rid=14ddcc7be2a3 GET /internal/orders/DT-1313712C 200 0ms
+2026-12-08T23:38:30.398-03:00 orders rid=196f38e55e1e GET /orders/DT-1313712C 200 1ms
+2026-12-08T23:38:30.503-03:00 orders rid=dd4de3f89d3b GET /orders/DT-1313712C 200 1ms
+2026-12-08T23:38:30.533-03:00 orders rid=bb9ab263c40a GET /orders/DT-1313712C 200 1ms
+2026-12-08T23:38:33.681-03:00 orders rid=827249d71b07 GET /orders/DT-1313712C 200 1ms
+2026-12-08T23:38:36.200-03:00 orders rid=30e012005623 POST /orders 201 24ms
+2026-12-08T23:38:43.789-03:00 orders rid=d4494be7b154 GET /orders/DT-1BA2C8C4 200 0ms
+2026-12-08T23:38:50.142-03:00 orders rid=48be6de3643b GET /orders 200 2ms
+2026-12-08T23:38:50.904-03:00 orders rid=54f713cd07fc GET /orders/DT-1BA2C8C4 200 0ms
+2026-12-08T23:38:51.029-03:00 orders rid=93d609a80c57 GET /internal/orders/DT-1BA2C8C4 200 1ms
+2026-12-08T23:38:51.131-03:00 orders rid=9207b938f895 GET /orders/DT-1BA2C8C4 200 1ms
+2026-12-08T23:38:51.287-03:00 orders rid=99dab97dd2fa POST /internal/orders/DT-1BA2C8C4/payment-approved 200 69ms
+2026-12-08T23:38:51.315-03:00 orders rid=6e7743aa4ba9 GET /orders/DT-1BA2C8C4 200 1ms
+2026-12-08T23:38:51.416-03:00 orders rid=300305e64d52 GET /orders/DT-1BA2C8C4 200 0ms
+2026-12-08T23:38:54.292-03:00 orders rid=5fde5a10089f GET /orders/DT-1BA2C8C4 200 1ms

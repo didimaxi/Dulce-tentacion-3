@@ -1,0 +1,7 @@
+# rid 8b2e989b62f5 en backend/logs/20261208-233857/ (consultado 2026-12-08T23:39:38-03:00)
+auth.log: 2026-12-08T23:39:37.086-03:00 auth rid=8b2e989b62f5 POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:39:37.144-03:00 gateway rid=8b2e989b62f5 G01 POST /api/v1/graphql -> graphql 200 60ms
+graphql.log: 2026-12-08T23:39:37.142-03:00 graphql rid=8b2e989b62f5 POST /graphql 200 52ms
+inventory.log: 2026-12-08T23:39:37.110-03:00 inventory rid=8b2e989b62f5 GET /products/batch 200 0ms
+orders.log: 2026-12-08T23:39:37.101-03:00 orders rid=8b2e989b62f5 GET /orders/DT-B3D313FA 200 0ms
+payments.log: 2026-12-08T23:39:37.141-03:00 payments rid=8b2e989b62f5 GET /orders/DT-B3D313FA/payments 200 0ms

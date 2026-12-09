@@ -1,0 +1,5 @@
+# 2026-12-08T23:13:33-03:00 inicio de gateway
+2026-12-08T23:13:34.150-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:13:38.890-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:13:38.898-03:00 gateway rid=c90cf14e8c95 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:13:38.932-03:00 gateway rid=a121995a55aa S01 GET /api/v1/products -> inventory 200 4ms

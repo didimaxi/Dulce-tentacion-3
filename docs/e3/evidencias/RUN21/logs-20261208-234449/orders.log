@@ -1,0 +1,15 @@
+# 2026-12-08T23:44:49-03:00 inicio de orders
+2026-12-08T23:44:58.212-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:44:58.212-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:44:58.271-03:00 orders rid=1336d1758327 POST /orders 201 61ms
+2026-12-08T23:44:58.338-03:00 orders rid=ca0d279a6f53 GET /internal/orders/DT-518FF8C8 200 1ms
+2026-12-08T23:44:58.398-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:44:58.411-03:00 orders rid=eae634bca3ff POST /internal/orders/DT-518FF8C8/payment-approved 200 32ms
+2026-12-08T23:45:01.302-03:00 orders rid=5602ce66306b POST /orders 201 15ms
+2026-12-08T23:45:01.337-03:00 orders rid=3803ac4175a6 GET /internal/orders/DT-9DF9FF6F 200 1ms
+2026-12-08T23:45:01.448-03:00 orders rid=908545a3e3f1 POST /internal/orders/DT-9DF9FF6F/payment-approved 200 66ms
+2026-12-08T23:45:04.351-03:00 orders rid=2c557136a100 POST /orders 201 18ms
+2026-12-08T23:45:04.385-03:00 orders rid=60481b94f008 GET /internal/orders/DT-542664D7 200 1ms
+2026-12-08T23:45:04.433-03:00 orders rid=1ddb0dc4c78c POST /internal/orders/DT-542664D7/payment-approved 200 26ms
+2026-12-08T23:45:04.842-03:00 orders rid=9e2abf690d4e GET /admin/reports/sales 200 1ms
+2026-12-08T23:45:05.537-03:00 orders rid=43c5c6b8ee94 GET /admin/reports/sales 400 0ms

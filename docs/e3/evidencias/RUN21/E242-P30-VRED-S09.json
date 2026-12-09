@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:44:36-03:00",
+    "metodo": "PUT",
+    "ruta": "/api/v1/clients/me",
+    "status": 200,
+    "x-request-id": "bdb0f2d9a6d7",
+    "content-type": "application/json",
+    "solicitud": "{\"nombreCompleto\":\"María Pérez Soto\",\"direccion\":\"Calle Falsa 123\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana\",\"telefono\":\"+56933334444\"}",
+    "respuesta": "{\"id\":\"USR-CA1A643A\",\"run\":\"12345678-5\",\"nombreCompleto\":\"María Pérez Soto\",\"direccion\":\"Calle Falsa 123\",\"comuna\":\"Providencia\",\"provincia\":\"Santiago\",\"region\":\"Metropolitana\",\"fechaNacimiento\":\"1995-04-12\",\"sexo\":\"F\",\"correo\":\"cliente1@ejemplo.cl\",\"telefono\":\"+56933334444\",\"activo\":true}"
+  }
+]

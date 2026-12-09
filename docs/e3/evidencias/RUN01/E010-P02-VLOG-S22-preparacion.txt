@@ -1,0 +1,4 @@
+# rid 4aae297c9884 en backend/logs/20261208-231022/ (consultado 2026-12-08T23:10:37-03:00)
+auth.log: 2026-12-08T23:10:36.236-03:00 auth rid=4aae297c9884 POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:10:36.248-03:00 gateway rid=4aae297c9884 S22 PUT /api/v1/admin/products/17/availability -> inventory 200 14ms
+inventory.log: 2026-12-08T23:10:36.247-03:00 inventory rid=4aae297c9884 PUT /admin/products/17/availability 200 7ms

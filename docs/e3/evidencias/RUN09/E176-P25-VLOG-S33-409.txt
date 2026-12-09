@@ -1,0 +1,4 @@
+# rid 1523cef0b69d en backend/logs/20261208-234057/ (consultado 2026-12-08T23:41:37-03:00)
+auth.log: 2026-12-08T23:41:36.907-03:00 auth rid=1523cef0b69d POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:41:36.912-03:00 gateway rid=1523cef0b69d S33 GET /api/v1/admin/orders/DT-7ADB760B/dispatch-order -> orders 409 7ms
+orders.log: 2026-12-08T23:41:36.910-03:00 orders rid=1523cef0b69d GET /admin/orders/DT-7ADB760B/dispatch-order 409 0ms

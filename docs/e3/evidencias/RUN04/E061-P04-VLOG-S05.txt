@@ -1,0 +1,3 @@
+# rid 81669668a77b en backend/logs/20261208-233022/ (consultado 2026-12-08T23:30:35-03:00)
+auth.log: 2026-12-08T23:30:31.206-03:00 auth rid=81669668a77b POST /login 200 76ms
+gateway.log: 2026-12-08T23:30:31.208-03:00 gateway rid=81669668a77b S05 POST /api/v1/auth/login -> auth 200 82ms

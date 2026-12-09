@@ -1,0 +1,25 @@
+# 2026-12-08T23:44:49-03:00 inicio de auth
+2026-12-08T23:44:52.504-03:00 auth secreto ref=auth_in origen=env
+2026-12-08T23:44:52.566-03:00 auth rid=74cbd3e2e807 POST /internal/usuarios 201 63ms
+2026-12-08T23:44:52.654-03:00 auth rid=71c51ff9a431 POST /internal/usuarios 201 61ms
+2026-12-08T23:44:52.745-03:00 auth rid=6a2146d2df9a POST /internal/usuarios 201 60ms
+2026-12-08T23:44:52.838-03:00 auth rid=e5b8555713a4 POST /internal/usuarios 201 61ms
+2026-12-08T23:44:52.923-03:00 auth rid=34f5cff13948 POST /internal/usuarios 201 62ms
+2026-12-08T23:44:58.198-03:00 auth rid=7e03b3bd0473 POST /login 200 63ms
+2026-12-08T23:44:58.205-03:00 auth rid=1336d1758327 POST /introspect 200 1ms
+2026-12-08T23:44:58.277-03:00 auth rid=ca0d279a6f53 POST /introspect 200 1ms
+2026-12-08T23:44:58.347-03:00 auth rid=eae634bca3ff POST /introspect 200 1ms
+2026-12-08T23:45:01.277-03:00 auth rid=c00a77b08746 POST /login 200 62ms
+2026-12-08T23:45:01.283-03:00 auth rid=5602ce66306b POST /introspect 200 0ms
+2026-12-08T23:45:01.308-03:00 auth rid=3803ac4175a6 POST /introspect 200 1ms
+2026-12-08T23:45:01.346-03:00 auth rid=908545a3e3f1 POST /introspect 200 1ms
+2026-12-08T23:45:04.324-03:00 auth rid=d795c0fbd964 POST /login 200 61ms
+2026-12-08T23:45:04.329-03:00 auth rid=2c557136a100 POST /introspect 200 0ms
+2026-12-08T23:45:04.358-03:00 auth rid=60481b94f008 POST /introspect 200 1ms
+2026-12-08T23:45:04.394-03:00 auth rid=1ddb0dc4c78c POST /introspect 200 0ms
+2026-12-08T23:45:04.589-03:00 auth rid=3ab81011b560 POST /login 200 69ms
+2026-12-08T23:45:04.826-03:00 auth rid=46ae58b77536 POST /introspect 200 1ms
+2026-12-08T23:45:04.836-03:00 auth rid=9e2abf690d4e POST /introspect 200 0ms
+2026-12-08T23:45:05.532-03:00 auth rid=43c5c6b8ee94 POST /introspect 200 1ms
+2026-12-08T23:45:07.607-03:00 auth rid=07d4d6f29beb POST /login 200 73ms
+2026-12-08T23:45:07.615-03:00 auth rid=085553ce914e POST /introspect 200 1ms

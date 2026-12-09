@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:41:36-03:00",
+    "metodo": "PUT",
+    "ruta": "/api/v1/admin/orders/DT-3CACFA69/status",
+    "status": 409,
+    "x-request-id": "6dff6c0135cb",
+    "content-type": "application/json",
+    "solicitud": "{\"estado\":\"LISTO\"}",
+    "respuesta": "{\"error\":\"TRANSICION_INVALIDA\",\"mensaje\":\"No se puede pasar de PAGADO a LISTO\"}"
+  },
+  {
+    "momento": "2026-12-08T23:41:36-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/orders/DT-7ADB760B/dispatch-order",
+    "status": 409,
+    "x-request-id": "1523cef0b69d",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"NO_PAGADO\",\"mensaje\":\"Solo se imprimen órdenes de pedidos pagados\"}"
+  }
+]

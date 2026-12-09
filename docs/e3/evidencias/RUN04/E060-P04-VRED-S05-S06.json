@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:30:31-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "x-request-id": "81669668a77b",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"usuario\":{\"id\":\"USR-63873C5E\",\"nombre\":\"María Pérez Soto\",\"roles\":[\"cliente\"]},\"expiraEn\":900}"
+  },
+  {
+    "momento": "2026-12-08T23:30:33-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/auth/me",
+    "status": 200,
+    "x-request-id": "d994fbeedfc5",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"id\":\"USR-63873C5E\",\"nombre\":\"María Pérez Soto\",\"roles\":[\"cliente\"]}"
+  }
+]

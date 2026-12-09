@@ -1,0 +1,5 @@
+# e3_verificar producto 2026-12-08T23:44:41-03:00 base=http://localhost:8000
+# 2026-12-08T23:44:43-03:00 login admin@dulce.cl: 200 rid=09634efafc55
+# GET /api/v1/admin/products -> 200 rid=dd3f84f4c9bb
+id | nombre | precio | stock | reservado | libre | disponible_publico | activo
+17 | Galletas chips de chocolate | 1800 | 20 | 0 | 20 | False | True

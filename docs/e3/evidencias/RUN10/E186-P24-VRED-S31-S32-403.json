@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:42:09-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/orders?estado=PAGADO&orden=llegada",
+    "status": 403,
+    "x-request-id": "89efebbd8b4d",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"SIN_PERMISO\",\"mensaje\":\"No tienes permiso para esta operación\"}"
+  },
+  {
+    "momento": "2026-12-08T23:42:09-03:00",
+    "metodo": "PUT",
+    "ruta": "/api/v1/admin/orders/DT-0AD18CAF/status",
+    "status": 403,
+    "x-request-id": "41f6ea470cdb",
+    "content-type": "application/json",
+    "solicitud": "{\"estado\":\"EN_PREPARACION\"}",
+    "respuesta": "{\"error\":\"SIN_PERMISO\",\"mensaje\":\"No tienes permiso para esta operación\"}"
+  }
+]

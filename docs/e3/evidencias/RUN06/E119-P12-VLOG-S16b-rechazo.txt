@@ -1,0 +1,4 @@
+# rid 0b4862ea5bf2 en backend/logs/20261208-233719/ (consultado 2026-12-08T23:38:30-03:00)
+auth.log: 2026-12-08T23:38:30.471-03:00 auth rid=0b4862ea5bf2 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:38:30.489-03:00 gateway rid=0b4862ea5bf2 S16b POST /api/v1/payments/sandbox/PAG-F8EFB5D0/rechazar -> payments 200 20ms
+payments.log: 2026-12-08T23:38:30.487-03:00 payments rid=0b4862ea5bf2 POST /sandbox/PAG-F8EFB5D0/rechazar 200 11ms

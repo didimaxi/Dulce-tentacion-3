@@ -1,0 +1,6 @@
+# 2026-12-08T23:30:58-03:00 inicio de graphql
+2026-12-08T23:37:06.510-03:00 graphql secreto ref=graphql_in origen=env
+2026-12-08T23:37:06.514-03:00 graphql secreto ref=orders_in origen=env
+2026-12-08T23:37:06.573-03:00 graphql secreto ref=inventory_in origen=env
+2026-12-08T23:37:06.584-03:00 graphql secreto ref=payments_in origen=env
+2026-12-08T23:37:06.677-03:00 graphql rid=326fafda8c25 POST /graphql 200 170ms

@@ -1,0 +1,7 @@
+# rid 6338f83931f1 en backend/logs/20261208-233719/ (consultado 2026-12-08T23:38:14-03:00)
+auth.log: 2026-12-08T23:38:07.472-03:00 auth rid=6338f83931f1 POST /introspect 200 1ms
+clients.log: 2026-12-08T23:38:07.524-03:00 clients rid=6338f83931f1 GET /internal/clients/USR-60E0F0F8 200 0ms
+gateway.log: 2026-12-08T23:38:07.544-03:00 gateway rid=6338f83931f1 S16b POST /api/v1/payments/sandbox/PAG-19205A07/aprobar -> payments 200 75ms
+inventory.log: 2026-12-08T23:38:07.506-03:00 inventory rid=6338f83931f1 POST /reservations/DT-E9DA0628/commit 200 6ms
+orders.log: 2026-12-08T23:38:07.531-03:00 orders rid=6338f83931f1 POST /internal/orders/DT-E9DA0628/payment-approved 200 43ms
+payments.log: 2026-12-08T23:38:07.542-03:00 payments rid=6338f83931f1 POST /sandbox/PAG-19205A07/aprobar 200 66ms

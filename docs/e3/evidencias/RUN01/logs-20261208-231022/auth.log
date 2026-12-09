@@ -1,0 +1,15 @@
+# 2026-12-08T23:10:22-03:00 inicio de auth
+2026-12-08T23:10:26.189-03:00 auth secreto ref=auth_in origen=env
+2026-12-08T23:10:26.250-03:00 auth rid=6f2af9b47432 POST /internal/usuarios 201 63ms
+2026-12-08T23:10:26.334-03:00 auth rid=9824bde6646e POST /internal/usuarios 201 63ms
+2026-12-08T23:10:26.404-03:00 auth rid=59020438b945 POST /internal/usuarios 201 61ms
+2026-12-08T23:10:26.474-03:00 auth rid=385901f82c2e POST /internal/usuarios 201 61ms
+2026-12-08T23:10:26.560-03:00 auth rid=35888463fa45 POST /internal/usuarios 201 61ms
+2026-12-08T23:10:30.344-03:00 auth rid=40f12c477918 POST /login 200 62ms
+2026-12-08T23:10:30.354-03:00 auth rid=e6311e009b5d POST /introspect 200 1ms
+2026-12-08T23:10:33.463-03:00 auth rid=13e381e3b860 POST /login 200 62ms
+2026-12-08T23:10:33.469-03:00 auth rid=1d77752ec45b POST /introspect 200 0ms
+2026-12-08T23:10:36.231-03:00 auth rid=c7011a8e067f POST /login 200 62ms
+2026-12-08T23:10:36.236-03:00 auth rid=4aae297c9884 POST /introspect 200 0ms
+2026-12-08T23:10:40.465-03:00 auth rid=14a373492834 POST /login 200 62ms
+2026-12-08T23:10:40.471-03:00 auth rid=6d1311e3892e POST /introspect 200 0ms

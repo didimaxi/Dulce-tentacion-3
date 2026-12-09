@@ -1,0 +1,4 @@
+# rid c80815c78f2a en backend/logs/20261208-234143/ (consultado 2026-12-08T23:42:06-03:00)
+auth.log: 2026-12-08T23:42:01.950-03:00 auth rid=c80815c78f2a POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:42:01.958-03:00 gateway rid=c80815c78f2a S32 PUT /api/v1/admin/orders/DT-7B0C8A1A/status -> orders 200 10ms
+orders.log: 2026-12-08T23:42:01.957-03:00 orders rid=c80815c78f2a PUT /admin/orders/DT-7B0C8A1A/status 200 3ms

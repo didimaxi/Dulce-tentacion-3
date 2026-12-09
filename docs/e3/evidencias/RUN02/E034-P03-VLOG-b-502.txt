@@ -1,0 +1,2 @@
+# rid a2127af2ae71 en backend/logs/20261208-231202/ (consultado 2026-12-08T23:12:27-03:00)
+gateway.log: 2026-12-08T23:12:27.118-03:00 gateway rid=a2127af2ae71 S01 GET /api/v1/products -> inventory 502 2034ms

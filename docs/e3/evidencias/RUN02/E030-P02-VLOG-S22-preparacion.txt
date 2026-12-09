@@ -1,0 +1,4 @@
+# rid e9aa1a9bc2bc en backend/logs/20261208-231202/ (consultado 2026-12-08T23:12:19-03:00)
+auth.log: 2026-12-08T23:12:17.172-03:00 auth rid=e9aa1a9bc2bc POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:12:17.183-03:00 gateway rid=e9aa1a9bc2bc S22 PUT /api/v1/admin/products/17/availability -> inventory 200 13ms
+inventory.log: 2026-12-08T23:12:17.181-03:00 inventory rid=e9aa1a9bc2bc PUT /admin/products/17/availability 200 6ms

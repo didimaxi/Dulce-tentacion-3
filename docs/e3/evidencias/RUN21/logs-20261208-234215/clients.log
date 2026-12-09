@@ -1,0 +1,19 @@
+# 2026-12-08T23:42:16-03:00 inicio de clients
+2026-12-08T23:42:19.858-03:00 clients secreto ref=clients_in origen=env
+2026-12-08T23:42:19.861-03:00 clients rid=58b417d9891c POST /internal/clients 201 5ms
+2026-12-08T23:42:19.945-03:00 clients rid=55030015aa87 POST /internal/clients 201 3ms
+2026-12-08T23:42:33.053-03:00 clients rid=03741ab09892 GET /clients/USR-CA1A643A 200 1ms
+2026-12-08T23:43:12.225-03:00 clients rid=739fd638e89a GET /clients/USR-CA1A643A 200 1ms
+2026-12-08T23:43:24.295-03:00 clients rid=328f0a0aa59f GET /clients/USR-CA1A643A 200 1ms
+2026-12-08T23:43:34.190-03:00 clients rid=903cfa26509b GET /clients/USR-CA1A643A 200 1ms
+2026-12-08T23:43:55.097-03:00 clients rid=44ca5e3cd0e5 GET /clients/USR-CA1A643A 200 0ms
+2026-12-08T23:44:11.513-03:00 clients rid=c23cc5ef7072 GET /clients/USR-CA1A643A 200 1ms
+2026-12-08T23:44:14.836-03:00 clients rid=0558a9183b37 POST /clients/register 400 0ms
+2026-12-08T23:44:15.035-03:00 clients secreto ref=auth_in origen=env
+2026-12-08T23:44:15.185-03:00 clients rid=49beec5568b8 POST /clients/register 201 150ms
+2026-12-08T23:44:19.483-03:00 clients rid=b4d7ac9f5178 POST /clients/register 409 1ms
+2026-12-08T23:44:23.609-03:00 clients rid=43d71d3296df GET /internal/clients/USR-CA1A643A 200 1ms
+2026-12-08T23:44:26.550-03:00 clients rid=d80db1f0334f GET /internal/clients/USR-CA1A643A 200 0ms
+2026-12-08T23:44:35.616-03:00 clients rid=446e75c472fc GET /clients/USR-CA1A643A 200 0ms
+2026-12-08T23:44:36.222-03:00 clients rid=bdb0f2d9a6d7 PUT /clients/USR-CA1A643A 200 3ms
+2026-12-08T23:44:37.189-03:00 clients rid=8ef52c907945 GET /clients/USR-CA1A643A 200 0ms

@@ -1,0 +1,2 @@
+# rid c94a3d6ee2a0 en backend/logs/20261208-231342/ (consultado 2026-12-08T23:30:12-03:00)
+gateway.log: 2026-12-08T23:30:11.127-03:00 gateway rid=c94a3d6ee2a0 S10 POST /api/v1/orders -> orders 401 0ms

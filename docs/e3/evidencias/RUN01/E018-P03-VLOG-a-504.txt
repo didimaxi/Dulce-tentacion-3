@@ -1,0 +1,2 @@
+# rid 53f85320a430 en backend/logs/20261208-231053/ (consultado 2026-12-08T23:11:47-03:00)
+gateway.log: 2026-12-08T23:11:47.307-03:00 gateway rid=53f85320a430 S01 GET /api/v1/products -> inventory 504 5011ms

@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:12:17-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/products?page=1&limit=50",
+    "status": 200,
+    "x-request-id": "1d75d137f29c",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"id\": 17, \"nombre\": \"Galletas chips de chocolate\", \"descripcion\": \"Bolsa de 3 unidades.\", \"categoria\": \"galletas\", \"precio\": 1800, \"emoji\": \"🍪\", \"destacado\": false, \"disponible\": false}"
+  }
+]

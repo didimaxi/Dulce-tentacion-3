@@ -1,0 +1,2 @@
+# rid ec2fd95eae73 en backend/logs/20261208-233857/ (consultado 2026-12-08T23:39:36-03:00)
+gateway.log: 2026-12-08T23:39:36.198-03:00 gateway rid=ec2fd95eae73 G01 POST /api/v1/graphql -> graphql 401 0ms

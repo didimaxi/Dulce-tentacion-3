@@ -1,0 +1,23 @@
+# 2026-12-08T23:42:16-03:00 inicio de orders
+2026-12-08T23:42:39.729-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:42:39.730-03:00 orders rid=b486d08ca6d6 GET /orders 200 2ms
+2026-12-08T23:43:14.067-03:00 orders rid=8b5d1add6ace GET /admin/orders 200 1ms
+2026-12-08T23:43:16.767-03:00 orders rid=7acb7d05fbfb GET /admin/reports/sales 200 1ms
+2026-12-08T23:43:37.671-03:00 orders rid=f3297e85c2cf GET /orders 200 0ms
+2026-12-08T23:43:56.592-03:00 orders rid=45c3155c4a8c GET /admin/orders 200 1ms
+2026-12-08T23:43:59.988-03:00 orders rid=47471222bc87 GET /admin/reports/sales 200 0ms
+2026-12-08T23:44:23.369-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:44:23.447-03:00 orders rid=bb335ed431b5 POST /orders 201 79ms
+2026-12-08T23:44:23.511-03:00 orders rid=dccffa7b822e GET /internal/orders/DT-5B1926D1 200 1ms
+2026-12-08T23:44:23.582-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:44:23.612-03:00 orders rid=43d71d3296df POST /internal/orders/DT-5B1926D1/payment-approved 200 66ms
+2026-12-08T23:44:26.486-03:00 orders rid=ff87022ecf60 POST /orders 201 16ms
+2026-12-08T23:44:26.506-03:00 orders rid=9bc35bc88bdf GET /internal/orders/DT-23717B94 200 1ms
+2026-12-08T23:44:26.553-03:00 orders rid=d80db1f0334f POST /internal/orders/DT-23717B94/payment-approved 200 26ms
+2026-12-08T23:44:26.721-03:00 orders rid=a5023bee3f42 PUT /admin/orders/DT-23717B94/status 200 3ms
+2026-12-08T23:44:27.133-03:00 orders rid=ae6648be6464 GET /orders 200 2ms
+2026-12-08T23:44:28.001-03:00 orders rid=77aa6289296e POST /orders/DT-5B1926D1/cancellation 201 15ms
+2026-12-08T23:44:28.032-03:00 orders rid=27541d4e949c GET /orders 200 1ms
+2026-12-08T23:44:29.519-03:00 orders rid=65866400f8be GET /orders/DT-5B1926D1 200 1ms
+2026-12-08T23:44:29.548-03:00 orders rid=9b26abfa9fb3 POST /orders/DT-23717B94/cancellation 409 1ms
+2026-12-08T23:44:32.572-03:00 orders rid=55d08b91af75 GET /orders/DT-5B1926D1 200 1ms

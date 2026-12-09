@@ -1,0 +1,9 @@
+# 2026-12-08T23:44:49-03:00 inicio de payments
+2026-12-08T23:44:58.285-03:00 payments secreto ref=payments_in origen=env
+2026-12-08T23:44:58.285-03:00 payments secreto ref=orders_in origen=env
+2026-12-08T23:44:58.341-03:00 payments rid=ca0d279a6f53 POST /orders/DT-518FF8C8/payments 201 58ms
+2026-12-08T23:44:58.415-03:00 payments rid=eae634bca3ff POST /sandbox/PAG-9BB9523D/aprobar 200 63ms
+2026-12-08T23:45:01.340-03:00 payments rid=3803ac4175a6 POST /orders/DT-9DF9FF6F/payments 201 28ms
+2026-12-08T23:45:01.452-03:00 payments rid=908545a3e3f1 POST /sandbox/PAG-AF822FB6/aprobar 200 102ms
+2026-12-08T23:45:04.388-03:00 payments rid=60481b94f008 POST /orders/DT-542664D7/payments 201 26ms
+2026-12-08T23:45:04.437-03:00 payments rid=1ddb0dc4c78c POST /sandbox/PAG-2523FF15/aprobar 200 40ms

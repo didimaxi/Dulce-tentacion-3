@@ -1,0 +1,25 @@
+# 2026-12-08T23:44:49-03:00 inicio de gateway
+2026-12-08T23:44:50.628-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:44:55.164-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:44:55.174-03:00 gateway rid=7879ba33c787 S01 GET /api/v1/products -> inventory 200 9ms
+2026-12-08T23:44:58.132-03:00 gateway secreto ref=auth_in origen=env
+2026-12-08T23:44:58.200-03:00 gateway rid=7e03b3bd0473 S05 POST /api/v1/auth/login -> auth 200 68ms
+2026-12-08T23:44:58.206-03:00 gateway secreto ref=orders_in origen=env
+2026-12-08T23:44:58.273-03:00 gateway rid=1336d1758327 S10 POST /api/v1/orders -> orders 201 70ms
+2026-12-08T23:44:58.279-03:00 gateway secreto ref=payments_in origen=env
+2026-12-08T23:44:58.343-03:00 gateway rid=ca0d279a6f53 S14 POST /api/v1/orders/DT-518FF8C8/payments -> payments 201 68ms
+2026-12-08T23:44:58.416-03:00 gateway rid=eae634bca3ff S16b POST /api/v1/payments/sandbox/PAG-9BB9523D/aprobar -> payments 200 71ms
+2026-12-08T23:45:01.279-03:00 gateway rid=c00a77b08746 S05 POST /api/v1/auth/login -> auth 200 66ms
+2026-12-08T23:45:01.303-03:00 gateway rid=5602ce66306b S10 POST /api/v1/orders -> orders 201 22ms
+2026-12-08T23:45:01.342-03:00 gateway rid=3803ac4175a6 S14 POST /api/v1/orders/DT-9DF9FF6F/payments -> payments 201 37ms
+2026-12-08T23:45:01.454-03:00 gateway rid=908545a3e3f1 S16b POST /api/v1/payments/sandbox/PAG-AF822FB6/aprobar -> payments 200 110ms
+2026-12-08T23:45:04.325-03:00 gateway rid=d795c0fbd964 S05 POST /api/v1/auth/login -> auth 200 65ms
+2026-12-08T23:45:04.353-03:00 gateway rid=2c557136a100 S10 POST /api/v1/orders -> orders 201 25ms
+2026-12-08T23:45:04.390-03:00 gateway rid=60481b94f008 S14 POST /api/v1/orders/DT-542664D7/payments -> payments 201 35ms
+2026-12-08T23:45:04.439-03:00 gateway rid=1ddb0dc4c78c S16b POST /api/v1/payments/sandbox/PAG-2523FF15/aprobar -> payments 200 47ms
+2026-12-08T23:45:04.591-03:00 gateway rid=3ab81011b560 S05 POST /api/v1/auth/login -> auth 200 74ms
+2026-12-08T23:45:04.828-03:00 gateway rid=46ae58b77536 S06 GET /api/v1/auth/me -> gateway 200 5ms
+2026-12-08T23:45:04.844-03:00 gateway rid=9e2abf690d4e S34 GET /api/v1/admin/reports/sales -> orders 200 11ms
+2026-12-08T23:45:05.540-03:00 gateway rid=43c5c6b8ee94 S34 GET /api/v1/admin/reports/sales -> orders 400 11ms
+2026-12-08T23:45:07.609-03:00 gateway rid=07d4d6f29beb S05 POST /api/v1/auth/login -> auth 200 76ms
+2026-12-08T23:45:07.616-03:00 gateway rid=085553ce914e S19 POST /api/v1/admin/products -> inventory 403 4ms

@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:44:28-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-5B1926D1/cancellation",
+    "status": 201,
+    "x-request-id": "77aa6289296e",
+    "content-type": "application/json",
+    "solicitud": "{\"motivo\":\"Cliente cambió de opinión\"}",
+    "respuesta": "{\"anulacionId\":\"ANU-EC242B\",\"pedidoId\":\"DT-5B1926D1\",\"estado\":\"ANULADO\"}"
+  },
+  {
+    "momento": "2026-12-08T23:44:29-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-23717B94/cancellation",
+    "status": 409,
+    "x-request-id": "9b26abfa9fb3",
+    "content-type": "application/json",
+    "solicitud": "{\"motivo\":\"Cliente cambió de opinión\"}",
+    "respuesta": "{\"error\":\"NO_ANULABLE\",\"mensaje\":\"El pedido ya no puede anularse\"}"
+  }
+]

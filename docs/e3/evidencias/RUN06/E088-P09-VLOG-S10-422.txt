@@ -1,0 +1,4 @@
+# rid bbfd57dd182e en backend/logs/20261208-233719/ (consultado 2026-12-08T23:37:36-03:00)
+auth.log: 2026-12-08T23:37:34.625-03:00 auth rid=bbfd57dd182e POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:37:34.633-03:00 gateway rid=bbfd57dd182e S10 POST /api/v1/orders -> orders 422 12ms
+orders.log: 2026-12-08T23:37:34.631-03:00 orders rid=bbfd57dd182e POST /orders 422 2ms

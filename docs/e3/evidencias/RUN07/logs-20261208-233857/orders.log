@@ -1,0 +1,21 @@
+# 2026-12-08T23:38:57-03:00 inicio de orders
+2026-12-08T23:39:06.950-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:39:06.951-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:39:07.019-03:00 orders rid=3500a018ea0f POST /orders 201 70ms
+2026-12-08T23:39:07.104-03:00 orders rid=a205b9c42164 GET /internal/orders/DT-B3D313FA 200 1ms
+2026-12-08T23:39:07.153-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:39:07.164-03:00 orders rid=52fd29c314e3 POST /internal/orders/DT-B3D313FA/payment-approved 200 40ms
+2026-12-08T23:39:09.290-03:00 orders rid=afc6109234e6 POST /orders 201 15ms
+2026-12-08T23:39:09.868-03:00 orders rid=fdc3e2a20ed8 GET /orders 200 1ms
+2026-12-08T23:39:10.551-03:00 orders rid=a690a8614a98 GET /orders/DT-B3D313FA 200 1ms
+2026-12-08T23:39:10.559-03:00 orders rid=3c95a6c49858 GET /orders/DT-3CCB2FE7 200 0ms
+2026-12-08T23:39:13.455-03:00 orders rid=92c0663768f3 GET /orders/DT-B3D313FA 200 1ms
+2026-12-08T23:39:16.214-03:00 orders rid=95b0f760bc3c GET /orders/DT-3CCB2FE7 200 0ms
+2026-12-08T23:39:16.576-03:00 orders rid=0e9719098af9 GET /orders/DT-B3D313FA 404 1ms
+2026-12-08T23:39:17.131-03:00 orders rid=431f9efb1710 GET /orders/DT-B3D313FA 404 0ms
+2026-12-08T23:39:17.144-03:00 orders rid=14759dca32cd GET /orders/DT-B3D313FA 200 0ms
+2026-12-08T23:39:20.051-03:00 orders rid=972efc3a60fb GET /orders/DT-B3D313FA 200 1ms
+2026-12-08T23:39:23.255-03:00 orders rid=3196ffb3f732 GET /orders 200 1ms
+2026-12-08T23:39:34.288-03:00 orders rid=09026e30c27f GET /orders 200 1ms
+2026-12-08T23:39:37.101-03:00 orders rid=8b2e989b62f5 GET /orders/DT-B3D313FA 200 0ms
+2026-12-08T23:39:38.463-03:00 orders rid=2ca2f147fa91 GET /orders/DT-B3D313FA 200 0ms

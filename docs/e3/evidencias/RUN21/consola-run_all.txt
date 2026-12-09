@@ -1,0 +1,18 @@
+
+# 2026-12-08T23:42:13-03:00 suite: run_all.py --reset --seed 
+[run_all 23:42:15] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 23:42:18] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261208-234215
+[run_all 23:42:18] servicios activos. Abre http://localhost:8000
+[run_all 23:42:20] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-08T23:44:46-03:00 suite escribe en la consola: salir
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 23:44:47] todos los servicios detenidos
+
+# 2026-12-08T23:44:47-03:00 suite: run_all.py --reset --seed 
+[run_all 23:44:49] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 23:44:51] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261208-234449
+[run_all 23:44:51] servicios activos. Abre http://localhost:8000
+[run_all 23:44:53] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-08T23:45:07-03:00 suite escribe en la consola: salir
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 23:45:08] todos los servicios detenidos

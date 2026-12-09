@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:40:53-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 401,
+    "x-request-id": "9cb88455e0ef",
+    "content-type": "application/json",
+    "solicitud": "{\"query\":\"{ miHistorial { id } }\"}",
+    "respuesta": "{\"error\":\"NO_AUTENTICADO\",\"mensaje\":\"Se requiere una sesión válida\"}"
+  }
+]

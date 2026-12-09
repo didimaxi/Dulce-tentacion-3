@@ -1,0 +1,5 @@
+# rid 0e9719098af9 en backend/logs/20261208-233857/ (consultado 2026-12-08T23:39:17-03:00)
+auth.log: 2026-12-08T23:39:16.551-03:00 auth rid=0e9719098af9 POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:39:16.579-03:00 gateway rid=0e9719098af9 G01 POST /api/v1/graphql -> graphql 200 31ms
+graphql.log: 2026-12-08T23:39:16.577-03:00 graphql rid=0e9719098af9 POST /graphql 200 21ms
+orders.log: 2026-12-08T23:39:16.576-03:00 orders rid=0e9719098af9 GET /orders/DT-B3D313FA 404 1ms

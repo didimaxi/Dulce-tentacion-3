@@ -1,0 +1,12 @@
+# 2026-12-08T23:10:53-03:00 inicio de inventory con demora 6000 ms
+2026-12-08T23:10:53.908-03:00 inventory FALLA CONTROLADA ACTIVA: cada solicitud se demora 6000 ms (SIMULAR_DEMORA_MS)
+2026-12-08T23:11:05.236-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-08T23:11:05.237-03:00 inventory rid=65de9c4ffe90 GET /products 200 6010ms
+2026-12-08T23:11:10.767-03:00 inventory rid=8a162739f4ff GET /products 200 6002ms
+2026-12-08T23:11:16.320-03:00 inventory rid=882970664583 GET /products 200 6008ms
+2026-12-08T23:11:21.854-03:00 inventory rid=012a44861134 GET /products 200 6008ms
+2026-12-08T23:11:27.385-03:00 inventory rid=ebfab3085109 GET /products 200 6003ms
+2026-12-08T23:11:32.924-03:00 inventory rid=50ed0115598b GET /products 200 6011ms
+2026-12-08T23:11:38.456-03:00 inventory rid=8854c65b511d GET /products 200 6006ms
+2026-12-08T23:11:44.001-03:00 inventory rid=ad8192c603c9 GET /products 200 6001ms
+2026-12-08T23:11:48.313-03:00 inventory rid=53f85320a430 GET /products 200 6014ms

@@ -1,0 +1,42 @@
+[
+  {
+    "momento": "2026-12-08T23:44:14-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/register",
+    "status": 400,
+    "x-request-id": "0558a9183b37",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"error\":\"VALIDACION\",\"mensaje\":\"Datos inválidos: nombreCompleto, direccion, comuna, provincia, region, telefono, fechaNacimiento, sexo, correo\",\"campos\":[\"nombreCompleto\",\"direccion\",\"comuna\",\"provincia\",\"region\",\"telefono\",\"fechaNacimiento\",\"sexo\",\"correo\"]}"
+  },
+  {
+    "momento": "2026-12-08T23:44:15-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/register",
+    "status": 201,
+    "x-request-id": "49beec5568b8",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"id\":\"USR-BA8389C2\",\"correo\":\"nuevo.e3@ejemplo.cl\",\"estado\":\"PENDIENTE_VERIFICACION\"}"
+  },
+  {
+    "momento": "2026-12-08T23:44:15-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/verify-email",
+    "status": 200,
+    "x-request-id": "338a77b2bb7e",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"estado\":\"ACTIVO\"}"
+  },
+  {
+    "momento": "2026-12-08T23:44:19-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/register",
+    "status": 409,
+    "x-request-id": "b4d7ac9f5178",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"error\":\"CLIENTE_EXISTE\",\"mensaje\":\"El RUN o el correo ya están registrados\"}"
+  }
+]

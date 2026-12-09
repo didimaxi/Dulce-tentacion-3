@@ -1,0 +1,4 @@
+# rid 8e78d822f2c4 en backend/logs/20261208-233857/ (consultado 2026-12-08T23:39:35-03:00)
+auth.log: 2026-12-08T23:39:35.169-03:00 auth rid=8e78d822f2c4 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:39:35.182-03:00 gateway rid=8e78d822f2c4 G01 POST /api/v1/graphql -> graphql 200 15ms
+graphql.log: 2026-12-08T23:39:35.180-03:00 graphql rid=8e78d822f2c4 POST /graphql 200 6ms

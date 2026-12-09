@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\pruebas-e2e\e2e.py", line 83, in ejecutar_run
+    R = B.PRUEBAS[p](c)
+  File "C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\pruebas-e2e\e2e_bloques.py", line 590, in P13
+    r = fetch_js(pg, f"/api/v1/payments/sandbox/{c.datos['PAG_P11']}/aprobar", "POST")
+                                                 ~~~~~~~^^^^^^^^^^^
+KeyError: 'PAG_P11'

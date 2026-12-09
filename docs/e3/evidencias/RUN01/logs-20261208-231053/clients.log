@@ -1,0 +1,14 @@
+# 2026-12-08T23:10:53-03:00 inicio de clients
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 166, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto
+2026-12-08T23:10:56.863-03:00 clients secreto ref=clients_in origen=env
+2026-12-08T23:10:56.869-03:00 clients rid=aa7d3f35f236 POST /internal/clients 201 7ms
+2026-12-08T23:10:56.973-03:00 clients rid=0dbe2860db7e POST /internal/clients 201 6ms

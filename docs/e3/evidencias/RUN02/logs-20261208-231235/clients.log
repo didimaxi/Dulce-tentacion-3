@@ -1,0 +1,4 @@
+# 2026-12-08T23:12:35-03:00 inicio de clients
+2026-12-08T23:12:38.654-03:00 clients secreto ref=clients_in origen=env
+2026-12-08T23:12:38.660-03:00 clients rid=5aa0e1bd6c4e POST /internal/clients 201 8ms
+2026-12-08T23:12:38.749-03:00 clients rid=0daee9226188 POST /internal/clients 201 5ms

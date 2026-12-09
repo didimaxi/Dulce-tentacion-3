@@ -1,0 +1,29 @@
+# 2026-12-08T23:40:57-03:00 inicio de orders
+2026-12-08T23:41:06.382-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:41:06.382-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:41:06.447-03:00 orders rid=b9e7898d8ea3 POST /orders 201 67ms
+2026-12-08T23:41:06.525-03:00 orders rid=d28367633546 GET /internal/orders/DT-4DC2F1A4 200 1ms
+2026-12-08T23:41:06.577-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:41:06.594-03:00 orders rid=f28a6443c408 POST /internal/orders/DT-4DC2F1A4/payment-approved 200 45ms
+2026-12-08T23:41:09.948-03:00 orders rid=97d81128aa83 POST /orders 201 27ms
+2026-12-08T23:41:09.967-03:00 orders rid=1a6d90434c6a GET /internal/orders/DT-3CACFA69 200 0ms
+2026-12-08T23:41:10.017-03:00 orders rid=6af6a3add806 POST /internal/orders/DT-3CACFA69/payment-approved 200 29ms
+2026-12-08T23:41:12.150-03:00 orders rid=1de94cfd5ce6 POST /orders 201 14ms
+2026-12-08T23:41:14.866-03:00 orders rid=46a3fc4fe33c GET /admin/orders 200 1ms
+2026-12-08T23:41:14.956-03:00 orders rid=82c3681de385 GET /orders/DT-4DC2F1A4 200 1ms
+2026-12-08T23:41:15.029-03:00 orders rid=82c3681de385 GET /orders/DT-3CACFA69 200 1ms
+2026-12-08T23:41:15.689-03:00 orders rid=7438435ee507 PUT /admin/orders/DT-4DC2F1A4/status 200 2ms
+2026-12-08T23:41:15.702-03:00 orders rid=8c56ffeb2299 GET /admin/orders 200 1ms
+2026-12-08T23:41:15.729-03:00 orders rid=c58e198c84a4 GET /orders/DT-3CACFA69 200 0ms
+2026-12-08T23:41:17.288-03:00 orders rid=79947157b0db GET /orders/DT-4DC2F1A4 200 0ms
+2026-12-08T23:41:17.347-03:00 orders rid=116c83fe6a24 GET /admin/orders 200 1ms
+2026-12-08T23:41:17.398-03:00 orders rid=ba95881a1766 GET /orders/DT-4DC2F1A4 200 1ms
+2026-12-08T23:41:17.680-03:00 orders rid=11fe78cb45dd GET /admin/orders/DT-4DC2F1A4/dispatch-order 200 10ms
+2026-12-08T23:41:18.851-03:00 orders rid=68d1e86ceca2 GET /orders 200 1ms
+2026-12-08T23:41:26.008-03:00 orders rid=75b5c330c1aa GET /orders/DT-4DC2F1A4 200 1ms
+2026-12-08T23:41:33.035-03:00 orders rid=b15af6503958 GET /orders/DT-3CACFA69 200 0ms
+2026-12-08T23:41:35.971-03:00 orders rid=e9a12d71f441 GET /orders/DT-3CACFA69 200 1ms
+2026-12-08T23:41:36.898-03:00 orders rid=6dff6c0135cb PUT /admin/orders/DT-3CACFA69/status 409 1ms
+2026-12-08T23:41:36.910-03:00 orders rid=1523cef0b69d GET /admin/orders/DT-7ADB760B/dispatch-order 409 0ms
+2026-12-08T23:41:36.922-03:00 orders rid=f05952e18757 GET /orders/DT-3CACFA69 200 0ms
+2026-12-08T23:41:39.995-03:00 orders rid=3c518d18ff00 GET /orders/DT-3CACFA69 200 1ms

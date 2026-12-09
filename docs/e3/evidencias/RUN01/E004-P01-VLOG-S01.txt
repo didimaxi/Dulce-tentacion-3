@@ -1,0 +1,3 @@
+# rid 1bba34b7119f en backend/logs/20261208-231022/ (consultado 2026-12-08T23:10:30-03:00)
+gateway.log: 2026-12-08T23:10:29.603-03:00 gateway rid=1bba34b7119f S01 GET /api/v1/products -> inventory 200 4ms
+inventory.log: 2026-12-08T23:10:29.602-03:00 inventory rid=1bba34b7119f GET /products 200 1ms

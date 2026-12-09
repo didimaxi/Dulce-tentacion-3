@@ -1,0 +1,4 @@
+# rid 7438435ee507 en backend/logs/20261208-234057/ (consultado 2026-12-08T23:41:23-03:00)
+auth.log: 2026-12-08T23:41:15.683-03:00 auth rid=7438435ee507 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:41:15.690-03:00 gateway rid=7438435ee507 S32 PUT /api/v1/admin/orders/DT-4DC2F1A4/status -> orders 200 9ms
+orders.log: 2026-12-08T23:41:15.689-03:00 orders rid=7438435ee507 PUT /admin/orders/DT-4DC2F1A4/status 200 2ms

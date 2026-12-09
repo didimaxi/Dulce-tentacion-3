@@ -1,0 +1,4 @@
+# rid c3315bbec8f1 en backend/logs/20261208-233719/ (consultado 2026-12-08T23:38:20-03:00)
+auth.log: 2026-12-08T23:38:20.310-03:00 auth rid=c3315bbec8f1 POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:38:20.316-03:00 gateway rid=c3315bbec8f1 S16b POST /api/v1/payments/sandbox/PAG-19205A07/aprobar -> payments 200 9ms
+payments.log: 2026-12-08T23:38:20.315-03:00 payments rid=c3315bbec8f1 POST /sandbox/PAG-19205A07/aprobar 200 0ms

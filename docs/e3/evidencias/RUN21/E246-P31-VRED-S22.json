@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:44:38-03:00",
+    "metodo": "PUT",
+    "ruta": "/api/v1/admin/products/17/availability",
+    "status": 200,
+    "x-request-id": "a01671f8737b",
+    "content-type": "application/json",
+    "solicitud": "{\"disponible\":false,\"stock\":20}",
+    "respuesta": "{\"id\":17,\"disponible\":false,\"stock\":20}"
+  }
+]

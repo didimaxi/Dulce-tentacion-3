@@ -1,0 +1,13 @@
+# 2026-12-08T23:10:53-03:00 inicio de gateway
+2026-12-08T23:10:54.017-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:10:59.223-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:11:04.237-03:00 gateway rid=65de9c4ffe90 S01 GET /api/v1/products -> inventory 504 5014ms
+2026-12-08T23:11:09.774-03:00 gateway rid=8a162739f4ff S01 GET /api/v1/products -> inventory 504 5012ms
+2026-12-08T23:11:15.327-03:00 gateway rid=882970664583 S01 GET /api/v1/products -> inventory 504 5018ms
+2026-12-08T23:11:20.858-03:00 gateway rid=012a44861134 S01 GET /api/v1/products -> inventory 504 5015ms
+2026-12-08T23:11:26.390-03:00 gateway rid=ebfab3085109 S01 GET /api/v1/products -> inventory 504 5012ms
+2026-12-08T23:11:31.927-03:00 gateway rid=50ed0115598b S01 GET /api/v1/products -> inventory 504 5017ms
+2026-12-08T23:11:37.466-03:00 gateway rid=8854c65b511d S01 GET /api/v1/products -> inventory 504 5019ms
+2026-12-08T23:11:42.294-03:00 gateway rid=155ab1d5063e S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:11:43.006-03:00 gateway rid=ad8192c603c9 S01 GET /api/v1/products -> inventory 504 5009ms
+2026-12-08T23:11:47.307-03:00 gateway rid=53f85320a430 S01 GET /api/v1/products -> inventory 504 5011ms

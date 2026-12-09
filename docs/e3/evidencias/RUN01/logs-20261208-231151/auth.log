@@ -1,0 +1,7 @@
+# 2026-12-08T23:11:51-03:00 inicio de auth
+2026-12-08T23:11:54.915-03:00 auth secreto ref=auth_in origen=env
+2026-12-08T23:11:54.979-03:00 auth rid=65f7c81abc61 POST /internal/usuarios 201 65ms
+2026-12-08T23:11:55.075-03:00 auth rid=2dbf3dac6341 POST /internal/usuarios 201 63ms
+2026-12-08T23:11:55.167-03:00 auth rid=82e7c781519d POST /internal/usuarios 201 63ms
+2026-12-08T23:11:55.241-03:00 auth rid=16ca792fbe44 POST /internal/usuarios 201 65ms
+2026-12-08T23:11:55.330-03:00 auth rid=06af6f7c5f99 POST /internal/usuarios 201 63ms

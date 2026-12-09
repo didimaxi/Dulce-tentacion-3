@@ -1,0 +1,3 @@
+# rid 6fdb1d0495a8 en backend/logs/20261208-234057/ (consultado 2026-12-08T23:41:33-03:00)
+auth.log: 2026-12-08T23:41:33.022-03:00 auth rid=6fdb1d0495a8 POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:41:33.024-03:00 gateway rid=6fdb1d0495a8 S32 PUT /api/v1/admin/orders/DT-3CACFA69/status -> orders 403 5ms

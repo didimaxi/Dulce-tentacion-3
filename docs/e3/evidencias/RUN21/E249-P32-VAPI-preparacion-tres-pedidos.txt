@@ -1,0 +1,23 @@
+# e3_verificar crear-pedido 2026-12-08T23:44:55-03:00 base=http://localhost:8000
+# 2026-12-08T23:44:58-03:00 login cliente1@ejemplo.cl: 200 rid=7e03b3bd0473
+# POST S10 -> 201 rid=1336d1758327
+pedido creado: DT-518FF8C8 total 18900
+# POST S14 -> 201 rid=ca0d279a6f53
+# POST S16b aprobar PAG-9BB9523D -> 200 rid=eae634bca3ff
+listo: DT-518FF8C8
+
+# e3_verificar crear-pedido 2026-12-08T23:44:59-03:00 base=http://localhost:8000
+# 2026-12-08T23:45:01-03:00 login cliente2@ejemplo.cl: 200 rid=c00a77b08746
+# POST S10 -> 201 rid=5602ce66306b
+pedido creado: DT-9DF9FF6F total 5000
+# POST S14 -> 201 rid=3803ac4175a6
+# POST S16b aprobar PAG-AF822FB6 -> 200 rid=908545a3e3f1
+listo: DT-9DF9FF6F
+
+# e3_verificar crear-pedido 2026-12-08T23:45:02-03:00 base=http://localhost:8000
+# 2026-12-08T23:45:04-03:00 login cliente1@ejemplo.cl: 200 rid=d795c0fbd964
+# POST S10 -> 201 rid=2c557136a100
+pedido creado: DT-542664D7 total 5400
+# POST S14 -> 201 rid=60481b94f008
+# POST S16b aprobar PAG-2523FF15 -> 200 rid=1ddb0dc4c78c
+listo: DT-542664D7

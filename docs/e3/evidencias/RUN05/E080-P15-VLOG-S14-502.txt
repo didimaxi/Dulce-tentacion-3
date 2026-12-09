@@ -1,0 +1,3 @@
+# rid 32344df831dc en backend/logs/20261208-233058/ (consultado 2026-12-08T23:36:59-03:00)
+auth.log: 2026-12-08T23:36:55.826-03:00 auth rid=32344df831dc POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:36:57.867-03:00 gateway rid=32344df831dc S14 POST /api/v1/orders/DT-2AB9CC26/payments -> payments 502 2044ms

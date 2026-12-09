@@ -1,0 +1,5 @@
+# rid 07d1b3c1680b en backend/logs/20261208-233719/ (consultado 2026-12-08T23:37:47-03:00)
+auth.log: 2026-12-08T23:37:45.290-03:00 auth rid=07d1b3c1680b POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:37:45.386-03:00 gateway rid=07d1b3c1680b S10 POST /api/v1/orders -> orders 409 99ms
+inventory.log: 2026-12-08T23:37:45.382-03:00 inventory rid=07d1b3c1680b POST /reservations 409 1ms
+orders.log: 2026-12-08T23:37:45.384-03:00 orders rid=07d1b3c1680b POST /orders 409 88ms

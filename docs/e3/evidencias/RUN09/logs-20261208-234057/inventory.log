@@ -1,0 +1,16 @@
+# 2026-12-08T23:40:57-03:00 inicio de inventory
+2026-12-08T23:41:03.353-03:00 inventory secreto ref=inventory_in origen=env
+2026-12-08T23:41:03.354-03:00 inventory rid=06ae0c0f9889 GET /products 200 2ms
+2026-12-08T23:41:06.443-03:00 inventory rid=b9e7898d8ea3 POST /reservations 201 3ms
+2026-12-08T23:41:06.574-03:00 inventory rid=f28a6443c408 POST /reservations/DT-4DC2F1A4/commit 200 3ms
+2026-12-08T23:41:09.945-03:00 inventory rid=97d81128aa83 POST /reservations 201 3ms
+2026-12-08T23:41:09.999-03:00 inventory rid=6af6a3add806 POST /reservations/DT-3CACFA69/commit 200 2ms
+2026-12-08T23:41:12.147-03:00 inventory rid=1de94cfd5ce6 POST /reservations 201 2ms
+2026-12-08T23:41:12.837-03:00 inventory rid=21cc9cc826f7 GET /products 200 1ms
+2026-12-08T23:41:14.986-03:00 inventory rid=82c3681de385 GET /products/batch 200 1ms
+2026-12-08T23:41:15.048-03:00 inventory rid=82c3681de385 GET /products/batch 200 1ms
+2026-12-08T23:41:15.738-03:00 inventory rid=c58e198c84a4 GET /products/batch 200 0ms
+2026-12-08T23:41:17.429-03:00 inventory rid=ba95881a1766 GET /products/batch 200 0ms
+2026-12-08T23:41:18.861-03:00 inventory rid=68d1e86ceca2 GET /products/batch 200 0ms
+2026-12-08T23:41:18.879-03:00 inventory rid=68d1e86ceca2 GET /products/batch 200 0ms
+2026-12-08T23:41:36.340-03:00 inventory rid=e4a070849c8f GET /products 200 1ms

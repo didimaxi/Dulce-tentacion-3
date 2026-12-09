@@ -1,0 +1,3 @@
+# rid d136ce2add64 en backend/logs/20261208-233022/ (consultado 2026-12-08T23:30:39-03:00)
+auth.log: 2026-12-08T23:30:38.175-03:00 auth rid=d136ce2add64 POST /login 401 64ms
+gateway.log: 2026-12-08T23:30:38.177-03:00 gateway rid=d136ce2add64 S05 POST /api/v1/auth/login -> auth 401 68ms

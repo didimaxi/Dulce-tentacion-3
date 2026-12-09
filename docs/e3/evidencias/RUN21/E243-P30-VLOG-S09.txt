@@ -1,0 +1,4 @@
+# rid bdb0f2d9a6d7 en backend/logs/20261208-234215/ (consultado 2026-12-08T23:44:37-03:00)
+auth.log: 2026-12-08T23:44:36.216-03:00 auth rid=bdb0f2d9a6d7 POST /introspect 200 1ms
+clients.log: 2026-12-08T23:44:36.222-03:00 clients rid=bdb0f2d9a6d7 PUT /clients/USR-CA1A643A 200 3ms
+gateway.log: 2026-12-08T23:44:36.224-03:00 gateway rid=bdb0f2d9a6d7 S09 PUT /api/v1/clients/me -> clients 200 11ms

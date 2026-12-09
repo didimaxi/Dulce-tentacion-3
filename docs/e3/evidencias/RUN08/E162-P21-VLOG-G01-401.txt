@@ -1,0 +1,2 @@
+# rid 9cb88455e0ef en backend/logs/20261208-233942/ (consultado 2026-12-08T23:40:53-03:00)
+gateway.log: 2026-12-08T23:40:53.266-03:00 gateway rid=9cb88455e0ef G01 POST /api/v1/graphql -> graphql 401 0ms

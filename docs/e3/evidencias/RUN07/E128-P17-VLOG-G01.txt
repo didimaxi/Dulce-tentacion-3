@@ -1,0 +1,9 @@
+# rid fdc3e2a20ed8 en backend/logs/20261208-233857/ (consultado 2026-12-08T23:39:10-03:00)
+auth.log: 2026-12-08T23:39:09.792-03:00 auth rid=fdc3e2a20ed8 POST /introspect 200 0ms
+gateway.log: 2026-12-08T23:39:09.931-03:00 gateway rid=fdc3e2a20ed8 G01 POST /api/v1/graphql -> graphql 200 141ms
+graphql.log: 2026-12-08T23:39:09.929-03:00 graphql rid=fdc3e2a20ed8 POST /graphql 200 132ms
+inventory.log: 2026-12-08T23:39:09.878-03:00 inventory rid=fdc3e2a20ed8 GET /products/batch 200 1ms
+inventory.log: 2026-12-08T23:39:09.897-03:00 inventory rid=fdc3e2a20ed8 GET /products/batch 200 0ms
+orders.log: 2026-12-08T23:39:09.868-03:00 orders rid=fdc3e2a20ed8 GET /orders 200 1ms
+payments.log: 2026-12-08T23:39:09.888-03:00 payments rid=fdc3e2a20ed8 GET /orders/DT-3CCB2FE7/payments 404 1ms
+payments.log: 2026-12-08T23:39:09.928-03:00 payments rid=fdc3e2a20ed8 GET /orders/DT-B3D313FA/payments 200 0ms

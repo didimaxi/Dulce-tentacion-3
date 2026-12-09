@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:45:04-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/reports/sales?desde=2026-12-02&hasta=2026-12-08&agruparPor=dia",
+    "status": 200,
+    "x-request-id": "9e2abf690d4e",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "[{\"periodo\":\"2026-12-08\",\"ventas\":29300,\"unidades\":6}]"
+  },
+  {
+    "momento": "2026-12-08T23:45:05-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/reports/sales?desde=2026-12-08&hasta=2026-11-08&agruparPor=dia",
+    "status": 400,
+    "x-request-id": "43c5c6b8ee94",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"RANGO_INVALIDO\",\"mensaje\":\"El rango debe ser válido y no superar 366 días\"}"
+  }
+]

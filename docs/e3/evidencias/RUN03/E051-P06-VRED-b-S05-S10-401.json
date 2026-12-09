@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:14:09-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/auth/login",
+    "status": 200,
+    "x-request-id": "47132fe79773",
+    "content-type": "application/json",
+    "solicitud": "(omitido: contiene la clave)",
+    "respuesta": "{\"usuario\":{\"id\":\"USR-355B258B\",\"nombre\":\"María Pérez Soto\",\"roles\":[\"cliente\"]},\"expiraEn\":900}"
+  },
+  {
+    "momento": "2026-12-08T23:30:11-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders",
+    "status": 401,
+    "x-request-id": "c94a3d6ee2a0",
+    "content-type": "application/json",
+    "solicitud": "{\"tipoEntrega\":\"despacho\",\"items\":[{\"productoId\":1,\"cantidad\":1}],\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\"}",
+    "respuesta": "{\"error\":\"NO_AUTENTICADO\",\"mensaje\":\"Se requiere una sesión válida\"}"
+  }
+]

@@ -1,0 +1,36 @@
+# 2026-12-08T23:30:58-03:00 inicio de orders
+2026-12-08T23:31:10.009-03:00 orders secreto ref=orders_in origen=env
+2026-12-08T23:31:10.010-03:00 orders rid=b495a2e13422 GET /orders 200 2ms
+2026-12-08T23:32:04.943-03:00 orders rid=87ef5d4faa74 GET /orders 200 0ms
+2026-12-08T23:34:00.241-03:00 orders rid=0bce1651c903 GET /orders 200 0ms
+2026-12-08T23:35:01.684-03:00 orders secreto ref=inventory_in origen=env
+2026-12-08T23:35:01.760-03:00 orders rid=a8ef9f46e014 POST /orders 201 77ms
+2026-12-08T23:35:05.278-03:00 orders rid=af16d6925a69 GET /orders 200 1ms
+2026-12-08T23:35:08.862-03:00 orders rid=e2bddb62342b GET /orders/DT-D13507F7 200 1ms
+2026-12-08T23:35:15.650-03:00 orders rid=e259d72ccfd6 GET /internal/orders/DT-D13507F7 200 1ms
+2026-12-08T23:35:16.483-03:00 orders rid=962a83692380 GET /orders/DT-D13507F7 200 1ms
+2026-12-08T23:35:27.213-03:00 orders rid=d97a9539b9e4 GET /orders/DT-D13507F7 200 0ms
+2026-12-08T23:35:27.295-03:00 orders rid=441aeffa60e1 GET /internal/orders/DT-D13507F7 200 1ms
+2026-12-08T23:35:30.235-03:00 orders rid=7b13022f9620 GET /orders/DT-D13507F7 200 1ms
+2026-12-08T23:35:36.996-03:00 orders secreto ref=clients_in origen=env
+2026-12-08T23:35:37.015-03:00 orders rid=2258445ab698 POST /internal/orders/DT-D13507F7/payment-approved 200 60ms
+2026-12-08T23:35:37.042-03:00 orders rid=7ea1adbb17a6 GET /orders/DT-D13507F7 200 1ms
+2026-12-08T23:36:22.906-03:00 orders rid=bdb18c1845d3 POST /orders 201 24ms
+2026-12-08T23:36:24.473-03:00 orders rid=b1e841ddcb99 GET /internal/orders/DT-2A978D8A 200 0ms
+2026-12-08T23:36:28.824-03:00 orders rid=7b08c0ccfc30 GET /orders/DT-2A978D8A 200 1ms
+2026-12-08T23:36:35.126-03:00 orders rid=8ed0b036a57d GET /orders/DT-2A978D8A 200 0ms
+2026-12-08T23:36:35.163-03:00 orders rid=9f08e74d0b7c GET /orders/DT-2A978D8A 200 0ms
+2026-12-08T23:36:38.226-03:00 orders rid=03d24cb70849 GET /orders/DT-2A978D8A 200 1ms
+2026-12-08T23:36:51.287-03:00 orders rid=c3e0a6710153 POST /orders 201 24ms
+2026-12-08T23:36:58.884-03:00 orders rid=ab88ffc6632f GET /orders/DT-2AB9CC26 200 0ms
+2026-12-08T23:37:06.572-03:00 orders rid=326fafda8c25 GET /orders 200 4ms
+2026-12-08T23:37:09.019-03:00 orders rid=75f464d80d7e GET /orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:09.177-03:00 orders rid=eee8b51a955a GET /internal/orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:11.643-03:00 orders rid=40d8eb3126ed GET /orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:11.786-03:00 orders rid=f8ae6eb1b88c POST /internal/orders/DT-2AB9CC26/payment-approved 200 48ms
+2026-12-08T23:37:11.814-03:00 orders rid=4bb70fdf1a47 GET /orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:11.930-03:00 orders rid=cd15a4b34326 GET /orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:14.784-03:00 orders rid=a90565c524c4 GET /orders/DT-2AB9CC26 200 1ms
+2026-12-08T23:37:15.932-03:00 orders rid=8204ced6459b POST /orders 201 20ms
+2026-12-08T23:37:15.951-03:00 orders rid=00c03d63c1a6 GET /internal/orders/DT-D69746F0 200 1ms
+2026-12-08T23:37:16.032-03:00 orders rid=39b5ba192778 GET /orders/DT-D69746F0 200 1ms

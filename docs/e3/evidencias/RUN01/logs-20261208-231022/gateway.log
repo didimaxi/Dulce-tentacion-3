@@ -1,0 +1,21 @@
+# 2026-12-08T23:10:22-03:00 inicio de gateway
+2026-12-08T23:10:23.737-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:10:28.900-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:10:28.908-03:00 gateway rid=c2e5739a879c S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:10:29.598-03:00 gateway rid=7e2addb129d2 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:10:29.603-03:00 gateway rid=1bba34b7119f S01 GET /api/v1/products -> inventory 200 4ms
+2026-12-08T23:10:30.279-03:00 gateway secreto ref=auth_in origen=env
+2026-12-08T23:10:30.346-03:00 gateway rid=40f12c477918 S05 POST /api/v1/auth/login -> auth 200 67ms
+2026-12-08T23:10:30.360-03:00 gateway rid=e6311e009b5d S18 GET /api/v1/admin/products -> inventory 200 8ms
+2026-12-08T23:10:33.465-03:00 gateway rid=13e381e3b860 S05 POST /api/v1/auth/login -> auth 200 65ms
+2026-12-08T23:10:33.475-03:00 gateway rid=1d77752ec45b S18 GET /api/v1/admin/products -> inventory 200 7ms
+2026-12-08T23:10:36.232-03:00 gateway rid=c7011a8e067f S05 POST /api/v1/auth/login -> auth 200 65ms
+2026-12-08T23:10:36.248-03:00 gateway rid=4aae297c9884 S22 PUT /api/v1/admin/products/17/availability -> inventory 200 14ms
+2026-12-08T23:10:36.355-03:00 gateway rid=dfcf88dbb556 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:10:36.360-03:00 gateway rid=2159d8f20abe S01 GET /api/v1/products -> inventory 200 4ms
+2026-12-08T23:10:40.467-03:00 gateway rid=14a373492834 S05 POST /api/v1/auth/login -> auth 200 66ms
+2026-12-08T23:10:40.481-03:00 gateway rid=6d1311e3892e S22 PUT /api/v1/admin/products/17/availability -> inventory 200 12ms
+2026-12-08T23:10:43.744-03:00 gateway rid=2c9f512e5681 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:10:45.776-03:00 gateway rid=54174e9b1240 S01 GET /api/v1/products -> inventory 502 2031ms
+2026-12-08T23:10:50.519-03:00 gateway rid=8ef03988f8d8 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:10:50.560-03:00 gateway rid=68c7c39f6a7c S01 GET /api/v1/products -> inventory 200 7ms

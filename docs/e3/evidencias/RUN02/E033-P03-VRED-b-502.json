@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:12:27-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/products?page=1&limit=50",
+    "status": 502,
+    "x-request-id": "a2127af2ae71",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"SERVICIO_NO_DISPONIBLE\",\"mensaje\":\"El servicio no responde\"}"
+  }
+]

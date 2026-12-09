@@ -1,0 +1,5 @@
+# rid 77aa6289296e en backend/logs/20261208-234215/ (consultado 2026-12-08T23:44:29-03:00)
+auth.log: 2026-12-08T23:44:27.982-03:00 auth rid=77aa6289296e POST /introspect 200 1ms
+gateway.log: 2026-12-08T23:44:28.003-03:00 gateway rid=77aa6289296e S13 POST /api/v1/orders/DT-5B1926D1/cancellation -> orders 201 24ms
+inventory.log: 2026-12-08T23:44:27.998-03:00 inventory rid=77aa6289296e POST /reservations/DT-5B1926D1/release 200 3ms
+orders.log: 2026-12-08T23:44:28.001-03:00 orders rid=77aa6289296e POST /orders/DT-5B1926D1/cancellation 201 15ms

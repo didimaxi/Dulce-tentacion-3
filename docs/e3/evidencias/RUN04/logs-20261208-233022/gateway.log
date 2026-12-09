@@ -1,0 +1,24 @@
+# 2026-12-08T23:30:22-03:00 inicio de gateway
+2026-12-08T23:30:23.726-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:30:28.792-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:30:28.800-03:00 gateway rid=c9c5b97ad512 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:30:29.464-03:00 gateway rid=c2a0a7dbe8f7 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:29.471-03:00 gateway rid=b40d30579049 S01 GET /api/v1/products -> inventory 200 6ms
+2026-12-08T23:30:31.126-03:00 gateway secreto ref=auth_in origen=env
+2026-12-08T23:30:31.208-03:00 gateway rid=81669668a77b S05 POST /api/v1/auth/login -> auth 200 82ms
+2026-12-08T23:30:31.216-03:00 gateway rid=ea9c81909479 S06 GET /api/v1/auth/me -> gateway 200 4ms
+2026-12-08T23:30:33.261-03:00 gateway rid=d994fbeedfc5 S06 GET /api/v1/auth/me -> gateway 200 8ms
+2026-12-08T23:30:33.263-03:00 gateway rid=37338223a031 S01 GET /api/v1/products -> inventory 200 7ms
+2026-12-08T23:30:35.636-03:00 gateway rid=dd70b06a5c84 S07 POST /api/v1/auth/logout -> gateway 204 12ms
+2026-12-08T23:30:36.419-03:00 gateway rid=0cbcf03ce0bb S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:36.426-03:00 gateway rid=bbf202f5c471 S01 GET /api/v1/products -> inventory 200 5ms
+2026-12-08T23:30:38.177-03:00 gateway rid=d136ce2add64 S05 POST /api/v1/auth/login -> auth 401 68ms
+2026-12-08T23:30:39.395-03:00 gateway rid=92cd4dd99b4c S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:39.616-03:00 gateway rid=68df750844e3 S05 POST /api/v1/auth/login -> auth 200 72ms
+2026-12-08T23:30:39.687-03:00 gateway rid=30b6b1c5353c S05 POST /api/v1/auth/login -> auth 200 67ms
+2026-12-08T23:30:39.878-03:00 gateway rid=6804430a5bb9 S06 GET /api/v1/auth/me -> gateway 200 6ms
+2026-12-08T23:30:39.880-03:00 gateway rid=5b50a23c9540 S01 GET /api/v1/products -> inventory 200 6ms
+2026-12-08T23:30:41.403-03:00 gateway rid=0844bef98828 S07 POST /api/v1/auth/logout -> gateway 204 12ms
+2026-12-08T23:30:41.406-03:00 gateway rid=86ad92609b84 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:42.979-03:00 gateway rid=f8507b0df877 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:42.985-03:00 gateway rid=d699ddce1e1b S01 GET /api/v1/products -> inventory 200 5ms

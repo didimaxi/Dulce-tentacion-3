@@ -1,0 +1,4 @@
+# rid 0844bef98828 en backend/logs/20261208-233022/ (consultado 2026-12-08T23:30:54-03:00)
+auth.log: 2026-12-08T23:30:41.393-03:00 auth rid=0844bef98828 POST /introspect 200 0ms
+auth.log: 2026-12-08T23:30:41.401-03:00 auth rid=0844bef98828 POST /logout 200 5ms
+gateway.log: 2026-12-08T23:30:41.403-03:00 gateway rid=0844bef98828 S07 POST /api/v1/auth/logout -> gateway 204 12ms

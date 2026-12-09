@@ -1,0 +1,40 @@
+# 2026-12-08T23:37:19-03:00 inicio de payments
+2026-12-08T23:37:57.455-03:00 payments secreto ref=payments_in origen=env
+2026-12-08T23:37:57.456-03:00 payments rid=d345c8576229 GET /orders/DT-E9DA0628/payments 404 2ms
+2026-12-08T23:38:07.151-03:00 payments secreto ref=orders_in origen=env
+2026-12-08T23:38:07.211-03:00 payments rid=d120015c8e3f POST /orders/DT-E9DA0628/payments 201 60ms
+2026-12-08T23:38:07.287-03:00 payments rid=aac2fd240c1c GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:07.542-03:00 payments rid=6338f83931f1 POST /sandbox/PAG-19205A07/aprobar 200 66ms
+2026-12-08T23:38:07.560-03:00 payments rid=10bd62430e61 GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:08.513-03:00 payments rid=ddaae808d296 GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:13.240-03:00 payments rid=a47a691eb7bf GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:14.115-03:00 payments rid=f0fcec4d45d2 GET /orders/DT-21467B5E/payments 404 1ms
+2026-12-08T23:38:14.135-03:00 payments rid=f0fcec4d45d2 GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:17.800-03:00 payments rid=8106265d8fc2 GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:18.563-03:00 payments rid=0e34315dc987 POST /orders/DT-21467B5E/payments 201 19ms
+2026-12-08T23:38:18.641-03:00 payments rid=6c06bc62afdd GET /orders/DT-21467B5E/payments 200 1ms
+2026-12-08T23:38:19.806-03:00 payments rid=58382ffe90cd POST /orders/DT-21467B5E/payments 201 13ms
+2026-12-08T23:38:19.888-03:00 payments rid=282343331df3 GET /orders/DT-21467B5E/payments 200 1ms
+2026-12-08T23:38:20.027-03:00 payments rid=dfc492663a93 POST /sandbox/PAG-65CC569E/aprobar 200 67ms
+2026-12-08T23:38:20.044-03:00 payments rid=cb524bc8ca65 GET /orders/DT-21467B5E/payments 200 1ms
+2026-12-08T23:38:20.315-03:00 payments rid=c3315bbec8f1 POST /sandbox/PAG-19205A07/aprobar 200 0ms
+2026-12-08T23:38:23.290-03:00 payments rid=6b722022ba12 GET /orders/DT-21467B5E/payments 200 0ms
+2026-12-08T23:38:26.181-03:00 payments rid=48fa10950207 GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:30.308-03:00 payments rid=14ddcc7be2a3 POST /orders/DT-1313712C/payments 201 16ms
+2026-12-08T23:38:30.401-03:00 payments rid=a2e82bf8ce13 GET /orders/DT-1313712C/payments 200 0ms
+2026-12-08T23:38:30.487-03:00 payments rid=0b4862ea5bf2 POST /sandbox/PAG-F8EFB5D0/rechazar 200 11ms
+2026-12-08T23:38:30.506-03:00 payments rid=9b334d3ff8d1 GET /orders/DT-1313712C/payments 200 0ms
+2026-12-08T23:38:30.544-03:00 payments rid=aa848e39cb2c GET /orders/DT-1313712C/payments 200 0ms
+2026-12-08T23:38:33.691-03:00 payments rid=8dfb3c3b951d GET /orders/DT-1313712C/payments 200 0ms
+# 2026-12-08T23:38:44-03:00 inicio de payments
+2026-12-08T23:38:50.161-03:00 payments secreto ref=payments_in origen=env
+2026-12-08T23:38:50.162-03:00 payments rid=48be6de3643b GET /orders/DT-1BA2C8C4/payments 404 2ms
+2026-12-08T23:38:50.180-03:00 payments rid=48be6de3643b GET /orders/DT-1313712C/payments 200 0ms
+2026-12-08T23:38:50.212-03:00 payments rid=48be6de3643b GET /orders/DT-21467B5E/payments 200 0ms
+2026-12-08T23:38:50.230-03:00 payments rid=48be6de3643b GET /orders/DT-E9DA0628/payments 200 0ms
+2026-12-08T23:38:50.977-03:00 payments secreto ref=orders_in origen=env
+2026-12-08T23:38:51.035-03:00 payments rid=93d609a80c57 POST /orders/DT-1BA2C8C4/payments 201 58ms
+2026-12-08T23:38:51.134-03:00 payments rid=5547ff130e4e GET /orders/DT-1BA2C8C4/payments 200 0ms
+2026-12-08T23:38:51.298-03:00 payments rid=99dab97dd2fa POST /sandbox/PAG-26F7EC47/aprobar 200 90ms
+2026-12-08T23:38:51.317-03:00 payments rid=0ebebddb3fcd GET /orders/DT-1BA2C8C4/payments 200 0ms
+2026-12-08T23:38:54.301-03:00 payments rid=c6e41200b833 GET /orders/DT-1BA2C8C4/payments 200 0ms

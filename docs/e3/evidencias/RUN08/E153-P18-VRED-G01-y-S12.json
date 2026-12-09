@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-08T23:40:18-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "x-request-id": "c93012f12ddc",
+    "content-type": "application/json",
+    "solicitud": "{\"query\":\"query Uno($id: String!) { resumenPedido(id: $id) { id estado total creado\\n  entrega { tipo direccion comuna }\\n  items { nombre descripcion cantidad precioUnitario }\\n  pago { estado }\\n  advertencias } }\",\"variables\":{\"id\":\"DT-8883E81C\"}}",
+    "respuesta": "{\"data\":{\"resumenPedido\":null}}"
+  },
+  {
+    "momento": "2026-12-08T23:40:19-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/orders/DT-8883E81C",
+    "status": 404,
+    "x-request-id": "adb1df3fdb51",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"NO_ENCONTRADO\",\"mensaje\":\"Pedido no encontrado\"}"
+  }
+]

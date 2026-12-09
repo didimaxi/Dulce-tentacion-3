@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-08T23:39:57-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "x-request-id": "5b3863490700",
+    "content-type": "application/json",
+    "solicitud": "{\"query\":\"query Historial($first: Int!, $offset: Int!) { miHistorial(first: $first, offset: $offset) { id estado total creado\\n  entrega { tipo direccion comuna }\\n  items { nombre descripcion cantidad precioUnitario }\\n  pago { estado }\\n  advertencias } }\",\"variables\":{\"first\":10,\"offset\":0}}",
+    "respuesta": "{\"data\":{\"miHistorial\":[{\"id\":\"DT-2BF27D80\",\"estado\":\"PENDIENTE_PAGO\",\"total\":18900,\"creado\":\"2026-12-08T23:39:53-03:00\",\"entrega\":{\"tipo\":\"despacho\",\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\"},\"items\":[{\"nombre\":\"Torta tres leches\",\"descripcion\":\"Bizcocho h\\u00famedo ba\\u00f1ado en tres leches y crema chantilly.\",\"cantidad\":1,\"precioUnitario\":18900}],\"pago\":null,\"advertencias\":[]},{\"id\":\"DT-8883E81C\",\"estado\":\"PAGADO\",\"total\":37800,\"creado\":\"2026-12-08T23:39:51-03:00\",\"entrega\":{\"tipo\":\"despacho\",\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\"},\"items\":[{\"nombre\":\"Torta tres leches\",\"descripcion\":\"Bizcocho h\\u00famedo ba\\u00f1ado en tres leches y crema chantilly.\",\"cantidad\":2,\"precioUnitario\":18900}],\"pago\":{\"estado\":\"APROBADO\"},\"advertencias\":[]}]}}"
+  }
+]

@@ -1,0 +1,13 @@
+
+# 2026-12-08T23:39:40-03:00 suite: run_all.py --reset --seed 
+[run_all 23:39:42] datos borrados: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\data (estado inicial: catálogo desde seed/productos.json al iniciar inventory)
+[run_all 23:39:45] registros de esta sesión: C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\backend\logs\20261208-233942
+[run_all 23:39:45] servicios activos. Abre http://localhost:8000
+[run_all 23:39:46] seed terminado con código 0 (detalle en seed.log)
+# 2026-12-08T23:40:22-03:00 suite escribe en la consola: detener payments
+Órdenes: estado | detener <servicio> | iniciar <servicio> | salir  (Ctrl+C también detiene todo)
+[run_all 23:40:22] payments detenido a propósito (2026-12-08T23:40:22-03:00)
+# 2026-12-08T23:40:37-03:00 suite escribe en la consola: iniciar payments
+[run_all 23:40:39] payments iniciado (2026-12-08T23:40:39-03:00)
+# 2026-12-08T23:40:53-03:00 suite escribe en la consola: salir
+[run_all 23:40:54] todos los servicios detenidos

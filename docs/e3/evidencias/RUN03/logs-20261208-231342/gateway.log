@@ -1,0 +1,57 @@
+# 2026-12-08T23:13:42-03:00 inicio de gateway
+2026-12-08T23:13:43.208-03:00 gateway frontend servido desde C:\Users\esteb\Downloads\dulce-tentacion-e3\dulce-tentacion-e3\frontend\dulceTentacion
+2026-12-08T23:13:47.942-03:00 gateway secreto ref=inventory_in origen=env
+2026-12-08T23:13:47.951-03:00 gateway rid=41f31a8bc546 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:13:49.125-03:00 gateway rid=63011bf6530b S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:13:49.132-03:00 gateway rid=35cc90f22571 S01 GET /api/v1/products -> inventory 200 5ms
+2026-12-08T23:13:50.358-03:00 gateway secreto ref=auth_in origen=env
+2026-12-08T23:13:50.429-03:00 gateway rid=0af48c92dcf8 S05 POST /api/v1/auth/login -> auth 200 71ms
+2026-12-08T23:13:50.437-03:00 gateway rid=fd51f15ed039 S06 GET /api/v1/auth/me -> gateway 200 4ms
+2026-12-08T23:13:52.522-03:00 gateway rid=2d24bf01cca7 S06 GET /api/v1/auth/me -> gateway 200 7ms
+2026-12-08T23:13:52.524-03:00 gateway rid=3166c3cfdc80 S01 GET /api/v1/products -> inventory 200 7ms
+2026-12-08T23:13:54.699-03:00 gateway rid=8660fab51f55 S07 POST /api/v1/auth/logout -> gateway 204 12ms
+2026-12-08T23:13:54.905-03:00 gateway rid=8a46c781d49c S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:13:54.911-03:00 gateway rid=e4995600cca8 S01 GET /api/v1/products -> inventory 200 5ms
+2026-12-08T23:13:56.227-03:00 gateway rid=d92a6004a5f2 S05 POST /api/v1/auth/login -> auth 401 69ms
+2026-12-08T23:13:57.364-03:00 gateway rid=2ad9e72b76b7 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:13:57.685-03:00 gateway rid=6398949de2bc S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:13:57.691-03:00 gateway rid=adc4207c2463 S01 GET /api/v1/products -> inventory 200 5ms
+2026-12-08T23:13:58.637-03:00 gateway rid=b9f049c0a968 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:14:00.584-03:00 gateway rid=87564aa419cd S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:14:08.610-03:00 gateway rid=3f11a556d358 S10 POST /api/v1/orders -> orders 401 0ms
+2026-12-08T23:14:09.366-03:00 gateway rid=47132fe79773 S05 POST /api/v1/auth/login -> auth 200 75ms
+2026-12-08T23:14:09.375-03:00 gateway rid=fd0f8d4502af S06 GET /api/v1/auth/me -> gateway 200 4ms
+2026-12-08T23:14:09.392-03:00 gateway secreto ref=clients_in origen=env
+2026-12-08T23:14:09.398-03:00 gateway rid=3eb257350dee S08 GET /api/v1/clients/me -> clients 200 10ms
+2026-12-08T23:30:11.127-03:00 gateway rid=c94a3d6ee2a0 S10 POST /api/v1/orders -> orders 401 0ms
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 166, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\esteb\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 166, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Se ha forzado la interrupción de una conexión existente por el host remoto
+2026-12-08T23:30:12.464-03:00 gateway rid=26f55594a4a5 S05 POST /api/v1/auth/login -> auth 200 71ms
+2026-12-08T23:30:12.472-03:00 gateway secreto ref=orders_in origen=env
+2026-12-08T23:30:12.479-03:00 gateway rid=af3e3eff634d S11 GET /api/v1/orders -> orders 200 11ms
+2026-12-08T23:30:12.819-03:00 gateway rid=1cffcc1154ad S05 POST /api/v1/auth/login -> auth 200 72ms
+2026-12-08T23:30:12.889-03:00 gateway rid=f447c74d56dc S05 POST /api/v1/auth/login -> auth 200 67ms
+2026-12-08T23:30:13.076-03:00 gateway rid=fce3de85b2c8 S06 GET /api/v1/auth/me -> gateway 200 8ms
+2026-12-08T23:30:13.079-03:00 gateway rid=1292ec6768d6 S01 GET /api/v1/products -> inventory 200 8ms
+2026-12-08T23:30:14.322-03:00 gateway rid=7a5db9d8af66 S07 POST /api/v1/auth/logout -> gateway 204 13ms
+2026-12-08T23:30:14.325-03:00 gateway rid=032ab7fe8246 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:15.878-03:00 gateway rid=d3c20a140890 S06 GET /api/v1/auth/me -> gateway 401 0ms
+2026-12-08T23:30:15.884-03:00 gateway rid=6724cd1bda30 S01 GET /api/v1/products -> inventory 200 5ms
