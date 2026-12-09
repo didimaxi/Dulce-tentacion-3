@@ -1,0 +1,8 @@
+# rid 60a8439bcb9c en backend/logs/20261209-002022/ (consultado 2026-12-09T00:21:01-03:00)
+auth.log: 2026-12-09T00:21:01.438-03:00 auth rid=60a8439bcb9c POST /introspect 200 1ms
+clients.log: 2026-12-09T00:21:01.479-03:00 clients rid=60a8439bcb9c GET /internal/clients/USR-FC9B5BAC 200 0ms
+gateway.log: 2026-12-09T00:21:01.481-03:00 gateway rid=60a8439bcb9c G01 POST /api/v1/graphql -> graphql 200 46ms
+graphql.log: 2026-12-09T00:21:01.480-03:00 graphql rid=60a8439bcb9c POST /graphql 200 38ms
+inventory.log: 2026-12-09T00:21:01.462-03:00 inventory rid=60a8439bcb9c GET /products/batch 200 0ms
+orders.log: 2026-12-09T00:21:01.453-03:00 orders rid=60a8439bcb9c GET /orders/DT-BA601A96 200 0ms
+payments.log: 2026-12-09T00:21:01.470-03:00 payments rid=60a8439bcb9c GET /orders/DT-BA601A96/payments 403 0ms

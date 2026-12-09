@@ -1,0 +1,7 @@
+# rid 6baccd6766f4 en backend/logs/20261209-002022/ (consultado 2026-12-09T00:21:01-03:00)
+auth.log: 2026-12-09T00:21:00.561-03:00 auth rid=6baccd6766f4 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:21:00.612-03:00 gateway rid=6baccd6766f4 G01 POST /api/v1/graphql -> graphql 200 53ms
+graphql.log: 2026-12-09T00:21:00.611-03:00 graphql rid=6baccd6766f4 POST /graphql 200 46ms
+inventory.log: 2026-12-09T00:21:00.602-03:00 inventory rid=6baccd6766f4 GET /products/batch 200 0ms
+orders.log: 2026-12-09T00:21:00.578-03:00 orders rid=6baccd6766f4 GET /orders/DT-BA601A96 200 0ms
+payments.log: 2026-12-09T00:21:00.610-03:00 payments rid=6baccd6766f4 GET /orders/DT-BA601A96/payments 200 0ms

@@ -1,0 +1,7 @@
+# rid 5294828c5120 en backend/logs/20261209-002022/ (consultado 2026-12-09T00:20:51-03:00)
+auth.log: 2026-12-09T00:20:47.001-03:00 auth rid=5294828c5120 POST /introspect 200 1ms
+gateway.log: 2026-12-09T00:20:51.111-03:00 gateway rid=5294828c5120 G01 POST /api/v1/graphql -> graphql 200 4113ms
+graphql.log: 2026-12-09T00:20:51.109-03:00 graphql rid=5294828c5120 POST /graphql 200 4100ms
+inventory.log: 2026-12-09T00:20:47.042-03:00 inventory rid=5294828c5120 GET /products/batch 200 1ms
+inventory.log: 2026-12-09T00:20:49.085-03:00 inventory rid=5294828c5120 GET /products/batch 200 0ms
+orders.log: 2026-12-09T00:20:47.027-03:00 orders rid=5294828c5120 GET /orders 200 1ms

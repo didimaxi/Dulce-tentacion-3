@@ -1,0 +1,19 @@
+# 2026-12-09T00:21:05-03:00 inicio de orders
+2026-12-09T00:21:13.672-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T00:21:13.672-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T00:21:13.741-03:00 orders rid=cbb9e1d4b240 POST /orders 201 71ms
+2026-12-09T00:21:13.813-03:00 orders rid=59f3476dab9a GET /internal/orders/DT-395AA5AE 200 1ms
+2026-12-09T00:21:13.894-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T00:21:13.923-03:00 orders rid=b98a6d2b4c8b POST /internal/orders/DT-395AA5AE/payment-approved 200 65ms
+2026-12-09T00:21:16.056-03:00 orders rid=be10ec521bdb POST /orders 201 13ms
+2026-12-09T00:21:16.627-03:00 orders rid=950f5984da61 GET /orders 200 1ms
+2026-12-09T00:21:17.437-03:00 orders rid=ef048f4edd15 GET /orders/DT-395AA5AE 200 1ms
+2026-12-09T00:21:17.447-03:00 orders rid=1c72bfa1b531 GET /orders/DT-4E5D2E22 200 0ms
+2026-12-09T00:21:20.405-03:00 orders rid=47b391c5259c GET /orders/DT-395AA5AE 200 0ms
+2026-12-09T00:21:23.175-03:00 orders rid=7f7a566d7fd9 GET /orders/DT-4E5D2E22 200 0ms
+2026-12-09T00:21:23.525-03:00 orders rid=230772cf2e71 GET /orders/DT-395AA5AE 404 1ms
+2026-12-09T00:21:24.074-03:00 orders rid=4b5061c2aba5 GET /orders/DT-395AA5AE 404 0ms
+2026-12-09T00:21:24.085-03:00 orders rid=a6b984e0edf9 GET /orders/DT-395AA5AE 200 0ms
+2026-12-09T00:21:27.073-03:00 orders rid=1fc0e96938b1 GET /orders/DT-395AA5AE 200 0ms
+2026-12-09T00:21:30.233-03:00 orders rid=af634e68ab7d GET /orders 200 1ms
+2026-12-09T00:21:41.310-03:00 orders rid=e7a9096e7316 GET /orders 200 1ms

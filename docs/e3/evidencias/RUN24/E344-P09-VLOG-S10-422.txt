@@ -1,0 +1,4 @@
+# rid 1ea20a342007 en backend/logs/20261209-001522/ (consultado 2026-12-09T00:15:56-03:00)
+auth.log: 2026-12-09T00:15:49.601-03:00 auth rid=1ea20a342007 POST /introspect 200 1ms
+gateway.log: 2026-12-09T00:15:49.609-03:00 gateway rid=1ea20a342007 S10 POST /api/v1/orders -> orders 422 11ms
+orders.log: 2026-12-09T00:15:49.607-03:00 orders rid=1ea20a342007 POST /orders 422 2ms

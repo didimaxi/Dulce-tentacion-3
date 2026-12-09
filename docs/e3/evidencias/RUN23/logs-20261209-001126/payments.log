@@ -1,0 +1,44 @@
+# 2026-12-09T00:11:27-03:00 inicio de payments
+2026-12-09T00:12:55.063-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:12:55.064-03:00 payments rid=89d4f676f056 GET /orders/DT-DB2C9875/payments 404 2ms
+2026-12-09T00:13:25.692-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T00:13:25.745-03:00 payments rid=7c1bcb399c17 POST /orders/DT-DB2C9875/payments 201 54ms
+2026-12-09T00:13:25.964-03:00 payments rid=f45f6ec585fb GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:31.583-03:00 payments rid=6e8e72587bfd POST /sandbox/PAG-ECC57B56/aprobar 200 77ms
+2026-12-09T00:13:31.600-03:00 payments rid=66da13ac6959 GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:32.876-03:00 payments rid=28aa21b85b60 GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:42.208-03:00 payments rid=799a127c66dc GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:43.191-03:00 payments rid=08745c051f1f GET /orders/DT-B68C27CA/payments 404 0ms
+2026-12-09T00:13:43.209-03:00 payments rid=08745c051f1f GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:51.512-03:00 payments rid=45b6a95b9502 GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:13:56.977-03:00 payments rid=5549dccbe411 POST /orders/DT-B68C27CA/payments 201 11ms
+2026-12-09T00:13:58.172-03:00 payments rid=edc8d4a193ca GET /orders/DT-B68C27CA/payments 200 1ms
+2026-12-09T00:13:58.433-03:00 payments rid=3f903535b4f5 POST /orders/DT-B68C27CA/payments 201 11ms
+2026-12-09T00:13:58.665-03:00 payments rid=8f2f03f02997 GET /orders/DT-B68C27CA/payments 200 0ms
+2026-12-09T00:13:58.760-03:00 payments rid=008079c38fcc POST /sandbox/PAG-7F813F4C/aprobar 200 39ms
+2026-12-09T00:13:58.776-03:00 payments rid=e66ba2d803aa GET /orders/DT-B68C27CA/payments 200 0ms
+2026-12-09T00:14:03.524-03:00 payments rid=5a2af9629f94 POST /sandbox/PAG-ECC57B56/aprobar 200 0ms
+2026-12-09T00:14:06.390-03:00 payments rid=d8206093246f GET /orders/DT-B68C27CA/payments 200 0ms
+2026-12-09T00:14:09.138-03:00 payments rid=71d3956786c0 GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:14:26.484-03:00 payments rid=a24d226b7e41 POST /orders/DT-DF3D35F9/payments 201 12ms
+2026-12-09T00:14:26.687-03:00 payments rid=596536a18fb0 GET /orders/DT-DF3D35F9/payments 200 0ms
+2026-12-09T00:14:26.757-03:00 payments rid=e66626bc9898 POST /sandbox/PAG-D780A5F6/rechazar 200 4ms
+2026-12-09T00:14:26.774-03:00 payments rid=0e01846b89ec GET /orders/DT-DF3D35F9/payments 200 0ms
+2026-12-09T00:14:26.818-03:00 payments rid=3571f66b5d61 GET /orders/DT-DF3D35F9/payments 200 0ms
+2026-12-09T00:14:35.707-03:00 payments rid=0edd529bb20d GET /orders/DT-DF3D35F9/payments 200 0ms
+# 2026-12-09T00:14:59-03:00 inicio de payments
+2026-12-09T00:15:05.343-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:15:05.344-03:00 payments rid=608e260b334c GET /orders/DT-9C3BFCEF/payments 404 2ms
+2026-12-09T00:15:05.361-03:00 payments rid=608e260b334c GET /orders/DT-DF3D35F9/payments 200 0ms
+2026-12-09T00:15:05.379-03:00 payments rid=608e260b334c GET /orders/DT-B68C27CA/payments 200 0ms
+2026-12-09T00:15:05.396-03:00 payments rid=608e260b334c GET /orders/DT-DB2C9875/payments 200 0ms
+2026-12-09T00:15:10.775-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T00:15:10.847-03:00 payments rid=cfdb13dd0c2f POST /orders/DT-9C3BFCEF/payments 201 72ms
+2026-12-09T00:15:11.051-03:00 payments rid=0b711aa4831a GET /orders/DT-9C3BFCEF/payments 200 0ms
+2026-12-09T00:15:11.153-03:00 payments rid=4728dd37637d POST /sandbox/PAG-D4272586/aprobar 200 50ms
+2026-12-09T00:15:11.168-03:00 payments rid=ab1e79deba47 GET /orders/DT-9C3BFCEF/payments 200 0ms
+2026-12-09T00:15:18.343-03:00 payments rid=6327b1a5aa14 GET /orders/DT-9C3BFCEF/payments 200 0ms
+2026-12-09T00:15:19.350-03:00 payments rid=43f51e3dc298 POST /orders/DT-8796D9FA/payments 201 25ms
+2026-12-09T00:15:19.381-03:00 payments secreto ref=webhook_hmac origen=env
+2026-12-09T00:15:19.381-03:00 payments rid=73b78541aa55 POST /webhook 401 1ms
+2026-12-09T00:15:19.411-03:00 payments rid=99ecf27b8d5a POST /webhook 422 1ms

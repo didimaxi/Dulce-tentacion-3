@@ -1,0 +1,5 @@
+# rid 6f64b6108368 en backend/logs/20261209-001126/ (consultado 2026-12-09T00:12:52-03:00)
+auth.log: 2026-12-09T00:12:46.202-03:00 auth rid=6f64b6108368 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:12:46.222-03:00 gateway rid=6f64b6108368 S10 POST /api/v1/orders -> orders 201 23ms
+inventory.log: 2026-12-09T00:12:46.218-03:00 inventory rid=6f64b6108368 POST /reservations 201 2ms
+orders.log: 2026-12-09T00:12:46.221-03:00 orders rid=6f64b6108368 POST /orders 201 15ms

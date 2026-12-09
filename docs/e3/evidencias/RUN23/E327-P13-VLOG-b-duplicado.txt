@@ -1,0 +1,4 @@
+# rid 5a2af9629f94 en backend/logs/20261209-001126/ (consultado 2026-12-09T00:14:03-03:00)
+auth.log: 2026-12-09T00:14:03.521-03:00 auth rid=5a2af9629f94 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:14:03.526-03:00 gateway rid=5a2af9629f94 S16b POST /api/v1/payments/sandbox/PAG-ECC57B56/aprobar -> payments 200 8ms
+payments.log: 2026-12-09T00:14:03.524-03:00 payments rid=5a2af9629f94 POST /sandbox/PAG-ECC57B56/aprobar 200 0ms

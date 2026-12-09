@@ -1,0 +1,32 @@
+[
+  {
+    "momento": "2026-12-09T00:13:56-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-B68C27CA/payments",
+    "status": 201,
+    "x-request-id": "5549dccbe411",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-7F813F4C\",\"urlPago\":\"/pago.html?pagoId=PAG-7F813F4C&pedido=DT-B68C27CA\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T00:13:58-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-B68C27CA/payments",
+    "status": 201,
+    "x-request-id": "3f903535b4f5",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-7F813F4C\",\"urlPago\":\"/pago.html?pagoId=PAG-7F813F4C&pedido=DT-B68C27CA\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T00:14:03-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-ECC57B56/aprobar",
+    "status": 200,
+    "x-request-id": "5a2af9629f94",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true,\"duplicado\":true}"
+  }
+]

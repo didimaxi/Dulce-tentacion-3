@@ -42,7 +42,7 @@ Estados: abierta → en análisis → corregida → revalidada (o: no se corrige
 - Severidad: Media. No expone datos de pedidos (orders no recibió llamadas), pero el límite configurado no protege contra consultas costosas de introspección
 - Análisis de causa: `QueryDepthLimiter(max_depth=4)` de Strawberry no cuenta los campos de introspección `__schema`/`__type`; además el esquema propio no supera 3 niveles. Anticipado en la línea base (A10)
 - Corrección (Etapa 5, `e3-correccion-1`): `services/graphql/main.py` reemplaza `QueryDepthLimiter` por la regla propia `LimiteProfundidad`, con el mismo límite (4, primer nivel = 0) pero contando también los campos de introspección y los fragmentos. Las consultas de la aplicación (Mis pedidos) tienen profundidad 2 y siguen aceptadas. Pruebas unitarias en `backend/tests/test_correcciones.py` (5/5)
-- Revalidación: RUN25 (P20 y regresión del bloque D en escritorio) y RUN26 (regresión en móvil), con la suite y la etiqueta `e3-correccion-1`. El criterio CA22 no se cambió. En la ejecución 2 (RUN17) P20 se vuelve a probar a mano sobre la versión corregida
+- Revalidación (2026-12-09, suite lanzada por el asistente desde el PC de Esteban Yanes, versión `e3-correccion-1`): en RUN25 la misma consulta recibe `errors` y `data` vacía (rid `6cf911f6c760`; E395 y E396) y orders no registra llamadas: **P20 aprobada**. Regresión del bloque D: 6/6 en RUN25 (escritorio) y 4/4 en RUN26 (móvil). El criterio CA22 no se cambió. La fila fallida de RUN07 sigue en la planilla, marcada como corregida y revalidada. En la ejecución 2 (RUN17) P20 se vuelve a probar a mano sobre la versión corregida
 
 ### INC02 — Espera de navegación de la suite demasiado corta (herramienta de prueba)
 - Detectada en: RUN05, P08–P11 y P13 · 2026-12-08
@@ -66,7 +66,7 @@ No nacen de una prueba fallida, sino de la revisión de código (A27) y de la re
 
 | ID | Hallazgo | Corrección | Verificación |
 |---|---|---|---|
-| C11 (A27) | S33 (orden de despacho) insertaba nombre, teléfono, dirección, comuna y productos en el HTML sin escapar: un nombre como `<img src=x onerror=…>` se ejecutaría en el iframe del panel (que ya usa `sandbox=""`, lo que limitaba el daño) | `services/orders/main.py`: `esc()` (`html.escape`) en cada dato y `int()` en cantidades | `test_c11_esc_neutraliza_comillas_y_etiquetas`; regresión del bloque E en RUN27 y RUN28 |
-| C12 (A27) | S17 (boleta) insertaba los nombres de producto sin escapar; la misma boleta se envía por correo | `boleta_html` escapa los nombres y da formato a los montos con `clp()`, sin el reemplazo de comas sobre todo el HTML | `test_c12_boleta_escapa_nombres_de_producto`; regresión del bloque C en RUN23 y RUN24 |
+| C11 (A27) | S33 (orden de despacho) insertaba nombre, teléfono, dirección, comuna y productos en el HTML sin escapar: un nombre como `<img src=x onerror=…>` se ejecutaría en el iframe del panel (que ya usa `sandbox=""`, lo que limitaba el daño) | `services/orders/main.py`: `esc()` (`html.escape`) en cada dato y `int()` en cantidades | `test_c11_esc_neutraliza_comillas_y_etiquetas`; regresión del bloque E: 3/3 en RUN27 y 2/2 en RUN28 |
+| C12 (A27) | S17 (boleta) insertaba los nombres de producto sin escapar; la misma boleta se envía por correo | `boleta_html` escapa los nombres y da formato a los montos con `clp()`, sin el reemplazo de comas sobre todo el HTML | `test_c12_boleta_escapa_nombres_de_producto`; regresión del bloque C: 9/9 en RUN23 y 8/8 en RUN24 |
 
 Quedan sin corregir, como riesgo declarado en el informe: C07 (crear un pedido no es idempotente en el servidor) y C13 (un pedido pagado y luego anulado sigue en el reporte de ventas).

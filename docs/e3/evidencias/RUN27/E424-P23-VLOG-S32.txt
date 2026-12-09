@@ -1,0 +1,4 @@
+# rid 5cb98a29532b en backend/logs/20261209-002145/ (consultado 2026-12-09T00:22:07-03:00)
+auth.log: 2026-12-09T00:22:03.776-03:00 auth rid=5cb98a29532b POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:22:03.783-03:00 gateway rid=5cb98a29532b S32 PUT /api/v1/admin/orders/DT-890DC9C4/status -> orders 200 10ms
+orders.log: 2026-12-09T00:22:03.782-03:00 orders rid=5cb98a29532b PUT /admin/orders/DT-890DC9C4/status 200 2ms

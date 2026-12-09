@@ -1,0 +1,4 @@
+# rid e66626bc9898 en backend/logs/20261209-001126/ (consultado 2026-12-09T00:14:32-03:00)
+auth.log: 2026-12-09T00:14:26.750-03:00 auth rid=e66626bc9898 POST /introspect 200 1ms
+gateway.log: 2026-12-09T00:14:26.758-03:00 gateway rid=e66626bc9898 S16b POST /api/v1/payments/sandbox/PAG-D780A5F6/rechazar -> payments 200 11ms
+payments.log: 2026-12-09T00:14:26.757-03:00 payments rid=e66626bc9898 POST /sandbox/PAG-D780A5F6/rechazar 200 4ms

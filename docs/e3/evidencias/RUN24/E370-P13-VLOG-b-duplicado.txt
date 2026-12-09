@@ -1,0 +1,4 @@
+# rid c1f4c7333b34 en backend/logs/20261209-001522/ (consultado 2026-12-09T00:18:46-03:00)
+auth.log: 2026-12-09T00:18:46.181-03:00 auth rid=c1f4c7333b34 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:18:46.188-03:00 gateway rid=c1f4c7333b34 S16b POST /api/v1/payments/sandbox/PAG-826AC3DA/aprobar -> payments 200 11ms
+payments.log: 2026-12-09T00:18:46.186-03:00 payments rid=c1f4c7333b34 POST /sandbox/PAG-826AC3DA/aprobar 200 0ms

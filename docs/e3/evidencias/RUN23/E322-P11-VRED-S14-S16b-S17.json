@@ -1,0 +1,22 @@
+[
+  {
+    "momento": "2026-12-09T00:13:25-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-DB2C9875/payments",
+    "status": 201,
+    "x-request-id": "7c1bcb399c17",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"pagoId\":\"PAG-ECC57B56\",\"urlPago\":\"/pago.html?pagoId=PAG-ECC57B56&pedido=DT-DB2C9875\",\"estado\":\"INICIADO\"}"
+  },
+  {
+    "momento": "2026-12-09T00:13:31-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/payments/sandbox/PAG-ECC57B56/aprobar",
+    "status": 200,
+    "x-request-id": "6e8e72587bfd",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"ok\":true}"
+  }
+]

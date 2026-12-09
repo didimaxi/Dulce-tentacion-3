@@ -1,0 +1,13 @@
+# 2026-12-09T00:15:23-03:00 inicio de clients
+2026-12-09T00:15:26.178-03:00 clients secreto ref=clients_in origen=env
+2026-12-09T00:15:26.181-03:00 clients rid=5afa66ea6827 POST /internal/clients 201 4ms
+2026-12-09T00:15:26.271-03:00 clients rid=379c61443d5f POST /internal/clients 201 2ms
+2026-12-09T00:15:49.513-03:00 clients rid=1a670285eded GET /clients/USR-6F769D91 200 1ms
+2026-12-09T00:16:27.378-03:00 clients rid=3927a5607661 GET /clients/USR-6F769D91 200 0ms
+2026-12-09T00:17:03.493-03:00 clients rid=120a86a8db69 GET /clients/USR-6F769D91 200 0ms
+2026-12-09T00:17:38.531-03:00 clients rid=9afd48cb8b67 GET /clients/USR-6F769D91 200 0ms
+2026-12-09T00:18:05.271-03:00 clients rid=40674b83e625 GET /internal/clients/USR-6F769D91 200 1ms
+2026-12-09T00:18:38.848-03:00 clients rid=dde22e3caa62 GET /internal/clients/USR-6F769D91 200 0ms
+2026-12-09T00:19:12.562-03:00 clients rid=aa8ef0da3c7b GET /clients/USR-6F769D91 200 0ms
+2026-12-09T00:19:47.743-03:00 clients rid=e2064ba3ae58 GET /clients/USR-6F769D91 200 1ms
+2026-12-09T00:20:09.224-03:00 clients rid=ad806d2a502f GET /internal/clients/USR-6F769D91 200 0ms

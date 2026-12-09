@@ -1,0 +1,3 @@
+# rid efe70f6cf38d en backend/logs/20261209-001522/ (consultado 2026-12-09T00:19:55-03:00)
+auth.log: 2026-12-09T00:19:52.346-03:00 auth rid=efe70f6cf38d POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:19:54.383-03:00 gateway rid=efe70f6cf38d S14 POST /api/v1/orders/DT-05E4CE4E/payments -> payments 502 2040ms

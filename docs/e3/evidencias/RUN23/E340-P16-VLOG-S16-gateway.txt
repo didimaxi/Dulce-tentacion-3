@@ -1,0 +1,2 @@
+2026-12-09T00:15:19.382-03:00 gateway rid=73b78541aa55 S16 POST /api/v1/payments/webhook -> payments 401 4ms
+2026-12-09T00:15:19.412-03:00 gateway rid=99ecf27b8d5a S16 POST /api/v1/payments/webhook -> payments 422 4ms

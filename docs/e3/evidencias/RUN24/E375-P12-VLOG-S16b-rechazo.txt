@@ -1,0 +1,4 @@
+# rid ef887ec2b4e8 en backend/logs/20261209-001522/ (consultado 2026-12-09T00:19:21-03:00)
+auth.log: 2026-12-09T00:19:14.346-03:00 auth rid=ef887ec2b4e8 POST /introspect 200 1ms
+gateway.log: 2026-12-09T00:19:14.356-03:00 gateway rid=ef887ec2b4e8 S16b POST /api/v1/payments/sandbox/PAG-9A3F9CA0/rechazar -> payments 200 12ms
+payments.log: 2026-12-09T00:19:14.354-03:00 payments rid=ef887ec2b4e8 POST /sandbox/PAG-9A3F9CA0/rechazar 200 4ms

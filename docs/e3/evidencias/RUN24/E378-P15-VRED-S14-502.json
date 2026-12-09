@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T00:19:54-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/orders/DT-05E4CE4E/payments",
+    "status": 502,
+    "x-request-id": "efe70f6cf38d",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"error\":\"SERVICIO_NO_DISPONIBLE\",\"mensaje\":\"El servicio no responde\"}"
+  }
+]

@@ -1,0 +1,4 @@
+# rid f6509e30970f en backend/logs/20261209-002145/ (consultado 2026-12-09T00:22:14-03:00)
+auth.log: 2026-12-09T00:22:14.811-03:00 auth rid=f6509e30970f POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:22:14.822-03:00 gateway rid=f6509e30970f S32 PUT /api/v1/admin/orders/DT-5674643B/status -> orders 409 13ms
+orders.log: 2026-12-09T00:22:14.821-03:00 orders rid=f6509e30970f PUT /admin/orders/DT-5674643B/status 409 6ms

@@ -1,0 +1,7 @@
+# rid af634e68ab7d en backend/logs/20261209-002104/ (consultado 2026-12-09T00:21:35-03:00)
+auth.log: 2026-12-09T00:21:30.212-03:00 auth rid=af634e68ab7d POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:21:34.322-03:00 gateway rid=af634e68ab7d G01 POST /api/v1/graphql -> graphql 200 4112ms
+graphql.log: 2026-12-09T00:21:34.320-03:00 graphql rid=af634e68ab7d POST /graphql 200 4102ms
+inventory.log: 2026-12-09T00:21:30.244-03:00 inventory rid=af634e68ab7d GET /products/batch 200 0ms
+inventory.log: 2026-12-09T00:21:32.281-03:00 inventory rid=af634e68ab7d GET /products/batch 200 0ms
+orders.log: 2026-12-09T00:21:30.233-03:00 orders rid=af634e68ab7d GET /orders 200 1ms

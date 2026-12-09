@@ -1,0 +1,5 @@
+# e3_verificar producto 2026-12-09T00:12:25-03:00 base=http://localhost:8000
+# 2026-12-09T00:12:27-03:00 login admin@dulce.cl: 200 rid=6eb4f32a2f79
+# GET /api/v1/admin/products -> 200 rid=bd58c0112245
+id | nombre | precio | stock | reservado | libre | disponible_publico | activo
+9 | Brownie con nueces | 2500 | 2 | 0 | 2 | True | True

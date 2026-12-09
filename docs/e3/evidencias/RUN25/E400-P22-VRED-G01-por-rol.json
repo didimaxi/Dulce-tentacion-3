@@ -1,0 +1,12 @@
+[
+  {
+    "momento": "2026-12-09T00:21:00-03:00",
+    "metodo": "POST",
+    "ruta": "/api/v1/graphql",
+    "status": 200,
+    "x-request-id": "6baccd6766f4",
+    "content-type": "application/json",
+    "solicitud": "{\"query\":\"{ resumenPedido(id:\\\"DT-BA601A96\\\"){ id cliente{ nombreCompleto telefono } } }\"}",
+    "respuesta": "{\"data\":{\"resumenPedido\":{\"id\":\"DT-BA601A96\",\"cliente\":null}}}"
+  }
+]

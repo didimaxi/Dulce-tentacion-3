@@ -1,0 +1,3 @@
+# rid 1924a5c3cd2e en backend/logs/20261209-002145/ (consultado 2026-12-09T00:22:11-03:00)
+auth.log: 2026-12-09T00:22:11.193-03:00 auth rid=1924a5c3cd2e POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:22:11.195-03:00 gateway rid=1924a5c3cd2e S32 PUT /api/v1/admin/orders/DT-5674643B/status -> orders 403 4ms

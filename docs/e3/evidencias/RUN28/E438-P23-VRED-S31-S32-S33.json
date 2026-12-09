@@ -1,0 +1,32 @@
+[
+  {
+    "momento": "2026-12-09T00:22:38-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/orders?estado=PAGADO&orden=llegada",
+    "status": 200,
+    "x-request-id": "b24485aa36c5",
+    "content-type": "application/json",
+    "solicitud": null,
+    "respuesta": "{\"items\":[{\"id\":\"DT-8EE7C264\",\"clienteId\":\"USR-D208A85E\",\"estado\":\"PAGADO\",\"tipoEntrega\":\"despacho\",\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\",\"total\":18900,\"creado\":\"2026-12-09T00:22:30-03:00\",\"pagadoEn\":\"2026-12-09T00:22:30-03:00\",\"items\":[{\"productoId\":1,\"nombre\":\"Torta tres leches\",\"cantidad\":1,\"precioUnitario\":18900}],\"anulacion\":null},{\"id\":\"DT-654E2F94\",\"clienteId\":\"USR-28ABC708\",\"estado\":\"PAGADO\",\"tipoEntrega\":\"despacho\",\"direccion\":\"Av. Siempre Viva 742\",\"comuna\":\"Providencia\",\"total\":18900,\"creado\":\"2026-12-09T00:22:33-03:00\",\"pagadoEn\":\"2026-12-09T00:22:33-03:00\",\"items\":[{\"productoId\":1,\"nombre\":\"Torta tres leches\",\"cantidad\":1,\"precioUnitario\":18900}],\"anulacion\":null}],\"page\":1,\"total\":2}"
+  },
+  {
+    "momento": "2026-12-09T00:22:39-03:00",
+    "metodo": "PUT",
+    "ruta": "/api/v1/admin/orders/DT-8EE7C264/status",
+    "status": 200,
+    "x-request-id": "40a4ed134697",
+    "content-type": "application/json",
+    "solicitud": "{\"estado\":\"EN_PREPARACION\"}",
+    "respuesta": "{\"id\":\"DT-8EE7C264\",\"estado\":\"EN_PREPARACION\"}"
+  },
+  {
+    "momento": "2026-12-09T00:22:41-03:00",
+    "metodo": "GET",
+    "ruta": "/api/v1/admin/orders/DT-8EE7C264/dispatch-order",
+    "status": 200,
+    "x-request-id": "c22b579817d8",
+    "content-type": "text/html; charset=utf-8",
+    "solicitud": null,
+    "respuesta": "<h1>Orden de despacho DT-8EE7C264</h1><p>Pagado: 2026-12-09T00:22:30-03:00</p><p>Cliente: María Pérez Soto · +56911112222</p><p>Entrega: despacho Av. Siempre Viva 742 Providencia</p><ul><li>1 × Torta tres leches</li></ul>"
+  }
+]

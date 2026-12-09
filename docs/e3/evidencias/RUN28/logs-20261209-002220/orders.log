@@ -1,0 +1,25 @@
+# 2026-12-09T00:22:21-03:00 inicio de orders
+2026-12-09T00:22:30.153-03:00 orders secreto ref=orders_in origen=env
+2026-12-09T00:22:30.153-03:00 orders secreto ref=inventory_in origen=env
+2026-12-09T00:22:30.223-03:00 orders rid=964f630ceec1 POST /orders 201 72ms
+2026-12-09T00:22:30.294-03:00 orders rid=b82e559c0b10 GET /internal/orders/DT-8EE7C264 200 1ms
+2026-12-09T00:22:30.374-03:00 orders secreto ref=clients_in origen=env
+2026-12-09T00:22:30.403-03:00 orders rid=691d5c522342 POST /internal/orders/DT-8EE7C264/payment-approved 200 64ms
+2026-12-09T00:22:33.718-03:00 orders rid=f28cd520d155 POST /orders 201 13ms
+2026-12-09T00:22:33.736-03:00 orders rid=ea18b95797ae GET /internal/orders/DT-654E2F94 200 0ms
+2026-12-09T00:22:33.778-03:00 orders rid=717c619b893f POST /internal/orders/DT-654E2F94/payment-approved 200 24ms
+2026-12-09T00:22:35.908-03:00 orders rid=d9c665966c27 POST /orders 201 26ms
+2026-12-09T00:22:38.631-03:00 orders rid=b24485aa36c5 GET /admin/orders 200 1ms
+2026-12-09T00:22:38.700-03:00 orders rid=5ac2f6267602 GET /orders/DT-8EE7C264 200 1ms
+2026-12-09T00:22:38.738-03:00 orders rid=5ac2f6267602 GET /orders/DT-654E2F94 200 0ms
+2026-12-09T00:22:39.582-03:00 orders rid=40a4ed134697 PUT /admin/orders/DT-8EE7C264/status 200 2ms
+2026-12-09T00:22:39.595-03:00 orders rid=ab02fe71b002 GET /admin/orders 200 1ms
+2026-12-09T00:22:39.622-03:00 orders rid=cc69d870270c GET /orders/DT-654E2F94 200 0ms
+2026-12-09T00:22:41.173-03:00 orders rid=ec846a30ab75 GET /orders/DT-8EE7C264 200 1ms
+2026-12-09T00:22:41.309-03:00 orders rid=c9eec283d3bb GET /admin/orders 200 1ms
+2026-12-09T00:22:41.333-03:00 orders rid=67692c58adde GET /orders/DT-8EE7C264 200 0ms
+2026-12-09T00:22:41.649-03:00 orders rid=c22b579817d8 GET /admin/orders/DT-8EE7C264/dispatch-order 200 16ms
+2026-12-09T00:22:42.872-03:00 orders rid=f1af72fdcdd5 GET /orders 200 1ms
+2026-12-09T00:22:46.464-03:00 orders rid=99430f31c8de GET /orders/DT-8EE7C264 200 0ms
+2026-12-09T00:22:47.252-03:00 orders rid=00e9c3e604a8 GET /orders/DT-654E2F94 200 1ms
+2026-12-09T00:22:50.201-03:00 orders rid=74a4f7b7aa45 GET /orders/DT-654E2F94 200 0ms

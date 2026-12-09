@@ -1,0 +1,18 @@
+# 2026-12-09T00:20:22-03:00 inicio de graphql
+2026-12-09T00:20:33.557-03:00 graphql secreto ref=graphql_in origen=env
+2026-12-09T00:20:33.560-03:00 graphql secreto ref=orders_in origen=env
+2026-12-09T00:20:33.613-03:00 graphql secreto ref=inventory_in origen=env
+2026-12-09T00:20:33.625-03:00 graphql secreto ref=payments_in origen=env
+2026-12-09T00:20:33.654-03:00 graphql rid=2081485ef881 POST /graphql 200 99ms
+2026-12-09T00:20:40.340-03:00 graphql rid=337bce674e6a POST /graphql 200 16ms
+2026-12-09T00:20:51.109-03:00 graphql rid=5294828c5120 POST /graphql 200 4100ms
+2026-12-09T00:20:58.025-03:00 graphql rid=1df5dfb05e61 POST /graphql 200 57ms
+La consulta 'anónima' excede la profundidad máxima de 4 (tiene 5)
+
+GraphQL request:1:1
+1 | {__schema{types{fields{type{ofType{name}}}}}}
+  | ^
+2026-12-09T00:20:58.803-03:00 graphql rid=6cf911f6c760 POST /graphql 200 2ms
+2026-12-09T00:21:00.611-03:00 graphql rid=6baccd6766f4 POST /graphql 200 46ms
+2026-12-09T00:21:01.471-03:00 graphql secreto ref=clients_in origen=env
+2026-12-09T00:21:01.480-03:00 graphql rid=60a8439bcb9c POST /graphql 200 38ms

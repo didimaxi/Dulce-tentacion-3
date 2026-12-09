@@ -1,0 +1,9 @@
+# rid 950f5984da61 en backend/logs/20261209-002104/ (consultado 2026-12-09T00:21:17-03:00)
+auth.log: 2026-12-09T00:21:16.567-03:00 auth rid=950f5984da61 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:21:16.679-03:00 gateway rid=950f5984da61 G01 POST /api/v1/graphql -> graphql 200 114ms
+graphql.log: 2026-12-09T00:21:16.678-03:00 graphql rid=950f5984da61 POST /graphql 200 105ms
+inventory.log: 2026-12-09T00:21:16.647-03:00 inventory rid=950f5984da61 GET /products/batch 200 1ms
+inventory.log: 2026-12-09T00:21:16.667-03:00 inventory rid=950f5984da61 GET /products/batch 200 0ms
+orders.log: 2026-12-09T00:21:16.627-03:00 orders rid=950f5984da61 GET /orders 200 1ms
+payments.log: 2026-12-09T00:21:16.658-03:00 payments rid=950f5984da61 GET /orders/DT-4E5D2E22/payments 404 1ms
+payments.log: 2026-12-09T00:21:16.676-03:00 payments rid=950f5984da61 GET /orders/DT-395AA5AE/payments 200 0ms

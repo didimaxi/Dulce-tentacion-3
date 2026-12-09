@@ -1,0 +1,3 @@
+# rid ec4394139c65 en backend/logs/20261209-001126/ (consultado 2026-12-09T00:14:59-03:00)
+auth.log: 2026-12-09T00:14:55.818-03:00 auth rid=ec4394139c65 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:14:57.836-03:00 gateway rid=ec4394139c65 S14 POST /api/v1/orders/DT-9C3BFCEF/payments -> payments 502 2021ms

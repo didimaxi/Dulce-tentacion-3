@@ -1,0 +1,4 @@
+# rid 6cf911f6c760 en backend/logs/20261209-002022/ (consultado 2026-12-09T00:20:58-03:00)
+auth.log: 2026-12-09T00:20:58.798-03:00 auth rid=6cf911f6c760 POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:20:58.804-03:00 gateway rid=6cf911f6c760 G01 POST /api/v1/graphql -> graphql 200 9ms
+graphql.log: 2026-12-09T00:20:58.803-03:00 graphql rid=6cf911f6c760 POST /graphql 200 2ms

@@ -1,0 +1,14 @@
+# 2026-12-09T00:21:05-03:00 inicio de payments
+2026-12-09T00:21:13.753-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:21:13.753-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T00:21:13.816-03:00 payments rid=59f3476dab9a POST /orders/DT-395AA5AE/payments 201 65ms
+2026-12-09T00:21:13.927-03:00 payments rid=b98a6d2b4c8b POST /sandbox/PAG-AFDCEE5B/aprobar 200 102ms
+2026-12-09T00:21:16.658-03:00 payments rid=950f5984da61 GET /orders/DT-4E5D2E22/payments 404 1ms
+2026-12-09T00:21:16.676-03:00 payments rid=950f5984da61 GET /orders/DT-395AA5AE/payments 200 0ms
+2026-12-09T00:21:20.415-03:00 payments rid=2ea5efa9c73b GET /orders/DT-395AA5AE/payments 200 0ms
+2026-12-09T00:21:23.184-03:00 payments rid=82608920a8e3 GET /orders/DT-4E5D2E22/payments 404 0ms
+2026-12-09T00:21:27.081-03:00 payments rid=e1b4d956faf0 GET /orders/DT-395AA5AE/payments 200 0ms
+# 2026-12-09T00:21:35-03:00 inicio de payments
+2026-12-09T00:21:41.331-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:21:41.332-03:00 payments rid=e7a9096e7316 GET /orders/DT-4E5D2E22/payments 404 2ms
+2026-12-09T00:21:41.350-03:00 payments rid=e7a9096e7316 GET /orders/DT-395AA5AE/payments 200 0ms

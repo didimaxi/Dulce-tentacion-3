@@ -1,0 +1,5 @@
+# rid 337bce674e6a en backend/logs/20261209-002022/ (consultado 2026-12-09T00:20:41-03:00)
+auth.log: 2026-12-09T00:20:40.319-03:00 auth rid=337bce674e6a POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:20:40.342-03:00 gateway rid=337bce674e6a G01 POST /api/v1/graphql -> graphql 200 25ms
+graphql.log: 2026-12-09T00:20:40.340-03:00 graphql rid=337bce674e6a POST /graphql 200 16ms
+orders.log: 2026-12-09T00:20:40.339-03:00 orders rid=337bce674e6a GET /orders/DT-BA601A96 404 1ms

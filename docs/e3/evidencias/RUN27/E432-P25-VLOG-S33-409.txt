@@ -1,0 +1,4 @@
+# rid 6090679b350f en backend/logs/20261209-002145/ (consultado 2026-12-09T00:22:15-03:00)
+auth.log: 2026-12-09T00:22:14.828-03:00 auth rid=6090679b350f POST /introspect 200 0ms
+gateway.log: 2026-12-09T00:22:14.833-03:00 gateway rid=6090679b350f S33 GET /api/v1/admin/orders/DT-76E25B51/dispatch-order -> orders 409 7ms
+orders.log: 2026-12-09T00:22:14.832-03:00 orders rid=6090679b350f GET /admin/orders/DT-76E25B51/dispatch-order 409 0ms

@@ -1,0 +1,7 @@
+# rid 40674b83e625 en backend/logs/20261209-001522/ (consultado 2026-12-09T00:18:28-03:00)
+auth.log: 2026-12-09T00:18:05.215-03:00 auth rid=40674b83e625 POST /introspect 200 0ms
+clients.log: 2026-12-09T00:18:05.271-03:00 clients rid=40674b83e625 GET /internal/clients/USR-6F769D91 200 1ms
+gateway.log: 2026-12-09T00:18:05.280-03:00 gateway rid=40674b83e625 S16b POST /api/v1/payments/sandbox/PAG-826AC3DA/aprobar -> payments 200 69ms
+inventory.log: 2026-12-09T00:18:05.241-03:00 inventory rid=40674b83e625 POST /reservations/DT-54DE19BF/commit 200 3ms
+orders.log: 2026-12-09T00:18:05.275-03:00 orders rid=40674b83e625 POST /internal/orders/DT-54DE19BF/payment-approved 200 44ms
+payments.log: 2026-12-09T00:18:05.279-03:00 payments rid=40674b83e625 POST /sandbox/PAG-826AC3DA/aprobar 200 59ms

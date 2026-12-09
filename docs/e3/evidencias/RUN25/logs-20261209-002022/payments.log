@@ -1,0 +1,16 @@
+# 2026-12-09T00:20:22-03:00 inicio de payments
+2026-12-09T00:20:30.770-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:20:30.770-03:00 payments secreto ref=orders_in origen=env
+2026-12-09T00:20:30.836-03:00 payments rid=c1b4651c04fe POST /orders/DT-BA601A96/payments 201 68ms
+2026-12-09T00:20:30.908-03:00 payments rid=4d90f49cb629 POST /sandbox/PAG-DC045908/aprobar 200 63ms
+2026-12-09T00:20:33.634-03:00 payments rid=2081485ef881 GET /orders/DT-82E94596/payments 404 1ms
+2026-12-09T00:20:33.653-03:00 payments rid=2081485ef881 GET /orders/DT-BA601A96/payments 200 0ms
+2026-12-09T00:20:37.224-03:00 payments rid=494780ba72d9 GET /orders/DT-BA601A96/payments 200 0ms
+2026-12-09T00:20:39.957-03:00 payments rid=a0c815a8d377 GET /orders/DT-82E94596/payments 404 1ms
+2026-12-09T00:20:43.842-03:00 payments rid=b91d586888a2 GET /orders/DT-BA601A96/payments 200 0ms
+# 2026-12-09T00:20:51-03:00 inicio de payments
+2026-12-09T00:20:58.005-03:00 payments secreto ref=payments_in origen=env
+2026-12-09T00:20:58.006-03:00 payments rid=1df5dfb05e61 GET /orders/DT-82E94596/payments 404 2ms
+2026-12-09T00:20:58.024-03:00 payments rid=1df5dfb05e61 GET /orders/DT-BA601A96/payments 200 0ms
+2026-12-09T00:21:00.610-03:00 payments rid=6baccd6766f4 GET /orders/DT-BA601A96/payments 200 0ms
+2026-12-09T00:21:01.470-03:00 payments rid=60a8439bcb9c GET /orders/DT-BA601A96/payments 403 0ms
