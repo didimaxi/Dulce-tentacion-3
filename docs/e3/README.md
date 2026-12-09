@@ -13,14 +13,14 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Inventario de flujos con riesgo y prioridad | 1 | [01-linea-base.md §6](01-linea-base.md), [inventario-flujos.csv](inventario-flujos.csv) | Redactado; falta asignar responsables |
 | Diagrama del recorrido de las solicitudes | 1 | [01-linea-base.md §7](01-linea-base.md) | Redactado |
 | Limitaciones iniciales y clasificación de dependencias | 1 | [01-linea-base.md §4.4, §5](01-linea-base.md) | Redactado |
-| Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Borrador v0.4: 17 requisitos, 35 criterios; falta revisión cruzada para congelar 1.0 |
-| Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.4: 34 fichas; D01 resuelta; falta revisión cruzada |
+| Matriz de requisitos y criterios de aceptación | 2 | [02-criterios-y-protocolos.md §1, §2, §7](02-criterios-y-protocolos.md), [matriz-requisitos-ca-pruebas.csv](matriz-requisitos-ca-pruebas.csv) | Versión 1.0 (congelada el 2026-12-08): 17 requisitos, 35 criterios |
+| Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Versión 1.0: 34 fichas; revisión entre integrantes pendiente |
 | Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00–I06 integrados y pre-verificados; verificación del equipo pendiente ([verificacion-I00.md](verificacion-I00.md)). Guías para la defensa en [explicaciones/](explicaciones/) |
 | Guion de ejecución (paso a paso en Windows) | 4 | [guion-ejecucion.md](guion-ejecucion.md) | Listo; usar con el protocolo 1.0 |
 | Plan de ejecuciones (21 RUN) | 4 | [plan-ejecuciones.csv](plan-ejecuciones.csv) | Listo: ejecución 1 automatizada, ejecución 2 manual |
 | Suite E2E (ejecución 1) | 4 y 7 | [pruebas-e2e/](../../pruebas-e2e/README.md), `ejecutar-suite-e2e.bat` | Lista y ensayada en la VM del asistente (el ensayo no es evidencia); espera el protocolo 1.0 |
 | Planilla de resultados (97 filas) | 4 y 6 | [planilla-resultados.csv](planilla-resultados.csv) | Vacía; la completa `e3 cerrar` |
-| Revisión cruzada del protocolo | 2 | [revision-cruzada.md](revision-cruzada.md), [revision-cruzada.csv](revision-cruzada.csv) | Lista para completar (17 fichas por integrante) |
+| Revisión cruzada del protocolo | 2 | [revision-cruzada.md](revision-cruzada.md), [revision-cruzada.csv](revision-cruzada.csv) | Revisión técnica del asistente hecha (protocolo 1.0 por delegación de Esteban); **revisión entre integrantes pendiente** |
 | Contratos actualizados | 3 | [contratos.md](contratos.md) | Redactado: 36 rutas, GraphQL, contratos internos y 14 diferencias (C01–C14) |
 | Registro de ejecuciones y fichas RUN | 4 | [04-ejecuciones.md](04-ejecuciones.md), `evidencias/RUNnn/ficha.md` | Listo (`e3 nuevo` / `e3 cerrar`); sin ejecuciones formales |
 | Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención y ayudas listas; sin evidencias |

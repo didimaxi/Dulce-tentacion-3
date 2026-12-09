@@ -1,35 +1,35 @@
 ﻿Ficha;Bloque;Título;Criterios;Prioridad;Revisa;1. ¿Se ejecuta sin interpretar? (Sí/No);2. ¿El resultado esperado se puede observar sin dudas? (Sí/No);3. ¿Datos y preparación claros? (Sí/No);4. ¿Las verificaciones (V-…) bastan para decidir? (Sí/No);Observación del revisor;Corrección propuesta;Punto a decidir (del asistente);Decisión del equipo
-P01;A;El catálogo coincide con el backend;CA01;1;Maximiliano;;;;;;;;
-P02;A;Producto agotado no se puede agregar;CA02;1;Maximiliano;;;;;;;;
-P03;A;Inventory demorado o caído y recuperación;CA03;1;Maximiliano;;;;;;;;
-P04;B;Inicio de sesión y persistencia;CA05;1;Maximiliano;;;;;;;;
-P05;B;Clave incorrecta;CA06;1;Maximiliano;;;;;;;;
-P06;B;Acción protegida sin sesión y con la sesión vencida;CA07;1;Maximiliano;;;;;;;"b) exige esperar 16 min; ¿se mantiene una sola vez (RUN03)?";
-P07;B;Cierre de sesión;CA08;1;Maximiliano;;;;;;;;
-P08;C;Confirmar pedido;CA09;1;Maximiliano;;;;;;;;
-P09;C;Comuna fuera de cobertura;CA10;1;Maximiliano;;;;;;;;
-P10;C;Cantidad mayor al stock;CA10;1;Maximiliano;;;;;;;;
-P11;C;Pago aprobado, boleta y persistencia;CA11, CA15;1;Maximiliano;;;;;;;;
-P12;C;Pago rechazado;CA12;1;Maximiliano;;;;;;;;
-P13;C;Pago repetido y aprobación duplicada;CA13;1;Maximiliano;;;;;;;a) depende de la velocidad del doble clic: ¿basta con verificar un solo pagoId en Red?;
-P14;C;Doble envío del pedido;CA14;1;Maximiliano;;;;;;;Mide la protección de la interfaz, no la del servidor (A13). ¿Queda claro en la conclusión?;
-P15;C;Payments caído al pagar y recuperación;CA16;1;Maximiliano;;;;;;;;
-P16;C;Aviso del proveedor con firma o monto inválidos;CA17;1;Maximiliano;;;;;;;;
-P17;D;Historial agregado;CA18;1;Esteban;;;;;;;;
-P18;D;Pedido ajeno;CA19;1;Esteban;;;;;;;;
-P19;D;Payments caído en Mis pedidos;CA21;1;Esteban;;;;;;;;
-P20;D;Consulta que excede el límite;CA22;1;Esteban;;;;;;;La pre-verificación anticipa que FALLA (A10). Confirmar que el criterio no se toca;
-P21;D;GraphQL sin sesión;CA23;1;Esteban;;;;;;;;
-P22;D;Campo `cliente` según el rol;CA20;1;Esteban;;;;;;;;
-P23;E;Panel por orden de llegada y avance de estado;CA24, CA25;1;Esteban;;;;;;;;
-P24;E;Cliente en el panel de despacho;CA27;1;Esteban;;;;;;;;
-P25;E;Transición inválida y orden sin pago;CA26;1;Esteban;;;;;;;;
-P26;F;Secretos desde Vault;CA28;1;Esteban;;;;;;;Depende de D04 (Docker). Sin Docker queda bloqueada: ¿lo aceptan así?;
-P27;F;Revisión responsiva de todas las páginas;CA29;1;Esteban;;;;;;;;
-P28;F;Registro y verificación de correo;CA30;2;Esteban;;;;;;;;
-P29;F;Anulación;CA31;2;Esteban;;;;;;;Preparación: pedido en preparación vía panel de despacho (I05);
-P30;F;Mi perfil;CA32;2;Esteban;;;;;;;;
-P31;F;Disponibilidad desde el panel de productos;CA33;2;Esteban;;;;;;;Interruptor de disponibilidad: ver C15 en contratos.md;
-P32;F;Reporte de ventas;CA34;2;Esteban;;;;;;;C13: un pedido pagado y luego anulado sigue en el reporte. ¿Agregar una ficha que lo pruebe?;
-P33;F;Mantenedores por API;CA35;3;Esteban;;;;;;;CA35 queda parcial: la creación por S24/S28 no tiene prueba automatizada;
-P34;A;Búsqueda sin resultados;CA04;2;Maximiliano;;;;;;;;
+P01;A;El catálogo coincide con el backend;CA01;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; la suite compara las 18 tarjetas con S01 y 3 productos con S18.";;;
+P02;A;Producto agotado no se puede agregar;CA02;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; incluye restauración.";;;
+P03;A;Inventory demorado o caído y recuperación;CA03;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable en dos variantes; la variante a usa otra sesión de run_all (se declara en la RUN).";;;
+P04;B;Inicio de sesión y persistencia;CA05;1;Maximiliano;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable. La V-RED de S05 no debe guardar Set-Cookie (la suite no guarda cabeceras).;;;
+P05;B;Clave incorrecta;CA06;1;Maximiliano;No (antes de 1.0);No (antes de 1.0);Sí;Sí;[Asistente, 2026-12-08] Ambigüedad: la pantalla muestra el mensaje con punto final.;Mensajes por contenido (regla general del §5, versión 1.0).;;
+P06;B;Acción protegida sin sesión y con la sesión vencida;CA07;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; b) exige 16 min reales.";;"b) exige esperar 16 min; ¿se mantiene una sola vez (RUN03)?";"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Se mantiene una sola vez (RUN03), como dice el plan."
+P07;B;Cierre de sesión;CA08;1;Maximiliano;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P08;C;Confirmar pedido;CA09;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; total esperado 2 × precio de S01.";;;
+P09;C;Comuna fuera de cobertura;CA10;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; la comuna se escribe (la lista solo sugiere).";;;
+P10;C;Cantidad mayor al stock;CA10;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; requiere preparar-bloque C.";;;
+P11;C;Pago aprobado, boleta y persistencia;CA11, CA15;1;Maximiliano;No (antes de 1.0);Sí;Sí;Sí;[Asistente, 2026-12-08] Ambigüedad: no decía desde dónde se pulsa Pagar.;Pagar = botón del checkout del pedido (destino del enlace de Mis pedidos). Aplicado en 1.0.;;
+P12;C;Pago rechazado;CA12;1;Maximiliano;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P13;C;Pago repetido y aprobación duplicada;CA13;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; a) depende del doble clic.";;a) depende de la velocidad del doble clic: ¿basta con verificar un solo pagoId en Red?;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Basta verificar que todas las S14 traen el mismo pagoId."
+P14;C;Doble envío del pedido;CA14;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; mide la protección de la interfaz (A13).";;Mide la protección de la interfaz, no la del servidor (A13). ¿Queda claro en la conclusión?;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Sí; la conclusión dirá que es protección de la interfaz."
+P15;C;Payments caído al pagar y recuperación;CA16;1;Maximiliano;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; el mensaje incluye el código de seguimiento (se compara por contenido).";Cubierto por la regla de mensajes por contenido.;;
+P16;C;Aviso del proveedor con firma o monto inválidos;CA17;1;Maximiliano;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable por pytest con run_all en marcha.;;;
+P17;D;Historial agregado;CA18;1;Esteban;No (antes de 1.0);No (antes de 1.0);Sí;Sí;"[Asistente, 2026-12-08] Ambigüedad: ""sin pago"" no decía cómo se ve en pantalla.";"""sin pago iniciado"" en la tarjeta y pago: null en G01. Aplicado en 1.0.";;
+P18;D;Pedido ajeno;CA19;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable (ruta fijada en 0.4).;;;
+P19;D;Payments caído en Mis pedidos;CA21;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P20;D;Consulta que excede el límite;CA22;1;Esteban;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; en los ensayos falla (A10).";;La pre-verificación anticipa que FALLA (A10). Confirmar que el criterio no se toca;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] El criterio no se toca; si falla, incidencia y corrección en la Etapa 5."
+P21;D;GraphQL sin sesión;CA23;1;Esteban;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; G01 se prueba con fetch porque la pantalla no consulta sin sesión.";;;
+P22;D;Campo `cliente` según el rol;CA20;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P23;E;Panel por orden de llegada y avance de estado;CA24, CA25;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable (filtro fijado en 0.4). La lista tarda ~2 s en actualizarse tras avanzar.;;;
+P24;E;Cliente en el panel de despacho;CA27;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P25;E;Transición inválida y orden sin pago;CA26;1;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;
+P26;F;Secretos desde Vault;CA28;1;Esteban;No;Sí;Sí;Sí;[Asistente, 2026-12-08] No ejecutable sin Docker (D04).;;Depende de D04 (Docker). Sin Docker queda bloqueada: ¿lo aceptan así?;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Se acepta bloqueada sin Docker (D04); RI05 no demostrado."
+P27;F;Revisión responsiva de todas las páginas;CA29;1;Esteban;No (antes de 1.0);Sí;Sí;Sí;"[Asistente, 2026-12-08] Ambigüedad: ""las 9 páginas y las nuevas"" sin lista.";17 páginas (9 + 8 nuevas), lista en el guion. Aplicado en 1.0.;;
+P28;F;Registro y verificación de correo;CA30;2;Esteban;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; el código de verificación debe taparse en la evidencia.";;;
+P29;F;Anulación;CA31;2;Esteban;No (antes de 1.0);Sí;No (antes de 1.0);Sí;[Asistente, 2026-12-08] Ambigüedad menor: cómo se avanza el pedido a EN_PREPARACION.;Avance con la cuenta de despacho (panel o S32). Aplicado en 1.0.;Preparación: pedido en preparación vía panel de despacho (I05);"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Resuelto en la redacción 1.0."
+P30;F;Mi perfil;CA32;2;Esteban;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable con la pantalla del I06.;;;
+P31;F;Disponibilidad desde el panel de productos;CA33;2;Esteban;No (antes de 1.0);Sí;Sí;Sí;"[Asistente, 2026-12-08] Ambigüedad: nombraba un ""panel de productos"" que ahora se llama Productos y stock.";Nombre real de la pantalla y del interruptor. Aplicado en 1.0.;Interruptor de disponibilidad: ver C15 en contratos.md;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] Resuelto en la redacción 1.0; C15 queda declarado."
+P32;F;Reporte de ventas;CA34;2;Esteban;No (antes de 1.0);No (antes de 1.0);No (antes de 1.0);Sí;[Asistente, 2026-12-08] Ambigüedad: si hay otras ventas del día el total no coincide.;Precondición: desde EI, sin otras ventas del día. Aplicado en 1.0.;C13: un pedido pagado y luego anulado sigue en el reporte. ¿Agregar una ficha que lo pruebe?;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] No se agrega ficha ahora; C13 queda como observación y riesgo pendiente en las conclusiones."
+P33;F;Mantenedores por API;CA35;3;Esteban;Sí;Sí;Sí;Sí;"[Asistente, 2026-12-08] Ejecutable; CA35 queda parcial.";;CA35 queda parcial: la creación por S24/S28 no tiene prueba automatizada;"[Decidido por el asistente con la delegación de Esteban, 2026-12-08; pendiente de confirmación del equipo] CA35 se declara parcialmente cubierto."
+P34;A;Búsqueda sin resultados;CA04;2;Maximiliano;Sí;Sí;Sí;Sí;[Asistente, 2026-12-08] Ejecutable.;;;

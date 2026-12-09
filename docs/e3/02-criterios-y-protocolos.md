@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolos de prueba
 
-**Versión del protocolo: 0.5 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
+**Versión del protocolo: 1.0** · Congelada: 2026-12-08 (America/Santiago) · Revisión técnica: asistente de IA por delegación de Esteban Yanes; **pendiente la revisión entre integrantes** que pide la pauta (§9)
 
 Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2) — **cumplida el 2026-12-08**, y (3) el resultado de la verificación del incremento I00 en Windows. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
 
@@ -137,6 +137,8 @@ Aprobada, fallida, bloqueada o no ejecutada (Etapa 4). Un rechazo previsto (403,
 
 Formato de cada ficha: **Identificación**, **Precondiciones**, **Procedimiento**, **Resultado esperado**, **Verificación** y **Restauración**. El resultado observado no va aquí: se registra en cada ejecución (RUN).
 
+**Mensajes.** Un mensaje entre comillas en un resultado esperado se comprueba por contenido: la pantalla puede agregar puntuación final o el código de seguimiento (`X-Request-Id`) sin que la prueba falle. Lo que no puede cambiar es el sentido del mensaje.
+
 **Modo de ejecución (desde 0.5).** La ejecución 1 (RUN01–RUN10 y RUN21) la hace la suite automatizada [`pruebas-e2e`](../../pruebas-e2e/README.md) en el PC de un integrante, con Chrome o Edge reales controlados por Playwright y lanzada por ese integrante. La ejecución 2 (RUN11–RUN20) la hace otro integrante a mano, en su propio PC, siguiendo el [guion](guion-ejecucion.md). Las fichas son las mismas en ambos casos.
 
 En las precondiciones, "versión" es siempre la etiqueta o commit que declare la RUN, y "entorno" es Windows con `run_all.py` en modo local, salvo P26 (Docker). Todas las pruebas de prioridad 1 se ejecutan en escritorio (1366×768) y en móvil emulado (390×844), en dos ejecuciones independientes desde EI.
@@ -249,7 +251,7 @@ Orden: P09 → P10 → P08 → P14 → P11 → P13 → P12 → P15 → P16. Prep
 **P11 — Pago aprobado, boleta y persistencia**
 - Identificación: F07 · RF02, RF04, RF07, RI01 · CA11, CA15 · RC2 éxito (parte 2)
 - Precondiciones: el pedido de P08 en `PENDIENTE_PAGO`
-- Procedimiento: 1) Pagar. 2) En `pago.html`, Aprobar. 3) Abrir la boleta. 4) Recargar. 5) Cerrar sesión, volver a entrar y abrir Mis pedidos
+- Procedimiento: 1) Pagar (botón "Pagar" del checkout del pedido, que es también el destino del enlace "Pagar" de Mis pedidos). 2) En `pago.html`, Aprobar. 3) Abrir la boleta. 4) Recargar. 5) Cerrar sesión, volver a entrar y abrir Mis pedidos
 - Resultado esperado: el de CA11 y CA15
 - Verificación: V-UI (pago aprobado, boleta, estado tras la nueva sesión), V-RED (S14, S16b, S17), V-LOG (rid de S16b en gateway, payments, orders, inventory `commit` y clients), V-API + V-DB (`pedido DT-…`: `PAGADO`, 1 venta, 1 boleta, 1 evento), V-OUT
 - Restauración: continúa en P13
@@ -294,7 +296,7 @@ Preparación al inicio del bloque: `e3_verificar.py crear-pedido cliente1@ejempl
 - Identificación: F08 · RI04, RF07 · CA18 · RC3 éxito
 - Precondiciones: sesión de cliente1
 - Procedimiento: abrir Mis pedidos; en Red, ubicar la solicitud G01
-- Resultado esperado: una sola G01 `miHistorial`; DT-1 `PAGADO` con pago `APROBADO` y DT-2 `PENDIENTE_PAGO` sin pago; ítems con descripción; totales iguales a V-API
+- Resultado esperado: una sola G01 `miHistorial`; DT-1 `PAGADO` con pago `APROBADO` y DT-2 `PENDIENTE_PAGO` sin pago (la tarjeta dice "sin pago iniciado" y G01 devuelve `pago: null`); ítems con descripción; totales iguales a V-API
 - Verificación: V-UI, V-RED (consulta y respuesta G01), V-LOG (rid de G01 en graphql, orders, inventory `/products/batch` y payments), V-API de DT-1 y DT-2
 - Restauración: ninguna
 
@@ -381,7 +383,7 @@ Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar
 **P27 — Revisión responsiva de todas las páginas**
 - Identificación: F18 y pantallas nuevas · RI06 · CA29
 - Precondiciones: EI; DevTools en 1366×768 y en 390×844
-- Procedimiento: recorrer las 9 páginas y las nuevas; abrir el menú, el modal de acceso, el carrito y el checkout; provocar un error de validación en el checkout
+- Procedimiento: recorrer las 17 páginas (las 9 originales y las 8 nuevas, listadas en el guion); abrir el menú, el modal de acceso, el carrito y el checkout; provocar un error de validación en el checkout
 - Resultado esperado: el de CA29
 - Verificación: V-UI por página y viewport
 - Restauración: ninguna
@@ -396,7 +398,7 @@ Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar
 
 **P29 — Anulación** (prioridad 2)
 - Identificación: F09 · RF03 · CA31
-- Precondiciones: un pedido pagado y otro `EN_PREPARACION` (preparación con `crear-pedido --pagar` y avance con despacho)
+- Precondiciones: un pedido pagado y otro `EN_PREPARACION` (preparación con `crear-pedido --pagar` y avance a `EN_PREPARACION` con la cuenta de despacho, desde el panel o con S32)
 - Procedimiento: anular el pagado con `Cliente cambió de opinión`; intentar anular el que está en preparación
 - Resultado esperado: el de CA31; V-API muestra el stock repuesto
 - Verificación: V-UI, V-RED, V-API + V-DB
@@ -413,14 +415,14 @@ Preparación al inicio del bloque: `crear-pedido cliente1@ejemplo.cl 1 1 --pagar
 **P31 — Disponibilidad desde el panel de productos** (prioridad 2)
 - Identificación: F12 · RF06, RF09 · CA33
 - Precondiciones: sesión de admin
-- Procedimiento: marcar PROD-C como no disponible; abrir la Carta en otra ventana sin sesión
+- Procedimiento: en "Productos y stock" (`admin-productos.html`), desactivar "Disponible para la venta" de PROD-C y pulsar "Guardar disponibilidad"; abrir la Carta en otra ventana sin sesión
 - Resultado esperado: S22 200; PROD-C aparece "Agotado"
 - Verificación: V-UI (ambas pantallas), V-RED, V-API
 - Restauración: EI
 
 **P32 — Reporte de ventas** (prioridad 2)
 - Identificación: F15 · RF08 · CA34
-- Precondiciones: tres pedidos pagados del día (preparación con `crear-pedido --pagar`); sesión de dueño
+- Precondiciones: desde EI, sin otras ventas del día, tres pedidos pagados (preparación con `crear-pedido --pagar`); sesión de dueño
 - Procedimiento: pedir el reporte por día de hoy; luego con `desde` posterior a `hasta`
 - Resultado esperado: el total del día = suma de los totales de los tres pedidos (V-API); el rango invertido da 400 `RANGO_INVALIDO`. Se anota la duración de S34 que dejan los logs (dato del ADR, §1)
 - Verificación: V-UI, V-RED, V-LOG, V-API
@@ -491,6 +493,6 @@ Con este diseño, los 17 requisitos en alcance tienen criterios y pruebas defini
 | 0.3 | 2026-12-08 | Asistente | CA30 y P28 a): el I02 valida el RUN en el navegador, así que un RUN inválido ya no llega al servidor desde la pantalla; la respuesta 400 del servidor se comprueba aparte desde la consola | — (aún no hay ejecuciones formales) |
 | 0.4 | 2026-12-08 | Asistente, al preparar el guion de ejecución | P06 a): desde el I03 el checkout sin sesión no muestra el botón Confirmar (pide iniciar sesión antes), así que S10 no se llama desde la pantalla; el 401 de S10 sin sesión se comprueba desde la consola. CA07 no cambia. P18: la ruta de detalle quedó definida por el I04 (`mis-pedidos.html?id=`). P23: la orden de DT-3 se abre con el filtro "En preparación", porque tras avanzar sale de la lista de pagados | — (aún no hay ejecuciones formales) |
 | 0.5 | 2026-12-08 | Asistente, por decisión del equipo (ejecución mixta) | Ejecución 1 automatizada con la suite `pruebas-e2e` y ejecución 2 manual por otro integrante en otro equipo. En la ejecución 1: las capturas son del navegador controlado (la hora queda en el índice de evidencias, no en la imagen); V-RED es un JSON sin cabeceras; P27 mide automáticamente el desplazamiento horizontal y guarda las capturas; P26 queda bloqueada si no se automatiza Docker; P32 vuelve a EI antes de su preparación, como exige su precondición. Criterios sin cambios | — (aún no hay ejecuciones formales) |
-| 1.0 | | Revisor: integrante distinto de quien implementa cada flujo | Congelar tras la revisión cruzada, la confirmación de D01 (ids de PROD-A/B/C) y el resultado de I00 | — |
+| 1.0 | 2026-12-08 | **Revisión técnica: asistente de IA**, por delegación de Esteban Yanes por razones de tiempo; congelada con su aprobación. **No es la revisión entre integrantes que pide la pauta** (Etapa 2, paso 6): queda pendiente. Si un integrante revisa después y encuentra un problema, se registra como cambio posterior a la 1.0, con las pruebas a repetir. Detalle ficha por ficha en [revision-cruzada.csv](revision-cruzada.csv) | Sin cambios de criterios. Redacción: comparación de mensajes por contenido (§5); P11 (dónde está "Pagar"); P17 ("sin pago" en pantalla y en G01); P27 (17 páginas); P29 (cómo se avanza el pedido); P31 (nombre de la pantalla y del interruptor); P32 (parte de EI). Puntos a decidir resueltos en el CSV. Condiciones previas: D01 confirmada; I00 pre-verificado y probado en Windows (ensayo de la suite del 2026-12-08) | — (aún no hay ejecuciones formales) |
 
 Criterio de la revisión cruzada (Etapa 2): quien revisa debe poder ejecutar cada ficha y decidir si aprueba sin interpretar. Anotar aquí cada ficha que no cumpla eso y su corrección.

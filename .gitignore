@@ -10,3 +10,6 @@ pruebas-frontend/node_modules/
 
 # Ensayos de la suite E2E (no son evidencia)
 ensayos-e2e/
+
+# Nombre de quien lanza la suite (local)
+pruebas-e2e/ejecutor.txt

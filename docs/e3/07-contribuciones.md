@@ -42,8 +42,8 @@ Estas filas se completan con evidencia a medida que ocurren:
 
 | Aporte | Integrante | Respaldo |
 |---|---|---|
-| Revisión cruzada del protocolo, bloques A–C | Maximiliano | [revision-cruzada.csv](revision-cruzada.csv) completado |
-| Revisión cruzada del protocolo, bloques D–F | Esteban | [revision-cruzada.csv](revision-cruzada.csv) completado |
+| Revisión técnica del protocolo para congelar la 1.0: hecha por el asistente por delegación de Esteban (2026-12-08), por falta de tiempo; Esteban aprobó la congelación | Esteban (decisión), asistente (revisión) | §9 del protocolo; filas "[Asistente]" de [revision-cruzada.csv](revision-cruzada.csv) |
+| Revisión entre integrantes que pide la pauta: **pendiente** (Maximiliano bloques A–C, Esteban D–F) | | Columnas del CSV completadas por cada uno |
 | Ejecución 1 (RUN01–RUN10 y RUN21): lanzar la suite automatizada, revisar las capturas y registrar las incidencias | Esteban (propuesto) | Campo "Ejecutor" de cada `evidencias/RUNnn/ficha.md` ("lanzada por …") |
 | Ejecución 2 (RUN11–RUN20), en su propio PC | Maximiliano (propuesto) | Campo "Ejecutor" de cada ficha; comprobación §8.6 de la línea base |
 | Análisis de incidencias y decisión de correcciones | | [05-incidencias.md](05-incidencias.md) |

@@ -24,7 +24,12 @@ echo [1/2] Instalando la herramienta de pruebas Playwright (solo la primera vez)
   exit /b 1
 )
 echo.
-set /p E2E_EJECUTOR=Tu nombre (queda en cada ficha como quien lanzo la suite): 
+if exist "..\pruebas-e2e\ejecutor.txt" (
+  set /p E2E_EJECUTOR=<"..\pruebas-e2e\ejecutor.txt"
+) else (
+  set /p E2E_EJECUTOR=Tu nombre ^(queda en cada ficha como quien lanzo la suite^): 
+)
+echo Ejecutor: %E2E_EJECUTOR%
 echo.
 echo [2/2] Ejecutando. Dura alrededor de una hora (RUN03 espera 16 minutos a proposito).
 echo       No cierres esta ventana ni uses el puerto 8000 mientras corre.

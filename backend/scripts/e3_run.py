@@ -88,9 +88,14 @@ def esperado(p, fichas, ca):
 
 
 def git_describe():
+    """Versión del código. "-dirty" solo si cambió algo fuera de docs/e3: las fichas, la planilla y los índices
+    que escriben las propias RUN no alteran el código que se está probando."""
     try:
-        return subprocess.run(["git", "describe", "--tags", "--always", "--dirty"], cwd=REPO, capture_output=True,
-                              text=True, timeout=10).stdout.strip() or "(anotar a mano)"
+        v = subprocess.run(["git", "describe", "--tags", "--always"], cwd=REPO, capture_output=True,
+                           text=True, timeout=10).stdout.strip() or "(anotar a mano)"
+        sucio = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", ".", ":(exclude)docs/e3"], cwd=REPO,
+                               capture_output=True, timeout=10).returncode != 0
+        return v + ("-dirty" if sucio else "")
     except Exception:
         return "(git no disponible: anotar a mano)"
 
