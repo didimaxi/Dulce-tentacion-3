@@ -22,13 +22,13 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Planilla de resultados (97 filas) | 4 y 6 | [planilla-resultados.csv](planilla-resultados.csv) | Vacía; la completa `e3 cerrar` |
 | Revisión cruzada del protocolo | 2 | [revision-cruzada.md](revision-cruzada.md), [revision-cruzada.csv](revision-cruzada.csv) | Revisión técnica del asistente hecha (protocolo 1.0 por delegación de Esteban); **revisión entre integrantes pendiente** |
 | Contratos actualizados | 3 | [contratos.md](contratos.md) | Redactado: 36 rutas, GraphQL, contratos internos y 14 diferencias (C01–C14) |
-| Registro de ejecuciones y fichas RUN | 4 | [04-ejecuciones.md](04-ejecuciones.md), `evidencias/RUNnn/ficha.md` | Listo (`e3 nuevo` / `e3 cerrar`); sin ejecuciones formales |
-| Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Convención y ayudas listas; sin evidencias |
-| Registro de incidencias | 4 y 5 | [05-incidencias.md](05-incidencias.md) | Plantilla lista; sin incidencias formales |
-| Indicadores (cálculo) | 6 | [06-resultados-calculo.md](06-resultados-calculo.md), generado por `e3 indicadores` | Listo. Hoy: cobertura del diseño 100 % (17/17); el resto espera las ejecuciones |
-| Análisis y conclusiones | 6 | `06-resultados.md` | No iniciado (después de las ejecuciones) |
+| Registro de ejecuciones y fichas RUN | 4 | [04-ejecuciones.md](04-ejecuciones.md), `evidencias/RUNnn/ficha.md` | Ejecución 1 (RUN01–RUN10, RUN21, RUN22) y revalidación de la Etapa 5 (RUN23–RUN28) cerradas; ejecución 2 (RUN11–RUN20) pendiente |
+| Paquete de evidencias | 4 | [evidencias/](evidencias/README.md) | Evidencias de las RUN cerradas, con índice en su README; video complementario enlazado |
+| Registro de incidencias | 4 y 5 | [05-incidencias.md](05-incidencias.md) | INC01 (revalidada en RUN25) e INC02 (revalidada en RUN22); correcciones preventivas C11 y C12 |
+| Indicadores (cálculo) | 6 | [06-resultados-calculo.md](06-resultados-calculo.md), generado por `e3 indicadores` | Al cierre de la Etapa 5: cobertura 100 %, ejecución del plan 97,1 %, aprobación observada 100 %, logro demostrado 23,5 % (espera la ejecución 2) |
+| Análisis y conclusiones | 6 | Informe final, secciones 7 y 8 | En el informe; se actualiza al cerrar la ejecución 2 |
 | Matriz de trazabilidad | 7 | [trazabilidad.xlsx](trazabilidad.xlsx) (y `.csv`), generada por `e3 indicadores` | Lista: 55 filas requisito–flujo–pantalla–rol–servicio–criterio–prueba; ejecución, evidencia y conclusión se llenan con las corridas |
-| Informe final y guion de defensa | 7 | `informe-final` | No iniciado |
+| Informe final y guion de defensa | 7 | Documento compartido del equipo (se exporta a PDF para la entrega) | Borrador completo; pendiente actualizar con la ejecución 2 |
 | Bitácora de contribuciones | 7 | [07-contribuciones.md](07-contribuciones.md) | Redactada con lo verificable y la asistencia de IA declarada; la completan los integrantes |
 
 ## Convención de identificadores

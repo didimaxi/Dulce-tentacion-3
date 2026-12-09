@@ -12,6 +12,14 @@ Las evidencias se guardan por ejecución: `evidencias/RUNnn/`. Cada archivo llev
 - Ayudas (`backend\e3.bat`): `e3 siguiente-e` da el próximo número libre; `e3 rid <rid>` extrae las líneas de log; `e3 revisar RUNnn` busca cookies, claves y valores de `.env` en los archivos de texto (no imprime los valores); `e3 cerrar RUNnn` copia los logs de la sesión a `RUNnn/logs-<sesión>/`.
 - Los fallos se conservan igual que los éxitos. Ninguna evidencia se edita después de registrada.
 
+## Material complementario
+
+| Material | Contenido | Versión | Ubicación |
+|---|---|---|---|
+| Video de demostración (6:47) | Compra completa con pago de prueba, verificación de persistencia con `e3 pedido`, Mis pedidos (GraphQL), boleta y rechazo de un cliente en el panel de despacho | Paquete 4, grabado el 2026-12-08 entre 23:15 y 23:22 (-03:00), **anterior a la corrección de INC01 (Etapa 5)** | Zoom Clips de la cuenta UNAB de Maximiliano Corrotea (enlace entregado al docente); no se versiona en git por su tamaño |
+
+No reemplaza a las evidencias E<nnn>: ninguna conclusión del informe se apoya solo en el video.
+
 ## Índice
 
 | Evidencia | RUN | Prueba | Criterio | Fuente | Archivo | Referencia de vinculación (rid, DT-…, PAG-…) |
