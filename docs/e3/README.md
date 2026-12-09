@@ -17,7 +17,8 @@ Regla que sigue todo el expediente: **requisito → criterio de aceptación → 
 | Fichas de prueba (protocolos) | 2 | [02-criterios-y-protocolos.md §5](02-criterios-y-protocolos.md) | Borrador v0.4: 34 fichas; D01 resuelta; falta revisión cruzada |
 | Bitácora de integración | 3 | [03-bitacora-integracion.md](03-bitacora-integracion.md) | I00–I06 integrados y pre-verificados; verificación del equipo pendiente ([verificacion-I00.md](verificacion-I00.md)). Guías para la defensa en [explicaciones/](explicaciones/) |
 | Guion de ejecución (paso a paso en Windows) | 4 | [guion-ejecucion.md](guion-ejecucion.md) | Listo; usar con el protocolo 1.0 |
-| Plan de ejecuciones (21 RUN) | 4 | [plan-ejecuciones.csv](plan-ejecuciones.csv) | Listo |
+| Plan de ejecuciones (21 RUN) | 4 | [plan-ejecuciones.csv](plan-ejecuciones.csv) | Listo: ejecución 1 automatizada, ejecución 2 manual |
+| Suite E2E (ejecución 1) | 4 y 7 | [pruebas-e2e/](../../pruebas-e2e/README.md), `ejecutar-suite-e2e.bat` | Lista y ensayada en la VM del asistente (el ensayo no es evidencia); espera el protocolo 1.0 |
 | Planilla de resultados (97 filas) | 4 y 6 | [planilla-resultados.csv](planilla-resultados.csv) | Vacía; la completa `e3 cerrar` |
 | Revisión cruzada del protocolo | 2 | [revision-cruzada.md](revision-cruzada.md), [revision-cruzada.csv](revision-cruzada.csv) | Lista para completar (17 fichas por integrante) |
 | Contratos actualizados | 3 | [contratos.md](contratos.md) | Redactado: 36 rutas, GraphQL, contratos internos y 14 diferencias (C01–C14) |

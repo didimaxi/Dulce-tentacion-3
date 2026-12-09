@@ -1,22 +1,22 @@
 ﻿RUN;Bloque;Nombre del bloque;Viewport;Ejecucion;Pruebas;Notas
-RUN01;A;RC1 Catálogo;1366x768;1;P01,P02,P03,P34;P34 es prioridad 2: una vez
-RUN02;A;RC1 Catálogo;390x844 (emulado);1;P01,P02,P03;
-RUN03;B;Sesión;1366x768;1;P04,P05,P06,P07;P06 se ejecuta una sola vez (espera de 16 min)
-RUN04;B;Sesión;390x844 (emulado);1;P04,P05,P07;
-RUN05;C;RC2 Compra y pago;1366x768;1;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica)
-RUN06;C;RC2 Compra y pago;390x844 (emulado);1;P09,P10,P08,P14,P11,P13,P12,P15;
-RUN07;D;RC3 Mis pedidos (GraphQL);1366x768;1;P17,P18,P19,P20,P21,P22;P22 una vez; P20 solo escritorio
-RUN08;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);1;P17,P18,P19,P21;
-RUN09;E;RC4 Despacho;1366x768;1;P23,P24,P25;
-RUN10;E;RC4 Despacho;390x844 (emulado);1;P23,P24;
-RUN11;A;RC1 Catálogo;1366x768;2;P01,P02,P03;
-RUN12;A;RC1 Catálogo;390x844 (emulado);2;P01,P02,P03;
-RUN13;B;Sesión;1366x768;2;P04,P05,P07;
-RUN14;B;Sesión;390x844 (emulado);2;P04,P05,P07;
-RUN15;C;RC2 Compra y pago;1366x768;2;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica)
-RUN16;C;RC2 Compra y pago;390x844 (emulado);2;P09,P10,P08,P14,P11,P13,P12,P15;
-RUN17;D;RC3 Mis pedidos (GraphQL);1366x768;2;P17,P18,P19,P20,P21;
-RUN18;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);2;P17,P18,P19,P21;
-RUN19;E;RC4 Despacho;1366x768;2;P23,P24,P25;
-RUN20;E;RC4 Despacho;390x844 (emulado);2;P23,P24;
-RUN21;F;Transversales y prioridad 2-3;1366x768 y 390x844;1;P26,P27,P28,P29,P30,P31,P32,P33;P26 depende de D04 (Docker); P30-P32 con las pantallas del I06
+RUN01;A;RC1 Catálogo;1366x768;1;P01,P02,P03,P34;P34 es prioridad 2: una vez; ejecución automatizada (suite pruebas-e2e)
+RUN02;A;RC1 Catálogo;390x844 (emulado);1;P01,P02,P03;ejecución automatizada (suite pruebas-e2e)
+RUN03;B;Sesión;1366x768;1;P04,P05,P06,P07;P06 se ejecuta una sola vez (espera de 16 min); ejecución automatizada (suite pruebas-e2e)
+RUN04;B;Sesión;390x844 (emulado);1;P04,P05,P07;ejecución automatizada (suite pruebas-e2e)
+RUN05;C;RC2 Compra y pago;1366x768;1;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica); ejecución automatizada (suite pruebas-e2e)
+RUN06;C;RC2 Compra y pago;390x844 (emulado);1;P09,P10,P08,P14,P11,P13,P12,P15;ejecución automatizada (suite pruebas-e2e)
+RUN07;D;RC3 Mis pedidos (GraphQL);1366x768;1;P17,P18,P19,P20,P21,P22;P22 una vez; ejecución automatizada (suite pruebas-e2e); P20 solo escritorio
+RUN08;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);1;P17,P18,P19,P21;ejecución automatizada (suite pruebas-e2e)
+RUN09;E;RC4 Despacho;1366x768;1;P23,P24,P25;ejecución automatizada (suite pruebas-e2e)
+RUN10;E;RC4 Despacho;390x844 (emulado);1;P23,P24;ejecución automatizada (suite pruebas-e2e)
+RUN11;A;RC1 Catálogo;1366x768;2;P01,P02,P03;ejecución manual (guion)
+RUN12;A;RC1 Catálogo;390x844 (emulado);2;P01,P02,P03;ejecución manual (guion)
+RUN13;B;Sesión;1366x768;2;P04,P05,P07;ejecución manual (guion)
+RUN14;B;Sesión;390x844 (emulado);2;P04,P05,P07;ejecución manual (guion)
+RUN15;C;RC2 Compra y pago;1366x768;2;P09,P10,P08,P14,P11,P13,P12,P15,P16;P16 por pytest (viewport no aplica); ejecución manual (guion)
+RUN16;C;RC2 Compra y pago;390x844 (emulado);2;P09,P10,P08,P14,P11,P13,P12,P15;ejecución manual (guion)
+RUN17;D;RC3 Mis pedidos (GraphQL);1366x768;2;P17,P18,P19,P20,P21;ejecución manual (guion)
+RUN18;D;RC3 Mis pedidos (GraphQL);390x844 (emulado);2;P17,P18,P19,P21;ejecución manual (guion)
+RUN19;E;RC4 Despacho;1366x768;2;P23,P24,P25;ejecución manual (guion)
+RUN20;E;RC4 Despacho;390x844 (emulado);2;P23,P24;ejecución manual (guion)
+RUN21;F;Transversales y prioridad 2-3;1366x768 y 390x844;1;P26,P27,P28,P29,P30,P31,P32,P33;P26 depende de D04 (Docker); ejecución automatizada (suite pruebas-e2e); P30-P32 con las pantallas del I06

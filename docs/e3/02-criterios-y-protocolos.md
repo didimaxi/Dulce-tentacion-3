@@ -1,6 +1,6 @@
 # Etapa 2 — Criterios de aceptación y protocolos de prueba
 
-**Versión del protocolo: 0.4 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
+**Versión del protocolo: 0.5 (borrador)** · Fecha: 2026-12-08 (America/Santiago)
 
 Este documento fija, **antes de ejecutar**, qué resultado permite aceptar cada integración y cómo se medirá. Pasa a la versión **1.0** cuando se cumplan tres condiciones: (1) la revisión cruzada entre integrantes (§9), (2) la confirmación de D01, que fija los identificadores de los productos de prueba (§3.2) — **cumplida el 2026-12-08**, y (3) el resultado de la verificación del incremento I00 en Windows. Desde la 1.0, todo cambio se registra en §9 con su motivo y las pruebas que deben repetirse.
 
@@ -136,6 +136,8 @@ Aprobada, fallida, bloqueada o no ejecutada (Etapa 4). Un rechazo previsto (403,
 ## 5. Fichas de prueba
 
 Formato de cada ficha: **Identificación**, **Precondiciones**, **Procedimiento**, **Resultado esperado**, **Verificación** y **Restauración**. El resultado observado no va aquí: se registra en cada ejecución (RUN).
+
+**Modo de ejecución (desde 0.5).** La ejecución 1 (RUN01–RUN10 y RUN21) la hace la suite automatizada [`pruebas-e2e`](../../pruebas-e2e/README.md) en el PC de un integrante, con Chrome o Edge reales controlados por Playwright y lanzada por ese integrante. La ejecución 2 (RUN11–RUN20) la hace otro integrante a mano, en su propio PC, siguiendo el [guion](guion-ejecucion.md). Las fichas son las mismas en ambos casos.
 
 En las precondiciones, "versión" es siempre la etiqueta o commit que declare la RUN, y "entorno" es Windows con `run_all.py` en modo local, salvo P26 (Docker). Todas las pruebas de prioridad 1 se ejecutan en escritorio (1366×768) y en móvil emulado (390×844), en dos ejecuciones independientes desde EI.
 
@@ -488,6 +490,7 @@ Con este diseño, los 17 requisitos en alcance tienen criterios y pruebas defini
 | 0.2 | 2026-12-08 | Asistente, por decisión del equipo | D01 confirmada (catálogo de 18 productos del informe E2): PROD-A = 1, PROD-B = 9, PROD-C = 17 | — (aún no hay ejecuciones) |
 | 0.3 | 2026-12-08 | Asistente | CA30 y P28 a): el I02 valida el RUN en el navegador, así que un RUN inválido ya no llega al servidor desde la pantalla; la respuesta 400 del servidor se comprueba aparte desde la consola | — (aún no hay ejecuciones formales) |
 | 0.4 | 2026-12-08 | Asistente, al preparar el guion de ejecución | P06 a): desde el I03 el checkout sin sesión no muestra el botón Confirmar (pide iniciar sesión antes), así que S10 no se llama desde la pantalla; el 401 de S10 sin sesión se comprueba desde la consola. CA07 no cambia. P18: la ruta de detalle quedó definida por el I04 (`mis-pedidos.html?id=`). P23: la orden de DT-3 se abre con el filtro "En preparación", porque tras avanzar sale de la lista de pagados | — (aún no hay ejecuciones formales) |
+| 0.5 | 2026-12-08 | Asistente, por decisión del equipo (ejecución mixta) | Ejecución 1 automatizada con la suite `pruebas-e2e` y ejecución 2 manual por otro integrante en otro equipo. En la ejecución 1: las capturas son del navegador controlado (la hora queda en el índice de evidencias, no en la imagen); V-RED es un JSON sin cabeceras; P27 mide automáticamente el desplazamiento horizontal y guarda las capturas; P26 queda bloqueada si no se automatiza Docker; P32 vuelve a EI antes de su preparación, como exige su precondición. Criterios sin cambios | — (aún no hay ejecuciones formales) |
 | 1.0 | | Revisor: integrante distinto de quien implementa cada flujo | Congelar tras la revisión cruzada, la confirmación de D01 (ids de PROD-A/B/C) y el resultado de I00 | — |
 
 Criterio de la revisión cruzada (Etapa 2): quien revisa debe poder ejecutar cada ficha y decidir si aprueba sin interpretar. Anotar aquí cada ficha que no cumpla eso y su corrección.

@@ -20,6 +20,16 @@ PLANILLA = E3 / "planilla-resultados.csv"
 PROTOCOLO = E3 / "02-criterios-y-protocolos.md"
 REGISTRO = E3 / "04-ejecuciones.md"
 LOGS = BACKEND / "logs"
+
+# Ensayos de la suite automatizada: con E3_ENSAYO_DIR, fichas, planilla y resumen se escriben en esa carpeta
+# (copias), nunca en el expediente. Un ensayo no es evidencia formal.
+if os.environ.get("E3_ENSAYO_DIR"):
+    _ens = pathlib.Path(os.environ["E3_ENSAYO_DIR"]).resolve()
+    _ens.mkdir(parents=True, exist_ok=True)
+    for _orig in (PLANILLA, REGISTRO):
+        if not (_ens / _orig.name).exists():
+            shutil.copy(_orig, _ens / _orig.name)
+    EVID, PLANILLA, REGISTRO = _ens / "evidencias", _ens / PLANILLA.name, _ens / REGISTRO.name
 ESTADOS = ("aprobada", "fallida", "bloqueada", "no ejecutada")
 TEXTO = {".txt", ".json", ".md", ".log", ".csv", ".html", ".har", ".js"}
 

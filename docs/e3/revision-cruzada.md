@@ -13,6 +13,8 @@
 3. Ante un **No**, anotar en "Observación del revisor" qué falta y, si se les ocurre, una "Corrección propuesta".
 4. La columna "Punto a decidir (del asistente)" marca 9 fichas con una decisión pendiente. Respondan en "Decisión del equipo".
 
+**La suite automatizada también se revisa.** La ejecución 1 la hace [`pruebas-e2e`](../../pruebas-e2e/e2e_bloques.py), con una función por ficha (`def P01` … `def P34`). Al revisar una ficha, conviene mirar también su función y confirmar que comprueba lo mismo que pide el resultado esperado. Si no, anotarlo en "Observación del revisor".
+
 **Qué NO se cambia en la revisión:** los criterios para que una prueba que ya se sabe que falla (P20/A10) pase. Sí se puede aclarar la redacción, agregar una ficha o ajustar un procedimiento que no se pueda ejecutar.
 
 ## Después de revisar

@@ -26,7 +26,8 @@ El equipo usó a Claude (Anthropic) como asistente de ingeniería. Por indicaci�
 - el diagnóstico;
 - la línea base y los criterios y protocolos (Etapas 1 y 2);
 - los incrementos I00–I06 (backend, frontend y pruebas automatizadas);
-- los contratos, el guion de ejecución y los scripts de apoyo (`e3_verificar.py`, `e3_run.py`, `e3_indicadores.py`).
+- los contratos, el guion de ejecución y los scripts de apoyo (`e3_verificar.py`, `e3_run.py`, `e3_indicadores.py`);
+- la suite automatizada `pruebas-e2e`, que hace la ejecución 1.
 
 Todos esos commits llevan la línea `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (apéndice), así que la autoría queda registrada en el historial.
 
@@ -43,7 +44,7 @@ Estas filas se completan con evidencia a medida que ocurren:
 |---|---|---|
 | Revisión cruzada del protocolo, bloques A–C | Maximiliano | [revision-cruzada.csv](revision-cruzada.csv) completado |
 | Revisión cruzada del protocolo, bloques D–F | Esteban | [revision-cruzada.csv](revision-cruzada.csv) completado |
-| Ejecución 1 (RUN01–RUN10 y RUN21) | Esteban (propuesto) | Campo "Ejecutor" de cada `evidencias/RUNnn/ficha.md` |
+| Ejecución 1 (RUN01–RUN10 y RUN21): lanzar la suite automatizada, revisar las capturas y registrar las incidencias | Esteban (propuesto) | Campo "Ejecutor" de cada `evidencias/RUNnn/ficha.md` ("lanzada por …") |
 | Ejecución 2 (RUN11–RUN20), en su propio PC | Maximiliano (propuesto) | Campo "Ejecutor" de cada ficha; comprobación §8.6 de la línea base |
 | Análisis de incidencias y decisión de correcciones | | [05-incidencias.md](05-incidencias.md) |
 | Conclusiones e informe final | | `06-resultados.md` |

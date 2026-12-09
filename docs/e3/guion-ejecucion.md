@@ -11,6 +11,17 @@ Este guion convierte las fichas del protocolo ([02-criterios-y-protocolos.md](02
 | [05-incidencias.md](05-incidencias.md) | Registro de incidencias (INC) para la Etapa 5 |
 | `backend\e3.bat` | Atajo para preparar datos, verificar y registrar |
 
+## Ejecución 1: automatizada
+
+La ejecución 1 (RUN01–RUN10 y RUN21) la hace la suite [`pruebas-e2e`](../../pruebas-e2e/README.md). Pasos:
+
+1. Protocolo en **1.0** y commit etiquetado `e3-ejecucion-1` (§1.1).
+2. Cerrar cualquier ventana de `run_all`, con `salir`.
+3. Doble clic en `ejecutar-suite-e2e.bat`, en la raíz del repositorio, y escribir el nombre de quien la lanza. Dura alrededor de una hora; RUN03 espera 16 minutos a propósito.
+4. Al terminar, **mirar las capturas** de cada `evidencias/RUNnn/`, revisar las pruebas que quedaron fallidas o bloqueadas, registrar las incidencias en [05-incidencias.md](05-incidencias.md) y hacer commit de `docs/e3`.
+
+El resto de este guion es para la **ejecución 2**, manual (RUN11–RUN20), en el PC de Maximiliano.
+
 ## 0. Reglas que no se negocian
 
 1. **Se anota lo que pasó, no lo que debía pasar.** Primero se escribe el resultado observado y después se elige el estado.

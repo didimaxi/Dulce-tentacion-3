@@ -7,3 +7,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 pruebas-frontend/node_modules/
+
+# Ensayos de la suite E2E (no son evidencia)
+ensayos-e2e/
