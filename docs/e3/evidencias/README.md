@@ -12,6 +12,14 @@ Las evidencias se guardan por ejecución: `evidencias/RUNnn/`. Cada archivo llev
 - Ayudas (`backend\e3.bat`): `e3 siguiente-e` da el próximo número libre; `e3 rid <rid>` extrae las líneas de log; `e3 revisar RUNnn` busca cookies, claves y valores de `.env` en los archivos de texto (no imprime los valores); `e3 cerrar RUNnn` copia los logs de la sesión a `RUNnn/logs-<sesión>/`.
 - Los fallos se conservan igual que los éxitos. Ninguna evidencia se edita después de registrada.
 
+## Revisión de protección de las capturas (2026-12-09)
+
+Control final de la pauta: "¿Las capturas y logs están libres de credenciales?".
+
+- **Archivos de texto** (respuestas, logs, fichas): revisados por `e3 revisar` en cada RUN al cerrarla; 0 hallazgos.
+- **Imágenes (249 capturas de RUN01–RUN28):** se extrajo el texto de todas con OCR (`tesseract`) y se buscaron los 9 valores de `backend/.env`, `session_token`, `Set-Cookie`, `Cookie`, `Authorization`, `Bearer`, `token` y `secret`. Ningún valor de `.env` aparece. Las únicas coincidencias son el texto informativo del modal de acceso ("tu sesión se guarda en el servidor con una cookie protegida") y las etiquetas "Contraseña" de los formularios, cuyos campos se ven enmascarados. Además se revisaron todas en hojas de contacto: son capturas de la página, sin herramientas de desarrollo, terminales ni barra de direcciones.
+- Resultado: **sin credenciales en las evidencias entregadas.** Revisión hecha con apoyo del asistente, a pedido de Esteban Yanes.
+
 ## Material complementario
 
 | Material | Contenido | Versión | Ubicación |
