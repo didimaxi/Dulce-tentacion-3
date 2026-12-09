@@ -1,5 +1,7 @@
 # Revisión cruzada del protocolo (para congelar la versión 1.0)
 
+> **Actualización (2026-12-09):** Esteban Yanes y Maximiliano Corrotea hicieron la revisión entre integrantes y llegaron a las mismas conclusiones que la revisión técnica; no registraron discrepancias, así que el protocolo 1.0 queda ratificado sin cambios (ver §9 del protocolo).
+>
 > **Estado (2026-12-08):** por falta de tiempo, Esteban delegó la revisión técnica en el asistente, que completó el CSV (filas marcadas "[Asistente]"), y el protocolo se congeló en 1.0 con su aprobación. **Esto no reemplaza la revisión entre integrantes que pide la pauta.** Para cumplirla, cada integrante lee sus 17 fichas y anota en el CSV si coincide o no; las discrepancias se registran como cambios posteriores a la 1.0 en el §9 del protocolo, con las pruebas a repetir.
 
 **Para qué sirve.** La Etapa 2 pide que los criterios y protocolos queden fijos **antes** de ejecutar, y el protocolo exige una revisión hecha por otra persona (§9 de [02-criterios-y-protocolos.md](02-criterios-y-protocolos.md)). La prueba de fuego es simple: quien revisa debe poder ejecutar cada ficha y decidir si aprueba **sin interpretar**. Tiempo estimado: una hora por persona.
